@@ -830,6 +830,12 @@ dialog#dlg #lb-o,dialog#dlg #seg-o,dialog#dlg #lb-b,dialog#dlg #freenote,dialog#
 .cc-alt{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.6)!important;box-shadow:none!important}
 @media (max-width:420px){.cc-cd span{min-width:54px}.cc-cd b{font-size:22px}.cc-btns .btn{font-size:14.5px;padding-inline:14px}}
 
+/* V67: CTA first (full width), shipping/COD strip right under it, then description */
+.hero .info .cta{margin-top:20px;margin-bottom:0}
+.hero .info .cta .btn{width:100%;justify-content:center;min-height:56px;font-size:18px}
+.hero .info .hsave{margin-top:12px}
+.hero .info>.desc,.info .desc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -994,8 +1000,8 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
       <div class="ogrp" role="group" aria-label="النوع"><span>النوع</span><div><button type="button" class="och" data-f="gender" data-v="men" aria-pressed="true">رجالي</button><button type="button" class="och" data-f="gender" data-v="women" aria-pressed="false">حريمي</button></div></div>
       <div class="ogrp" role="group" aria-label="الطول"><span>الطول</span><div><button type="button" class="och" data-f="len" data-v="long" aria-pressed="true">طويل</button><button type="button" class="och" data-f="len" data-v="mid" aria-pressed="false">متوسط</button></div></div>
     </div>
-    <div class="hsave"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9.5H8.3M4.7 15.5H2V6M13 9h4.4l3.1 3.2v3.3h-1.2M15.7 15.5H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span><b>شحن <span class="fs">مجاني</span></b><small>لجميع مدن المملكة</small></span></div><i aria-hidden="true"></i><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="11" rx="2.2"/><path d="M5.5 4.8h14a2 2 0 0 1 2 2V15" opacity=".45"/><circle cx="10.8" cy="13" r="2.8" stroke="#9C7A2E"/><path d="M10.8 11.8v2.4M10 13h1.6" stroke="#9C7A2E"/></svg><span><b class="ul">الدفع عند الاستلام</b><small>ادفع عند التوصيل</small></span></div></div>
     <div class="cta"><button class="btn" id="hero-cta" data-open><span>اطلب الآن</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
+    <div class="hsave"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9.5H8.3M4.7 15.5H2V6M13 9h4.4l3.1 3.2v3.3h-1.2M15.7 15.5H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span><b>شحن <span class="fs">مجاني</span></b><small>لجميع مدن المملكة</small></span></div><i aria-hidden="true"></i><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="11" rx="2.2"/><path d="M5.5 4.8h14a2 2 0 0 1 2 2V15" opacity=".45"/><circle cx="10.8" cy="13" r="2.8" stroke="#9C7A2E"/><path d="M10.8 11.8v2.4M10 13h1.6" stroke="#9C7A2E"/></svg><span><b class="ul">الدفع عند الاستلام</b><small>ادفع عند التوصيل</small></span></div></div>
     <div class="pay" aria-label="طرق الدفع">
       <em>دفع إلكتروني آمن</em>
       <span class="pi" aria-label="Apple Pay"><img src="img/pay-applepay.webp" alt="Apple Pay" width="35" height="16" decoding="async" loading="lazy"></span>
