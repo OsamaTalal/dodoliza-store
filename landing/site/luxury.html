@@ -884,6 +884,14 @@ dialog#dlg #lb-o,dialog#dlg #seg-o,dialog#dlg #lb-b,dialog#dlg #freenote,dialog#
 #offers #cd{display:none!important}
 @media (max-width:380px){.lastcall{flex-direction:column;gap:6px}}
 
+/* V74: offers section asks for colour / gender / length */
+.hcol .hcl b.ask{color:#B0782A;font-weight:800}
+.ohint{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:#FFF4DE;color:#8A5A12;font-weight:700;font-size:14px;text-align:center}
+.ohint[hidden]{display:none}
+@keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.nudge{animation:nudge .35s ease 2}
+@media (prefers-reduced-motion:reduce){.nudge{animation:none;outline:2px solid #C9A24A;border-radius:12px}}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -1088,7 +1096,7 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
       <div class="ogrp" role="group" aria-label="النوع"><span>النوع</span><div><button type="button" class="och" data-f="gender" data-v="men" aria-pressed="true">رجالي</button><button type="button" class="och" data-f="gender" data-v="women" aria-pressed="false">حريمي</button></div></div>
       <div class="ogrp" role="group" aria-label="الطول"><span>الطول</span><div><button type="button" class="och" data-f="len" data-v="long" aria-pressed="true">طويل</button><button type="button" class="och" data-f="len" data-v="mid" aria-pressed="false">متوسط</button></div></div>
     </div>
-    <div class="offer-cta"><button class="btn block" id="offer-cta" data-open><span id="offer-cta-t">اطلب الآن — 149 ر.س</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><p class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="11" rx="2.2"/><path d="M5.5 4.8h14a2 2 0 0 1 2 2V15" opacity=".45"/><circle cx="10.8" cy="13" r="2.8" stroke="#9C7A2E"/><path d="M10.8 11.8v2.4M10 13h1.6" stroke="#9C7A2E"/><path d="M5.6 10.6v.01M16 15.4v.01"/></svg>الدفع عند الاستلام</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9.5H8.3M4.7 15.5H2V6M13 9h4.4l3.1 3.2v3.3h-1.2M15.7 15.5H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span class="ul">شحن مجاني</span></span></p></div>
+    <div class="offer-cta"><p class="ohint" id="ohint" role="alert" hidden>اختر اللون والنوع والطول أولًا</p><button class="btn block" id="offer-cta" type="button"><span id="offer-cta-t">اطلب الآن — 149 ر.س</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><p class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="11" rx="2.2"/><path d="M5.5 4.8h14a2 2 0 0 1 2 2V15" opacity=".45"/><circle cx="10.8" cy="13" r="2.8" stroke="#9C7A2E"/><path d="M10.8 11.8v2.4M10 13h1.6" stroke="#9C7A2E"/><path d="M5.6 10.6v.01M16 15.4v.01"/></svg>الدفع عند الاستلام</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9.5H8.3M4.7 15.5H2V6M13 9h4.4l3.1 3.2v3.3h-1.2M15.7 15.5H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span class="ul">شحن مجاني</span></span></p></div>
   </div>
 </section>
 
@@ -1282,7 +1290,7 @@ const COLORS = [["white","أبيض"],["black","أسود"],["grey","رمادي"],
 const LENS = [["long","طويل"],["mid","متوسط"]];
 const BOXES_N = { "1":1, "1+1":1, "2+2":2 };           // عدد العلب اللي العميل بيختار لها (العلب المجانية بنفس الاختيار)
 const nameOf = (list, v) => (list.find(x => x[0] === v) || [])[1] || "";
-const st = { offer:"1+1", boxes:[], pay:"cod", code:"" };
+const st = { offer:"1+1", boxes:[], pay:"cod", code:"", picked:{ color:false, gender:false, len:false } };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const money = n => `${n} ${CONFIG.currency}`;
 const num = n => String(n).replace(/\d/g, d => d);
@@ -1437,18 +1445,18 @@ $("#boxes").addEventListener("click", e => {
 
 const GAL_FOR = { grey:0, white:1, mix:1, navy:3, black:4 };
 function syncHero(){
-  const c = st.boxes[0] ? st.boxes[0].color : "black";
-  $$(".hcol .hsw").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c));
-  $$(".hcol .hcl b").forEach(n => n.textContent = nameOf(COLORS, c));
-  $$(".ochips .och").forEach(b => b.setAttribute("aria-pressed", st.boxes[0] ? st.boxes[0][b.dataset.f] === b.dataset.v : false));
+  const c = st.boxes[0] ? st.boxes[0].color : "black", ask = w => w.closest("#offers");   // تحت (اختر عرضك): مفيش اختيار ظاهر لحد ما العميل يختار
+  $$(".hcol .hsw").forEach(b => b.setAttribute("aria-pressed", (!ask(b) || st.picked.color) && b.dataset.c === c));
+  $$(".hcol .hcl b").forEach(n => { n.textContent = (!ask(n) || st.picked.color) ? nameOf(COLORS, c) : "اختر اللون"; n.classList.toggle("ask", ask(n) && !st.picked.color); });
+  $$(".ochips .och").forEach(b => b.setAttribute("aria-pressed", st.boxes[0] ? ((!ask(b) || st.picked[b.dataset.f]) && st.boxes[0][b.dataset.f] === b.dataset.v) : false));
 }
 $$(".ochips").forEach(w => w.addEventListener("click", e => {
   const b = e.target.closest(".och"); if (!b) return;
-  st.boxes.forEach(x => x[b.dataset.f] = b.dataset.v); renderBoxes(); renderSum();
+  st.picked[b.dataset.f] = true; st.boxes.forEach(x => x[b.dataset.f] = b.dataset.v); renderBoxes(); renderSum(); hideAsk();
 }));
 $$(".hcol").forEach(w => w.addEventListener("click", e => {
   const b = e.target.closest(".hsw"); if (!b) return;
-  st.boxes.forEach(x => x.color = b.dataset.c); renderBoxes(); renderSum();
+  st.picked.color = true; st.boxes.forEach(x => x.color = b.dataset.c); renderBoxes(); renderSum(); hideAsk();
   if (w.id === "hcol" && typeof show === "function") show(GAL_FOR[b.dataset.c] ?? 0);
 }));
 $("#boxes").addEventListener("click", e => {
@@ -1514,6 +1522,16 @@ function openDlg(){
 }
 function closeDlg(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
 $$("[data-open]").forEach(b => b.addEventListener("click", openDlg));
+/* اختر عرضك: لازم العميل يختار اللون والنوع والطول قبل الطلب */
+function hideAsk(){ const h = $("#ohint"); if (h) h.hidden = !(st.picked.color && st.picked.gender && st.picked.len) ? h.hidden : true; }
+$("#offer-cta").addEventListener("click", () => {
+  const p = st.picked, ok = p.color && p.gender && p.len, h = $("#ohint");
+  if (ok) { h.hidden = true; openDlg(); return; }
+  h.textContent = "اختر " + [!p.color && "اللون", !p.gender && "النوع", !p.len && "الطول"].filter(Boolean).join(" و") + " أولًا";
+  h.hidden = false;
+  const t = !p.color ? $("#ocol") : $("#ochips"); t.scrollIntoView({ behavior:"smooth", block:"center" });
+  t.classList.remove("nudge"); void t.offsetWidth; t.classList.add("nudge");
+});
 $$("[data-pick]").forEach(b => b.addEventListener("click", () => {
   setOffer(b.dataset.pick);
   $$("[data-pick]").forEach(x => x.setAttribute("aria-pressed", x === b));
