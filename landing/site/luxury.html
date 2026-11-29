@@ -758,6 +758,9 @@ dialog#dlg .bfo{margin-top:10px;padding:12px;border-radius:14px;background:#F8F6
 
 dialog#dlg .dp .dsv{color:#8A6A1F;font-weight:800;font-size:14px}
 
+dialog#dlg .lbn{margin:-4px 0 10px;font-weight:800;font-size:14px;color:#8A6A1F}
+dialog#dlg .discbox[hidden]{display:none}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -1093,9 +1096,10 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
         <div class="field"><label for="f-city">المدينة</label><select id="f-city" name="city" required><option value="">اختر المدينة</option></select><p class="msg" hidden></p></div>
         <div class="field"><label for="f-addr">العنوان</label><textarea id="f-addr" name="address" rows="2" autocomplete="street-address" placeholder="الحي، الشارع" required></textarea><p class="msg" hidden></p></div>
         <span class="lbl" id="lb-p">طريقة الدفع</span>
+        <p class="lbn">احصل على خصم 10% عند الدفع أونلاين</p>
         <div class="dpay" id="seg-p" role="group" aria-labelledby="lb-p">
           <button type="button" class="dp" data-pay="cod" aria-pressed="true"><b>عند الاستلام</b><small>رسوم 10 ر.س</small></button>
-          <button type="button" class="dp" data-pay="online" aria-pressed="false"><b>دفع أونلاين</b><small class="dsv">خصم 10%</small></button>
+          <button type="button" class="dp" data-pay="online" aria-pressed="false"><b>دفع أونلاين</b><small>بدون رسوم</small></button>
         </div>
         <div class="discbox" id="discbox" hidden><b>خصم خاص 10%</b><span id="discbox-t"></span></div>
         <div class="coupon">
