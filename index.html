@@ -1079,7 +1079,7 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
       <div><span class="dg-eb">عروض لفترة محدودة</span><h2 id="dlg-t">إتمام الطلب</h2><p class="dg-sub"><span class="ul">الدفع عند الاستلام</span> · <span class="ul">شحن مجاني</span> · تأكيد قبل الشحن</p></div>
       <button class="x" id="dlg-x" aria-label="إغلاق">×</button>
     </div>
-    <div class="dg-cd" aria-hidden="true"><span>ينتهي العرض خلال</span><b class="cdt" dir="ltr">00:00:00</b><small>حتى 30 نوفمبر</small></div>
+    <div class="dg-cd" aria-hidden="true"><span>ينتهي العرض خلال</span><b class="cdt" dir="ltr">00:00:00</b></div>
     <div id="v-form">
       <span class="lbl" id="lb-o">اختر عرضك</span>
       <div class="dopts" id="seg-o" role="group" aria-labelledby="lb-o">
@@ -1130,7 +1130,7 @@ const CONFIG = {
   // وصف "المشكّل" (عدّل الألوان/الكلام لو التشكيلة الفعلية مختلفة)
   mixNote: { "1":"علبة واحدة = 5 أزواج بألوان مختلفة", "1+1":"علبتين = 10 أزواج، وكل علبة فيها تشكيلة ألوان", "2+2":"4 علب = 20 زوج، وكل علبة فيها تشكيلة ألوان" },
   codFee: 10,                       // رسوم الدفع عند الاستلام (إيراد للمتجر)
-  offerEnd: "2026-11-30T23:59:59+03:00", // نهاية العرض (عدّلها لو التاريخ مختلف)
+  countdownMinHours: 48, countdownExtraHours: 24, // العدّاد المتجدد: لكل زائر من 48 لـ 72 ساعة
   orderEndpoint: "",                // رابط API لاستقبال الطلبات. فاضي = الطلب لا يُرسل لأي مكان
   cities: ["الرياض","جدة","مكة المكرمة","المدينة المنورة","الدمام","الخبر","الطائف","تبوك","بريدة","أبها","خميس مشيط","حائل","جازان","نجران","أخرى"]
 };
@@ -1409,8 +1409,15 @@ $("#co").addEventListener("submit", async e => {
 
 /* countdown: الشريط العلوي + بطاقة العرض */
 (function(){
-  const el = $("#cd"), end = new Date(CONFIG.offerEnd).getTime(), ann = $("#ann");
-  if (!end || isNaN(end)) { ann.hidden = true; return; }
+  const el = $("#cd"), ann = $("#ann");
+  /* عدّاد متجدد لكل زائر: أول زيارة تبدأ مدة 2–3 أيام، وتفضل ثابتة لو رجع الزائر، ولو خلصت بتتجدد */
+  const KEY = "dl_offer_end", MIN_H = CONFIG.countdownMinHours || 48, EXTRA_H = CONFIG.countdownExtraHours || 24;
+  let end = 0;
+  try { end = +localStorage.getItem(KEY) || 0; } catch(e) {}
+  if (!end || end - Date.now() < 60000 || end - Date.now() > (MIN_H + EXTRA_H) * 3600000) {
+    end = Date.now() + (MIN_H + Math.random() * EXTRA_H) * 3600000;
+    try { localStorage.setItem(KEY, String(Math.round(end))); } catch(e) {}
+  }
   const p = n => String(n).padStart(2, "0");
   function tick(){
     const ms = end - Date.now();
