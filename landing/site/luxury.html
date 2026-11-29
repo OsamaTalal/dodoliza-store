@@ -692,6 +692,32 @@ dialog#dlg .sum .bx{font-size:13px;color:var(--muted);padding-block:2px}
 .nb .it b{color:#F4DE9E;text-shadow:0 0 22px rgba(244,222,158,.25)}
 .nb .it b u{color:#BFD3A2}
 
+
+/* ===== V41: compact feature icons under description ===== */
+.info .feats{max-width:none;margin-top:16px;margin-bottom:0;grid-template-columns:repeat(5,1fr);gap:2px}
+.info .feats li{font-size:min(12.5px,3.2vw);line-height:1.35;gap:6px}
+.info .feats svg{width:24px;height:24px;padding:9px;background:var(--sage-t)}
+@media (min-width:900px){.info .feats li{font-size:13.5px}.info .feats svg{width:28px;height:28px}}
+@media (max-width:899px){.hero .info>.feats{order:-1;margin-bottom:18px}.hero .info>.chips{display:none}}
+
+
+/* ===== V42: choose the free box separately ===== */
+dialog#dlg .bfree{margin-top:4px;border-top:1.5px dashed var(--line);padding-top:10px}
+dialog#dlg .bfh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+dialog#dlg .gtag{background:var(--green);color:#fff;border-radius:9px;padding:0 10px;font-weight:800;font-size:12.5px;line-height:1.7}
+dialog#dlg .bft{font-size:13.5px;color:var(--muted);font-weight:600}
+dialog#dlg .bft b{color:var(--ink)}
+dialog#dlg .bfchg{margin-inline-start:auto;border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:99px;min-height:34px;padding:0 14px;font:800 13px Cairo,sans-serif;cursor:pointer}
+dialog#dlg .bfree.open .bfchg{background:var(--sage-t)}
+dialog#dlg .bfo{margin-top:10px;padding:12px;border-radius:14px;background:#F8F6EE}
+
+
+/* ===== V42b: numbers colour ===== */
+.nb .it b{background:linear-gradient(180deg,#FFFFFF 10%,#C9DDAE 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none}
+.nb .it b u{-webkit-text-fill-color:initial;color:#E3C26B;background:none}
+.nb .it b.wd{background:linear-gradient(180deg,#FFFFFF 10%,#C9DDAE 100%);-webkit-background-clip:text;background-clip:text}
+.nb .it>span{color:rgba(243,236,225,.85)}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -842,8 +868,14 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
     <a class="ir" href="#r-h" aria-label="تقييم العملاء 4.9 من 5، 227 تقييم"><span class="stars" aria-hidden="true">★★★★★</span><b>4.9</b><span>من 227 تقييم</span></a>
     <div class="eyebrow">عروض لفترة محدودة</div>
     <h1>شراب دودوليزا <span class="h1b">بامبو</span></h1>
-    <p class="desc"><b class="dt">مصمم خصيصًا لمرضى السكري.</b> لأن قدم صاحب السكري تحتاج عناية زيادة، صممنا الشراب يعطيك راحة طول اليوم بدون ضغط أو احتكاك.</p>
-    <ul class="chips" aria-label="مميزات"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>حافة بدون أستك ضاغط</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>خياطة ناعمة بدون حواف</li></ul>
+    <p class="desc"><b class="dt">صُمّم شراب دودوليزا خصيصًا لراحة أقدام مرضى السكري،</b> بحافة واسعة دون ضغط، وخياطة ناعمة تقلل الاحتكاك، ونسيج بامبو يساعد على امتصاص الرطوبة والتهوية. لأن راحة قدميك تستحق عناية خاصة.</p>
+    <ul class="feats" aria-label="مميزات لمرضى السكري">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v8l1.5 6.5A3 3 0 0 1 14.6 21H10a3 3 0 0 1-2.9-2.3L8 11z"/><path d="M8 6.5h8"/></svg><span>حافة واسعة</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c3-5 13-5 16 0-3 5-13 5-16 0Z"/><path d="M12 9.5v5"/></svg><span>خياطة ناعمة</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.3 12 3 12 3Z"/></svg><span>يمتص العرق</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><span>نانو الفضة</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>مرن ومريح</span></li>
+    </ul>
     <div class="price"><b id="hp-p">149<small>ر.س</small></b><span class="was" id="hp-wrap"><small>كان</small><s id="hp-w">298</s><small>ر.س</small></span></div>
     <p class="ppair" id="hp-l">علبة + علبة <span class="gift">مجانًا</span> · 10 أزواج · سعر الزوج 14.9 ر.س</p>
     <div class="hsel" id="hsel" role="group" aria-label="اختر العرض">
@@ -851,16 +883,9 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
       <button class="hs" type="button" data-offer="1+1" aria-pressed="true"><span class="pop">الأكثر طلبًا</span><b>1 + 1</b><em>10 أزواج</em><s>بدل 298</s><strong>149 ر.س</strong></button>
       <button class="hs" type="button" data-offer="2+2" aria-pressed="false"><span class="pop">الأوفر</span><b>2 + 2</b><em>20 زوج</em><s>بدل 596</s><strong>298 ر.س</strong></button>
     </div>
-    <div class="hcol" id="hcol" role="group" aria-label="اختر اللون"><div class="hcl"><span>اللون: <b id="hcol-n">أسود</b></span><small id="hcol-s" hidden>العلبة المجانية بنفس اللون</small></div><div class="hsws"><button type="button" class="hsw" data-c="white" aria-pressed="false" aria-label="أبيض"><i class="sw sw-white"></i></button><button type="button" class="hsw" data-c="black" aria-pressed="false" aria-label="أسود"><i class="sw sw-black"></i></button><button type="button" class="hsw" data-c="grey" aria-pressed="false" aria-label="رمادي"><i class="sw sw-grey"></i></button><button type="button" class="hsw" data-c="navy" aria-pressed="false" aria-label="كحلي"><i class="sw sw-navy"></i></button><button type="button" class="hsw" data-c="mix" aria-pressed="false" aria-label="مشكّل"><i class="sw sw-mix"></i></button></div></div>
+    <div class="hcol" id="hcol" role="group" aria-label="اختر اللون"><div class="hcl"><span>اللون: <b id="hcol-n">أسود</b></span><small id="hcol-s" hidden>والعلبة المجانية بنفس اللون (تقدر تغيّرها في الطلب)</small></div><div class="hsws"><button type="button" class="hsw" data-c="white" aria-pressed="false" aria-label="أبيض"><i class="sw sw-white"></i></button><button type="button" class="hsw" data-c="black" aria-pressed="false" aria-label="أسود"><i class="sw sw-black"></i></button><button type="button" class="hsw" data-c="grey" aria-pressed="false" aria-label="رمادي"><i class="sw sw-grey"></i></button><button type="button" class="hsw" data-c="navy" aria-pressed="false" aria-label="كحلي"><i class="sw sw-navy"></i></button><button type="button" class="hsw" data-c="mix" aria-pressed="false" aria-label="مشكّل"><i class="sw sw-mix"></i></button></div></div>
     <div class="hsave"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9.5H8.3M4.7 15.5H2V6M13 9h4.4l3.1 3.2v3.3h-1.2M15.7 15.5H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span><b>شحن <span class="fs">مجاني</span></b><small>لجميع مدن المملكة</small></span></div><i aria-hidden="true"></i><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="11" rx="2.2"/><path d="M5.5 4.8h14a2 2 0 0 1 2 2V15" opacity=".45"/><circle cx="10.8" cy="13" r="2.8" stroke="#9C7A2E"/><path d="M10.8 11.8v2.4M10 13h1.6" stroke="#9C7A2E"/></svg><span><b class="ul">الدفع عند الاستلام</b><small>ادفع عند التوصيل</small></span></div></div>
     <div class="cta"><button class="btn" id="hero-cta" data-open><span>اطلب الآن</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
-    <ul class="feats" aria-label="مميزات لمرضى السكري">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v8l1.5 6.5A3 3 0 0 1 14.6 21H10a3 3 0 0 1-2.9-2.3L8 11z"/><path d="M8 6.5h8"/></svg><span>حافة واسعة<small>بدون أستك ضاغط</small></span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c3-5 13-5 16 0-3 5-13 5-16 0Z"/><path d="M12 9.5v5"/></svg><span>خياطة ناعمة<small>بدون حواف</small></span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.3 12 3 12 3Z"/></svg><span>يمتص العرق<small>ويتنفس</small></span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><span>نانو الفضة<small>لتقليل الروائح</small></span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>مرن ومريح<small>للقدم الحساسة</small></span></li>
-    </ul>
     <div class="pay" aria-label="طرق الدفع">
       <em>دفع إلكتروني آمن</em>
       <span class="pi" aria-label="Apple Pay"><img src="img/pay-applepay.webp" alt="Apple Pay" height="16" loading="lazy"></span>
@@ -1192,23 +1217,40 @@ function setOffer(id){
 }
 $$("#offer-wrap [data-offer]").forEach(b => { b.addEventListener("click", () => setOffer(b.dataset.offer)); b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOffer(b.dataset.offer); } }); });
 $$("#seg-o button, #hsel button").forEach(b => b.addEventListener("click", () => setOffer(b.dataset.offer)));
-const newBox = () => ({ gender:"men", color:"black", len:"long" });
+const newBox = () => ({ gender:"men", color:"black", len:"long", free:{ same:true, gender:"men", color:"black", len:"long" } });
+const cloneBox = b => ({ gender:b.gender, color:b.color, len:b.len, free:{ ...b.free } });
+const freeOf = b => b.free.same ? { gender:b.gender, color:b.color, len:b.len } : b.free;
 function renderBoxes(){
-  const n = BOXES_N[st.offer];
-  while (st.boxes.length < n) st.boxes.push({ ...(st.boxes[0] || newBox()) });
+  const n = BOXES_N[st.offer], hasFree = st.offer !== "1";
+  while (st.boxes.length < n) st.boxes.push(st.boxes[0] ? cloneBox(st.boxes[0]) : newBox());
   st.boxes.length = n;
-  const chips = (k, f, list, cur) => `<div class="bchips" role="group">${list.map(([v, t]) => `<button type="button" class="bchip" data-k="${k}" data-f="${f}" data-v="${v}" aria-pressed="${cur === v}">${t}</button>`).join("")}</div>`;
+  const chips = (k, f, list, cur, fr) => `<div class="bchips" role="group">${list.map(([v, t]) => `<button type="button" class="bchip" data-k="${k}" data-f="${f}"${fr ? ' data-fr="1"' : ""} data-v="${v}" aria-pressed="${cur === v}">${t}</button>`).join("")}</div>`;
+  const opts = (k, o, fr) => `
+      ${chips(k, "gender", GENDERS, o.gender, fr)}
+      <div class="bcl"><span>اللون</span><div class="bsws" role="group" aria-label="اللون">${COLORS.map(([v, t]) => `<button type="button" class="bsw" data-k="${k}" data-f="color"${fr ? ' data-fr="1"' : ""} data-v="${v}" aria-pressed="${o.color === v}" aria-label="${t}"><i class="sw sw-${v}"></i><em>${t}</em></button>`).join("")}</div></div>
+      ${o.color === "mix" ? `<p class="bmix">5 أزواج بألوان مختلفة في العلبة</p>` : ""}
+      <div class="bcl"><span>الطول</span>${chips(k, "len", LENS, o.len, fr)}</div>`;
   $("#boxes").innerHTML = st.boxes.map((b, k) => `
     <div class="bxc">
       <div class="bxh"><b>علبة ${k + 1}</b><small>5 أزواج · مقاس موحّد</small>${k ? `<button type="button" class="bcopy" data-k="${k}">نفس اختيار علبة 1</button>` : ""}</div>
-      ${chips(k, "gender", GENDERS, b.gender)}
-      <div class="bcl"><span>اللون</span><div class="bsws" role="group" aria-label="اللون">${COLORS.map(([v, t]) => `<button type="button" class="bsw" data-k="${k}" data-f="color" data-v="${v}" aria-pressed="${b.color === v}" aria-label="${t}"><i class="sw sw-${v}"></i><em>${t}</em></button>`).join("")}</div></div>
-      ${b.color === "mix" ? `<p class="bmix">5 أزواج بألوان مختلفة في العلبة</p>` : ""}
-      <div class="bcl"><span>الطول</span>${chips(k, "len", LENS, b.len)}</div>
+      ${opts(k, b, false)}
+      ${hasFree ? `<div class="bfree${b.free.same ? "" : " open"}">
+        <div class="bfh"><span class="gtag">مجانًا</span><span class="bft">${b.free.same ? "العلبة المجانية <b>بنفس الاختيار</b>" : "العلبة المجانية <b>باختيار مختلف</b>"}</span><button type="button" class="bfchg" data-k="${k}">${b.free.same ? "اختيار مختلف" : "نفس الاختيار"}</button></div>
+        ${b.free.same ? "" : `<div class="bfo">${opts(k, b.free, true)}</div>`}
+      </div>` : ""}
     </div>`).join("");
-  $("#freenote").hidden = st.offer === "1";
+  $("#freenote").hidden = true;
   syncHero();
 }
+$("#boxes").addEventListener("click", e => {
+  const c = e.target.closest(".bcopy");
+  if (c) { st.boxes[+c.dataset.k] = cloneBox(st.boxes[0]); renderBoxes(); renderSum(); return; }
+  const t = e.target.closest(".bfchg");
+  if (t) { const b = st.boxes[+t.dataset.k]; if (b.free.same) b.free = { same:false, gender:b.gender, color:b.color, len:b.len }; else b.free.same = true; renderBoxes(); renderSum(); return; }
+  const o = e.target.closest("[data-f]"); if (!o) return;
+  const b = st.boxes[+o.dataset.k]; (o.dataset.fr ? b.free : b)[o.dataset.f] = o.dataset.v; renderBoxes(); renderSum();
+});
+
 const GAL_FOR = { grey:0, white:1, mix:1, navy:3, black:4 };
 function syncHero(){
   const c = st.boxes[0] ? st.boxes[0].color : "black";
@@ -1247,7 +1289,7 @@ function renderSum(){
   const r = calc(), o = r.o;
   $("#sum").innerHTML = `
     <div><span>${o.label} · ${o.pairs} زوج</span><span>${money(o.price)}</span></div>
-    ${st.boxes.map((b, k) => `<div class="bx"><span>علبة ${k + 1}: ${boxLine(b)}</span></div>`).join("")}
+    ${st.boxes.map((b, k) => `<div class="bx"><span>علبة ${k + 1}: ${boxLine(b)}</span></div>` + (st.offer !== "1" ? `<div class="bx"><span>علبة مجانية ${k + 1}: ${b.free.same ? "بنفس الاختيار" : boxLine(b.free)}</span></div>` : "")).join("")}
     ${r.disc ? `<div class="dsc"><span>خصم الكود (${CONFIG.coupon.pct}%)</span><span>-${money(r.disc)}</span></div>` : ""}
     <div><span>الشحن</span><span>مجاني</span></div>
     <div><span>${r.online ? "رسوم الدفع" : "رسوم الدفع عند الاستلام"}</span><span>${r.fee ? money(r.fee) : "بدون رسوم"}</span></div>
@@ -1304,7 +1346,7 @@ $("#co").addEventListener("submit", async e => {
   if (first) { first.focus(); return; }
   const o = OFFERS[st.offer];
   const r = calc();
-  const order = { offer:st.offer, pairs:o.pairs, boxes:st.boxes.map(b => ({ ...b, label:boxLine(b) })), freeBoxesSameAsPaid:st.offer !== "1", price:o.price, payment:st.pay, coupon:r.ok ? st.code : "", discount:r.disc, codFee:r.fee, total:r.total,
+  const order = { offer:st.offer, pairs:o.pairs, boxes:st.boxes.map(b => ({ gender:b.gender, color:b.color, len:b.len, label:boxLine(b) })), freeBoxes:st.offer !== "1" ? st.boxes.map(b => { const f = freeOf(b); return { ...f, label:boxLine(f) }; }) : [], price:o.price, payment:st.pay, coupon:r.ok ? st.code : "", discount:r.disc, codFee:r.fee, total:r.total,
     name:$("#f-name").value.trim(), phone:$("#f-phone").value.trim(), city:$("#f-city").value, address:$("#f-addr").value.trim(), createdAt:new Date().toISOString() };
   const btn = $("#confirm"), err = $("#co-err");
   btn.disabled = true; btn.textContent = "جاري الإرسال…"; err.hidden = true;
