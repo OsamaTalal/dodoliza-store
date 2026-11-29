@@ -767,6 +767,36 @@ dialog#dlg .dp .dsv{color:#8A6A1F;font-weight:800;font-size:14px}
 dialog#dlg .lbn{margin:-4px 0 10px;font-weight:800;font-size:14px;color:#8A6A1F}
 dialog#dlg .discbox[hidden]{display:none}
 
+
+/* ===== V61: calmer end-date bar + compact checkout version ===== */
+.ann{background:linear-gradient(180deg,#244d25,#1f4220);padding-block:9px}
+.ann .row{gap:6px 16px;font-size:14.5px;font-weight:600;letter-spacing:0}
+.ann .row>span:first-child{display:inline-flex;align-items:center;gap:8px;color:#EAF0E2}
+.ann .hl{background:none;padding:0;margin:0;border-radius:0;color:#E6C77A;font-weight:800;font-size:15.5px;border-inline-start:1.5px solid rgba(230,199,122,.45);padding-inline-start:8px}
+.cdb{gap:2px}
+.cdb span{position:relative;background:none;min-width:36px;padding:0 2px;border-radius:0}
+.cdb span+span::before{content:":";position:absolute;inset-inline-end:auto;left:-3px;top:0;font-weight:800;font-size:15px;opacity:.55}
+.cdb b{font-size:17px;font-weight:800;line-height:1.1}
+.cdb small{font-size:10px;opacity:.7;font-weight:600}
+dialog#dlg .dg-cd{flex-wrap:nowrap;justify-content:space-between;gap:10px;margin:0 0 14px;padding:9px 14px;border-radius:12px;background:var(--cream);border:1px solid #E4DCCB;color:var(--green);font-size:14px;font-weight:700}
+dialog#dlg .dg-cd .dgd{color:#8A6A1F;font-size:14.5px;font-weight:800;margin-inline-start:4px}
+dialog#dlg .dg-cd b.cdt{color:var(--green);font-size:15.5px;font-weight:800;letter-spacing:0;white-space:nowrap}
+@media (max-width:899px){
+  .ann{padding-block:7px}
+  .ann .row{flex-wrap:nowrap;gap:10px;font-size:12.5px}
+  .ann .hl{font-size:13.5px;padding-inline-start:6px}
+  .cdb span{min-width:28px;padding:0 1px}.cdb b{font-size:14.5px}.cdb small{font-size:8.5px}
+  .cdb span+span::before{left:-2px;font-size:13px}
+}
+
+
+.ann .hl{background:none!important;box-shadow:none!important;border:0!important;border-inline-start:1.5px solid rgba(230,199,122,.45)!important;border-radius:0!important;margin:0!important;display:inline-block;white-space:nowrap}
+dialog#dlg .dg-cd>span{white-space:nowrap}
+dialog#dlg .dg-cd .dgd{display:inline;white-space:nowrap}
+.cdt{direction:rtl!important;unicode-bidi:isolate}
+
+@media (max-width:380px){dialog#dlg .dg-cd{flex-direction:column;justify-content:center;gap:1px;text-align:center}}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -1088,7 +1118,7 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
       <div><span class="dg-eb">عروض لفترة محدودة</span><h2 id="dlg-t">إتمام الطلب</h2><p class="dg-sub"><span class="ul">الدفع عند الاستلام</span> · <span class="ul">شحن مجاني</span> · تأكيد قبل الشحن</p></div>
       <button class="x" id="dlg-x" aria-label="إغلاق">×</button>
     </div>
-    <div class="dg-cd" aria-hidden="true"><span>ينتهي العرض خلال</span><b class="cdt" dir="ltr">00:00:00</b><small id="dg-until">حتى 30 نوفمبر</small></div>
+    <div class="dg-cd" aria-hidden="true"><span>العرض حتى <b class="dgd" id="dg-until">30 نوفمبر</b></span><b class="cdt">00:00:00</b></div>
     <div id="v-form">
       <span class="lbl" id="lb-o">اختر عرضك</span>
       <div class="dopts" id="seg-o" role="group" aria-labelledby="lb-o">
@@ -1429,10 +1459,10 @@ $("#co").addEventListener("submit", async e => {
   function tick(){
     const { end, label } = monthEnd(), s = Math.max(0, Math.floor((end - Date.now()) / 1000));
     const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sc = s % 60;
-    $("#cd-date").textContent = label; $("#dg-until").textContent = "حتى " + label;
+    $("#cd-date").textContent = label; $("#dg-until").textContent = label;
     $("#cd-d").textContent = p(d); $("#cd-h").textContent = p(h); $("#cd-m").textContent = p(m); $("#cd-s").textContent = p(sc);
-    const t = (d ? d + " يوم · " : "") + `${p(h)}:${p(m)}:${p(sc)}`;
-    $$(".cdt").forEach(x => x.textContent = t);
+    const tm = `${p(h)}:${p(m)}:${p(sc)}`, t = (d ? d + " يوم · " : "") + tm;
+    $$(".cdt").forEach(x => x.innerHTML = (d ? d + " يوم · " : "") + `<bdi dir="ltr">${tm}</bdi>`);
     el.hidden = false; el.textContent = `ينتهي العرض ${label} · باقي ${t}`;
   }
   tick(); setInterval(tick, 1000);
