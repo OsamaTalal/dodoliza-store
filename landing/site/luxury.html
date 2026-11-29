@@ -732,6 +732,9 @@ dialog#dlg .bfo{margin-top:10px;padding:12px;border-radius:14px;background:#F8F6
 @media (max-width:899px){.gal .gfeats{margin:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}}
 @media (min-width:900px){.gal .gfeats li{font-size:13px}}
 
+/* V47 */
+#offers .hcol{max-width:none;margin:18px 0 0}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -1011,6 +1014,7 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
       </button>
       <p class="cd" id="cd" hidden></p>
     </div>
+    <div class="hcol" id="ocol" role="group" aria-label="اختر اللون"><div class="hcl"><span>اللون: <b id="ocol-n">أسود</b></span><small id="ocol-s" hidden>والعلبة المجانية بنفس اللون (تقدر تغيّرها في الطلب)</small></div><div class="hsws"><button type="button" class="hsw" data-c="white" aria-pressed="false" aria-label="أبيض"><i class="sw sw-white"></i></button><button type="button" class="hsw" data-c="black" aria-pressed="false" aria-label="أسود"><i class="sw sw-black"></i></button><button type="button" class="hsw" data-c="grey" aria-pressed="false" aria-label="رمادي"><i class="sw sw-grey"></i></button><button type="button" class="hsw" data-c="navy" aria-pressed="false" aria-label="كحلي"><i class="sw sw-navy"></i></button><button type="button" class="hsw" data-c="mix" aria-pressed="false" aria-label="مشكّل"><i class="sw sw-mix"></i></button></div></div>
     <div class="offer-cta"><button class="btn block" id="offer-cta" data-open><span id="offer-cta-t">اطلب الآن — 149 ر.س</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><p class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="11" rx="2.2"/><path d="M5.5 4.8h14a2 2 0 0 1 2 2V15" opacity=".45"/><circle cx="10.8" cy="13" r="2.8" stroke="#9C7A2E"/><path d="M10.8 11.8v2.4M10 13h1.6" stroke="#9C7A2E"/><path d="M5.6 10.6v.01M16 15.4v.01"/></svg>الدفع عند الاستلام</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9.5H8.3M4.7 15.5H2V6M13 9h4.4l3.1 3.2v3.3h-1.2M15.7 15.5H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span class="ul">شحن مجاني</span></span></p></div>
   </div>
 </section>
@@ -1269,15 +1273,15 @@ $("#boxes").addEventListener("click", e => {
 const GAL_FOR = { grey:0, white:1, mix:1, navy:3, black:4 };
 function syncHero(){
   const c = st.boxes[0] ? st.boxes[0].color : "black";
-  $$("#hcol .hsw").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c));
-  $("#hcol-n").textContent = nameOf(COLORS, c);
-  $("#hcol-s").hidden = st.offer === "1";
+  $$(".hcol .hsw").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c));
+  $$(".hcol .hcl b").forEach(n => n.textContent = nameOf(COLORS, c));
+  $$(".hcol .hcl small").forEach(n => n.hidden = st.offer === "1");
 }
-$("#hcol").addEventListener("click", e => {
+$$(".hcol").forEach(w => w.addEventListener("click", e => {
   const b = e.target.closest(".hsw"); if (!b) return;
   st.boxes.forEach(x => x.color = b.dataset.c); renderBoxes(); renderSum();
-  if (typeof show === "function") show(GAL_FOR[b.dataset.c] ?? 0);
-});
+  if (w.id === "hcol" && typeof show === "function") show(GAL_FOR[b.dataset.c] ?? 0);
+}));
 $("#boxes").addEventListener("click", e => {
   const c = e.target.closest(".bcopy");
   if (c) { st.boxes[+c.dataset.k] = { ...st.boxes[0] }; renderBoxes(); renderSum(); return; }
