@@ -752,6 +752,10 @@ dialog#dlg .bfo{margin-top:10px;padding:12px;border-radius:14px;background:#F8F6
 .was s::after{transform:rotate(22deg)}
 @media (max-width:899px){.was s{font-size:23px}}
 
+/* V58: highlighted end date */
+.ann .hl{display:inline-block;margin-inline-start:4px;padding:1px 9px;border-radius:99px;background:#E6C77A;color:#2A2410;font-weight:800}
+.dg-cd{white-space:normal}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -886,7 +890,7 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
 </style>
 
 <div class="ann" id="ann">
-  <div class="row"><span>العرض ينتهي خلال</span>
+  <div class="row"><span>العرض حتى <b class="hl" id="cd-date">30 نوفمبر</b></span>
     <div class="cdb" id="cdb" aria-live="off"><span><b id="cd-d">00</b><small>يوم</small></span><span><b id="cd-h">00</b><small>ساعة</small></span><span><b id="cd-m">00</b><small>دقيقة</small></span><span><b id="cd-s">00</b><small>ثانية</small></span></div></div>
 </div>
 <header class="top"><img src="img/logo-green.webp" alt="DODOLIZA" width="106" height="34"></header>
@@ -1070,7 +1074,7 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
       <div><span class="dg-eb">عروض لفترة محدودة</span><h2 id="dlg-t">إتمام الطلب</h2><p class="dg-sub"><span class="ul">الدفع عند الاستلام</span> · <span class="ul">شحن مجاني</span> · تأكيد قبل الشحن</p></div>
       <button class="x" id="dlg-x" aria-label="إغلاق">×</button>
     </div>
-    <div class="dg-cd" aria-hidden="true"><span>ينتهي العرض خلال</span><b class="cdt" dir="ltr">00:00:00</b></div>
+    <div class="dg-cd" aria-hidden="true"><span>ينتهي العرض خلال</span><b class="cdt" dir="ltr">00:00:00</b><small id="dg-until">حتى 30 نوفمبر</small></div>
     <div id="v-form">
       <span class="lbl" id="lb-o">اختر عرضك</span>
       <div class="dopts" id="seg-o" role="group" aria-labelledby="lb-o">
@@ -1121,7 +1125,7 @@ const CONFIG = {
   // وصف "المشكّل" (عدّل الألوان/الكلام لو التشكيلة الفعلية مختلفة)
   mixNote: { "1":"علبة واحدة = 5 أزواج بألوان مختلفة", "1+1":"علبتين = 10 أزواج، وكل علبة فيها تشكيلة ألوان", "2+2":"4 علب = 20 زوج، وكل علبة فيها تشكيلة ألوان" },
   codFee: 10,                       // رسوم الدفع عند الاستلام (إيراد للمتجر)
-  countdownMinHours: 48, countdownExtraHours: 24, // العدّاد المتجدد: لكل زائر من 48 لـ 72 ساعة
+  // العرض بينتهي آخر يوم في الشهر الحالي تلقائيًا (بتوقيت السعودية)
   orderEndpoint: "",                // رابط API لاستقبال الطلبات. فاضي = الطلب لا يُرسل لأي مكان
   cities: ["الرياض","جدة","مكة المكرمة","المدينة المنورة","الدمام","الخبر","الطائف","تبوك","بريدة","أبها","خميس مشيط","حائل","جازان","نجران","أخرى"]
 };
@@ -1398,26 +1402,23 @@ $("#co").addEventListener("submit", async e => {
   } finally { btn.disabled = false; btn.textContent = "تأكيد الطلب"; }
 });
 
-/* countdown: الشريط العلوي + بطاقة العرض */
+/* countdown: ينتهي العرض آخر يوم في الشهر الحالي (بتوقيت السعودية) ويتجدد تلقائيًا مع الشهر الجديد */
 (function(){
-  const el = $("#cd"), ann = $("#ann");
-  /* عدّاد متجدد لكل زائر: أول زيارة تبدأ مدة 2–3 أيام، وتفضل ثابتة لو رجع الزائر، ولو خلصت بتتجدد */
-  const KEY = "dl_offer_end", MIN_H = CONFIG.countdownMinHours || 48, EXTRA_H = CONFIG.countdownExtraHours || 24;
-  let end = 0;
-  try { end = +localStorage.getItem(KEY) || 0; } catch(e) {}
-  if (!end || end - Date.now() < 60000 || end - Date.now() > (MIN_H + EXTRA_H) * 3600000) {
-    end = Date.now() + (MIN_H + Math.random() * EXTRA_H) * 3600000;
-    try { localStorage.setItem(KEY, String(Math.round(end))); } catch(e) {}
+  const el = $("#cd"), AR = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  const p = n => String(n).padStart(2, "0"), TZ = 3 * 3600000;
+  function monthEnd(){
+    const k = new Date(Date.now() + TZ), y = k.getUTCFullYear(), m = k.getUTCMonth();
+    const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return { end: Date.UTC(y, m, last, 23, 59, 59) - TZ, label: last + " " + AR[m] };
   }
-  const p = n => String(n).padStart(2, "0");
   function tick(){
-    const ms = end - Date.now();
-    if (ms <= 0) { el.hidden = true; ann.hidden = true; return; }
-    const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sc = s % 60;
+    const { end, label } = monthEnd(), s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sc = s % 60;
+    $("#cd-date").textContent = label; $("#dg-until").textContent = "حتى " + label;
     $("#cd-d").textContent = p(d); $("#cd-h").textContent = p(h); $("#cd-m").textContent = p(m); $("#cd-s").textContent = p(sc);
-    $$(".cdt").forEach(x => x.textContent = `${p(d*24+h)}:${p(m)}:${p(sc)}`);
-    el.hidden = false;
-    el.textContent = `ينتهي العرض خلال ${p(d*24+h)}:${p(m)}:${p(sc)} ساعة`;
+    const t = (d ? d + " يوم · " : "") + `${p(h)}:${p(m)}:${p(sc)}`;
+    $$(".cdt").forEach(x => x.textContent = t);
+    el.hidden = false; el.textContent = `ينتهي العرض ${label} · باقي ${t}`;
   }
   tick(); setInterval(tick, 1000);
 })();
