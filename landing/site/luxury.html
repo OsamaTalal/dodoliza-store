@@ -856,6 +856,34 @@ dialog#dlg #lb-o,dialog#dlg #seg-o,dialog#dlg #lb-b,dialog#dlg #freenote,dialog#
 .mq .rev p{font-size:14px!important;line-height:1.6!important;margin:4px 0 8px!important}
 @media (min-width:700px){.mq .rev{flex:0 0 280px!important}}
 
+/* V70: smaller closing "last chance" section + colour step before ordering */
+.close-cta{padding:30px 0 34px!important}
+.close-cta .cc-k{font-size:11.5px;margin-bottom:6px}
+.close-cta h2{font-size:22px!important;margin:0 auto 12px!important;padding:4px 20px 5px!important}
+.cc-cd{gap:6px;margin:0 0 14px}
+.cc-cd span{min-width:50px;padding:5px 4px 4px}
+.cc-cd b{font-size:20px}.cc-cd small{font-size:10.5px}
+.close-cta .cc-l{margin:0 0 8px;font-size:14px}
+.cc-btns{gap:8px}
+.cc-btns .btn{min-height:46px;font-size:15px}
+.cc-btns .btn[aria-pressed="true"]{outline:3px solid #E6C77A;outline-offset:2px}
+.cc-pick{max-width:420px;margin:14px auto 0;padding:14px 14px 16px;border-radius:16px;background:#fff;color:var(--ink);text-align:start}
+.cc-pick[hidden]{display:none}
+.cc-pt{display:block;margin-bottom:2px;font-size:15px;color:var(--green)}
+.cc-pick .hcol{max-width:none;margin:8px 0 0}
+.cc-pick .ochips{margin:12px 0 0}
+.cc-pick .cc-go{width:100%;margin-top:14px;background:var(--green)!important;color:#fff!important;min-height:50px}
+@media (max-width:420px){.cc-cd span{min-width:46px}.cc-cd b{font-size:18px}}
+
+/* V71: last-call countdown merged into the offers section */
+.lastcall{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg,#3D7A4A,#2F6838);color:#fff}
+.lastcall .lc-t{font-weight:800;font-size:15px}
+.lastcall .cc-cd{margin:0;gap:5px}
+.lastcall .cc-cd span{min-width:42px;padding:3px 3px 2px;border-radius:6px}
+.lastcall .cc-cd b{font-size:17px}.lastcall .cc-cd small{font-size:9.5px}
+#offers #cd{display:none!important}
+@media (max-width:380px){.lastcall{flex-direction:column;gap:6px}}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -1038,6 +1066,58 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
   <div class="w"><div class="scta"><p class="fomo">اطلب قبل انتهاء العرض · <b class="cdt">--:--:--</b></p><button class="btn" data-open><span>اطلب الآن</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div>
 </section>
 
+<section class="sec" aria-labelledby="c-h">
+  <div class="w">
+    <h2 id="c-h">قبل وبعد</h2>
+    <p class="lead">اسحب الخط (أو اتركه يتحرك) لتشوف الفرق بين الشراب العادي وحافة دودوليزا.</p>
+    <div class="ba" id="ba">
+      <img class="bf" src="img/g-black-stand.webp" alt="" width="440" height="440">
+      <div class="after"><img src="img/g-grey-stretch.webp" alt="حافة دودوليزا الواسعة وهي تتمدد بسهولة" width="440" height="440"></div>
+      <span class="tg b">قبل</span><span class="tg a">بعد</span>
+      <div class="knob"><i aria-hidden="true">⇆</i></div>
+      <input type="range" id="ba-r" min="5" max="95" value="50" aria-label="اسحب لمقارنة قبل وبعد">
+    </div>
+    <div class="ba-cap">
+      <div><b>بعد: دودوليزا</b><span>حافة واسعة وما تضغط</span></div>
+      <div><b>قبل: شراب عادي</b><span>أستك يشد على الساق ويعلّم</span></div>
+    </div>
+    <p class="ba-note">الصورة اليمين للتوضيح فقط</p>
+    <div class="scta"><p class="fomo">اطلب قبل انتهاء العرض · <b class="cdt">--:--:--</b></p><button class="btn" data-open><span>اطلب الآن</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
+  </div>
+</section>
+
+<section class="sec" id="offers" aria-labelledby="o-h">
+  <div class="w">
+    <h2 id="o-h">اختر عرضك</h2>
+    <p class="lead">3 عروض، والأوفر لك علبة + علبة: الزوج بـ 14.9 ر.س بدل 19.8 ر.س</p>
+    <div class="lastcall" aria-hidden="true"><span class="lc-t">آخر فرصة للعرض</span><div class="cc-cd" dir="ltr"><span><b class="cc-d">00</b><small>يوم</small></span><span><b class="cc-h">00</b><small>ساعة</small></span><span><b class="cc-m">00</b><small>دقيقة</small></span><span><b class="cc-s">00</b><small>ثانية</small></span></div></div>
+    <div id="offer-wrap" class="ocards" role="group" aria-label="اختر العرض">
+      <button class="oc" type="button" data-offer="1" aria-pressed="false">
+        <span class="pop">للتجربة</span>
+        <span class="oc-t"><b>علبة واحدة</b><em>5 أزواج · سعر الزوج 19.8 ر.س</em></span>
+        <span class="oc-p"><strong>99 <small>ر.س</small></strong></span>
+      </button>
+      <button class="oc" type="button" data-offer="1+1" aria-pressed="true">
+        <span class="pop">الأكثر طلبًا</span>
+        <span class="oc-t"><b>علبة + علبة</b><em>10 أزواج · سعر الزوج 14.9 ر.س</em></span>
+        <span class="oc-p"><s>298 ر.س</s><strong>149 <small>ر.س</small></strong></span>
+      </button>
+      <button class="oc" type="button" data-offer="2+2" aria-pressed="false">
+        <span class="pop">الأوفر</span>
+        <span class="oc-t"><b>علبتين + علبتين</b><em>20 زوج · سعر الزوج 14.9 ر.س</em></span>
+        <span class="oc-p"><s>596 ر.س</s><strong>298 <small>ر.س</small></strong></span>
+      </button>
+      <p class="cd" id="cd" hidden></p>
+    </div>
+    <div class="hcol" id="ocol" role="group" aria-label="اختر اللون"><div class="hcl"><span>اللون: <b id="ocol-n">أسود</b></span></div><div class="hsws"><button type="button" class="hsw" data-c="white" aria-pressed="false" aria-label="أبيض"><i class="sw sw-white"></i></button><button type="button" class="hsw" data-c="black" aria-pressed="false" aria-label="أسود"><i class="sw sw-black"></i></button><button type="button" class="hsw" data-c="grey" aria-pressed="false" aria-label="رمادي"><i class="sw sw-grey"></i></button><button type="button" class="hsw" data-c="navy" aria-pressed="false" aria-label="كحلي"><i class="sw sw-navy"></i></button><button type="button" class="hsw" data-c="mix" aria-pressed="false" aria-label="مشكّل"><i class="sw sw-mix"></i></button></div></div>
+    <div class="ochips" id="ochips">
+      <div class="ogrp" role="group" aria-label="النوع"><span>النوع</span><div><button type="button" class="och" data-f="gender" data-v="men" aria-pressed="true">رجالي</button><button type="button" class="och" data-f="gender" data-v="women" aria-pressed="false">حريمي</button></div></div>
+      <div class="ogrp" role="group" aria-label="الطول"><span>الطول</span><div><button type="button" class="och" data-f="len" data-v="long" aria-pressed="true">طويل</button><button type="button" class="och" data-f="len" data-v="mid" aria-pressed="false">متوسط</button></div></div>
+    </div>
+    <div class="offer-cta"><button class="btn block" id="offer-cta" data-open><span id="offer-cta-t">اطلب الآن — 149 ر.س</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><p class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="11" rx="2.2"/><path d="M5.5 4.8h14a2 2 0 0 1 2 2V15" opacity=".45"/><circle cx="10.8" cy="13" r="2.8" stroke="#9C7A2E"/><path d="M10.8 11.8v2.4M10 13h1.6" stroke="#9C7A2E"/><path d="M5.6 10.6v.01M16 15.4v.01"/></svg>الدفع عند الاستلام</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9.5H8.3M4.7 15.5H2V6M13 9h4.4l3.1 3.2v3.3h-1.2M15.7 15.5H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span class="ul">شحن مجاني</span></span></p></div>
+  </div>
+</section>
+
 <section class="nb" aria-labelledby="n-h">
   <span class="ca" aria-hidden="true"></span><span class="cb" aria-hidden="true"></span>
   <div class="w">
@@ -1073,38 +1153,13 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
 
 
 
-<section class="sec" aria-labelledby="c-h">
-  <div class="w">
-    <h2 id="c-h">قبل وبعد</h2>
-    <p class="lead">اسحب الخط (أو اتركه يتحرك) لتشوف الفرق بين الشراب العادي وحافة دودوليزا.</p>
-    <div class="ba" id="ba">
-      <img class="bf" src="img/g-black-stand.webp" alt="" width="440" height="440">
-      <div class="after"><img src="img/g-grey-stretch.webp" alt="حافة دودوليزا الواسعة وهي تتمدد بسهولة" width="440" height="440"></div>
-      <span class="tg b">قبل</span><span class="tg a">بعد</span>
-      <div class="knob"><i aria-hidden="true">⇆</i></div>
-      <input type="range" id="ba-r" min="5" max="95" value="50" aria-label="اسحب لمقارنة قبل وبعد">
-    </div>
-    <div class="ba-cap">
-      <div><b>بعد: دودوليزا</b><span>حافة واسعة وما تضغط</span></div>
-      <div><b>قبل: شراب عادي</b><span>أستك يشد على الساق ويعلّم</span></div>
-    </div>
-    <p class="ba-note">الصورة اليمين للتوضيح فقط</p>
-    <div class="scta"><p class="fomo">اطلب قبل انتهاء العرض · <b class="cdt">--:--:--</b></p><button class="btn" data-open><span>اطلب الآن</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
-  </div>
-</section>
 
-<section class="close-cta">
-  <div class="w">
-    <span class="cc-k">عرض لفترة محدودة</span>
-    <h2>آخر فرصة للعرض</h2>
-    <div class="cc-cd" dir="ltr" aria-hidden="true"><span><b class="cc-d">00</b><small>يوم</small></span><span><b class="cc-h">00</b><small>ساعة</small></span><span><b class="cc-m">00</b><small>دقيقة</small></span><span><b class="cc-s">00</b><small>ثانية</small></span></div>
-    <p class="cc-l">اختر المناسب لك</p>
-    <div class="cc-btns">
-      <button class="btn cc-main" type="button" data-pick="1+1"><span>علبة + علبة مجانًا · 10 أزواج بـ 149 ر.س</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button class="btn cc-alt" type="button" data-pick="1"><span>علبة واحدة · 5 أزواج بـ 99 ر.س</span></button>
-    </div>
-  </div>
-</section>
+
+
+
+
+
+
 
 
 
@@ -1123,36 +1178,7 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
 </section>
 
 <!-- الشاشة 3: سهّل قرار الشراء -->
-<section class="sec" id="offers" aria-labelledby="o-h">
-  <div class="w">
-    <h2 id="o-h">اختر عرضك</h2>
-    <p class="lead">3 عروض، والأوفر لك علبة + علبة: الزوج بـ 14.9 ر.س بدل 19.8 ر.س</p>
-    <div id="offer-wrap" class="ocards" role="group" aria-label="اختر العرض">
-      <button class="oc" type="button" data-offer="1" aria-pressed="false">
-        <span class="pop">للتجربة</span>
-        <span class="oc-t"><b>علبة واحدة</b><em>5 أزواج · سعر الزوج 19.8 ر.س</em></span>
-        <span class="oc-p"><strong>99 <small>ر.س</small></strong></span>
-      </button>
-      <button class="oc" type="button" data-offer="1+1" aria-pressed="true">
-        <span class="pop">الأكثر طلبًا</span>
-        <span class="oc-t"><b>علبة + علبة</b><em>10 أزواج · سعر الزوج 14.9 ر.س</em></span>
-        <span class="oc-p"><s>298 ر.س</s><strong>149 <small>ر.س</small></strong></span>
-      </button>
-      <button class="oc" type="button" data-offer="2+2" aria-pressed="false">
-        <span class="pop">الأوفر</span>
-        <span class="oc-t"><b>علبتين + علبتين</b><em>20 زوج · سعر الزوج 14.9 ر.س</em></span>
-        <span class="oc-p"><s>596 ر.س</s><strong>298 <small>ر.س</small></strong></span>
-      </button>
-      <p class="cd" id="cd" hidden></p>
-    </div>
-    <div class="hcol" id="ocol" role="group" aria-label="اختر اللون"><div class="hcl"><span>اللون: <b id="ocol-n">أسود</b></span></div><div class="hsws"><button type="button" class="hsw" data-c="white" aria-pressed="false" aria-label="أبيض"><i class="sw sw-white"></i></button><button type="button" class="hsw" data-c="black" aria-pressed="false" aria-label="أسود"><i class="sw sw-black"></i></button><button type="button" class="hsw" data-c="grey" aria-pressed="false" aria-label="رمادي"><i class="sw sw-grey"></i></button><button type="button" class="hsw" data-c="navy" aria-pressed="false" aria-label="كحلي"><i class="sw sw-navy"></i></button><button type="button" class="hsw" data-c="mix" aria-pressed="false" aria-label="مشكّل"><i class="sw sw-mix"></i></button></div></div>
-    <div class="ochips" id="ochips">
-      <div class="ogrp" role="group" aria-label="النوع"><span>النوع</span><div><button type="button" class="och" data-f="gender" data-v="men" aria-pressed="true">رجالي</button><button type="button" class="och" data-f="gender" data-v="women" aria-pressed="false">حريمي</button></div></div>
-      <div class="ogrp" role="group" aria-label="الطول"><span>الطول</span><div><button type="button" class="och" data-f="len" data-v="long" aria-pressed="true">طويل</button><button type="button" class="och" data-f="len" data-v="mid" aria-pressed="false">متوسط</button></div></div>
-    </div>
-    <div class="offer-cta"><button class="btn block" id="offer-cta" data-open><span id="offer-cta-t">اطلب الآن — 149 ر.س</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><p class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="11" rx="2.2"/><path d="M5.5 4.8h14a2 2 0 0 1 2 2V15" opacity=".45"/><circle cx="10.8" cy="13" r="2.8" stroke="#9C7A2E"/><path d="M10.8 11.8v2.4M10 13h1.6" stroke="#9C7A2E"/><path d="M5.6 10.6v.01M16 15.4v.01"/></svg>الدفع عند الاستلام</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9.5H8.3M4.7 15.5H2V6M13 9h4.4l3.1 3.2v3.3h-1.2M15.7 15.5H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span class="ul">شحن مجاني</span></span></p></div>
-  </div>
-</section>
+
 
 <section class="sec alt" aria-labelledby="f-h">
   <div class="w">
@@ -1356,6 +1382,7 @@ function setOffer(id){
   const o = OFFERS[id];
   $$(".oc").forEach(b => b.setAttribute("aria-pressed", b.dataset.offer === id));
   $("#offer-cta-t").textContent = `اطلب الآن — ${money(o.price)}`;
+  { const g = $("#cc-go-t"); if (g) g.textContent = `اطلب الآن — ${money(o.price)}`; }
   $("#hp-p").innerHTML = `${o.price}<small>ر.س</small>`;
   $("#hp-w").textContent = o.was ? o.was : ""; $("#hp-wrap").hidden = !o.was;
   $("#hp-l").innerHTML = o.line;
@@ -1475,7 +1502,13 @@ function openDlg(){
 }
 function closeDlg(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
 $$("[data-open]").forEach(b => b.addEventListener("click", openDlg));
-$$("[data-pick]").forEach(b => b.addEventListener("click", () => { setOffer(b.dataset.pick); openDlg(); }));
+$$("[data-pick]").forEach(b => b.addEventListener("click", () => {
+  setOffer(b.dataset.pick);
+  $$("[data-pick]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const pk = $("#cc-pick"); pk.hidden = false;
+  $("#cc-go-t").textContent = `اطلب الآن — ${money(OFFERS[st.offer].price)}`;
+  pk.scrollIntoView({ behavior:"smooth", block:"center" });
+}));
 $("#dlg-x").addEventListener("click", closeDlg);
 $("#ok-close").addEventListener("click", closeDlg);
 dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); });
