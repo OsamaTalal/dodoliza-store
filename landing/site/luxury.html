@@ -615,6 +615,13 @@ section[aria-labelledby="v-h"],section[aria-labelledby="f-h"],.close-cta,footer{
 .js .nb.go .it:nth-child(2){transition-delay:.1s}.js .nb.go .it:nth-child(3){transition-delay:.2s}.js .nb.go .it:nth-child(4){transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){.js .nb .it{opacity:1;transform:none;transition:none}.nb::after{transform:scaleX(1);transition:none}}
 
+
+/* ===== V35 ===== */
+h1{color:var(--green)}
+h1 .h1b{color:var(--gold)}
+.nb .it b.wd{font-size:30px;padding-top:4px}
+@media (min-width:760px){.nb .it b.wd{font-size:36px}}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -749,7 +756,7 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
 </style>
 
 <div class="ann" id="ann">
-  <div class="row"><span>عرض الجمعة البيضاء ينتهي خلال</span>
+  <div class="row"><span>العرض ينتهي خلال</span>
     <div class="cdb" id="cdb" aria-live="off"><span><b id="cd-d">00</b><small>يوم</small></span><span><b id="cd-h">00</b><small>ساعة</small></span><span><b id="cd-m">00</b><small>دقيقة</small></span><span><b id="cd-s">00</b><small>ثانية</small></span></div></div>
 </div>
 <header class="top"><img src="img/logo-green.webp" alt="DODOLIZA" width="106" height="34"></header>
@@ -762,9 +769,9 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
     <div class="thumbs" id="thumbs" role="group" aria-label="اختيار الصورة"></div>
   </div>
   <div class="info">
-    <div class="eyebrow">عروض الجمعة البيضاء</div>
+    <div class="eyebrow">عروض لفترة محدودة</div>
     <div class="th">
-      <h1>شراب دودوليزا بامبو</h1>
+      <h1>شراب دودوليزا <span class="h1b">بامبو</span></h1>
       <div class="hrate"><span class="stars" aria-hidden="true">★★★★★</span><b>4.9</b><span>(227)</span></div>
     </div>
     <div class="sbar"><p class="sub">مصمم خصيصًا <span class="hl">لمرضى السكري</span></p></div>
@@ -804,12 +811,12 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
 <section class="nb" aria-labelledby="n-h">
   <span class="ca" aria-hidden="true"></span><span class="cb" aria-hidden="true"></span>
   <div class="w">
-    <p class="nb-t" id="n-h"><i aria-hidden="true"></i>بالأرقام<i aria-hidden="true"></i></p>
+    <p class="nb-t" id="n-h"><i aria-hidden="true"></i>ثقة عملائنا<i aria-hidden="true"></i></p>
     <div class="nb-g">
       <div class="it"><b><span class="js-count" data-to="4.9" data-dec="1">4.9</span><u>★</u></b><span>تقييم العملاء</span></div>
       <div class="it"><b><span class="js-count" data-to="227">227</span><u>+</u></b><span>تقييم من العملاء</span></div>
-      <div class="it"><b><span class="js-count" data-to="50">50</span><u>%</u></b><span>خصم على عرض الجمعة البيضاء</span></div>
-      <div class="it"><b><span class="js-count" data-to="0">0</span><u>ر.س</u></b><span>رسوم الشحن لكل مدن المملكة</span></div>
+      <div class="it"><b><span class="js-count" data-to="5">5</span></b><span>مزايا لراحة قدمك</span></div>
+      <div class="it"><b class="wd">مجاني</b><span>الشحن لجميع مدن المملكة</span></div>
     </div>
   </div>
 </section>
@@ -929,7 +936,7 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
 <dialog id="dlg" aria-labelledby="dlg-t">
   <div class="dg">
     <div class="dg-h">
-      <div><span class="dg-eb">عروض الجمعة البيضاء</span><h2 id="dlg-t">إتمام الطلب</h2><p class="dg-sub"><span class="ul">الدفع عند الاستلام</span> · <span class="ul">شحن مجاني</span> · تأكيد قبل الشحن</p></div>
+      <div><span class="dg-eb">عروض لفترة محدودة</span><h2 id="dlg-t">إتمام الطلب</h2><p class="dg-sub"><span class="ul">الدفع عند الاستلام</span> · <span class="ul">شحن مجاني</span> · تأكيد قبل الشحن</p></div>
       <button class="x" id="dlg-x" aria-label="إغلاق">×</button>
     </div>
     <div class="dg-cd" aria-hidden="true"><span>ينتهي العرض خلال</span><b class="cdt" dir="ltr">00:00:00</b><small>حتى 30 نوفمبر</small></div>
@@ -987,7 +994,7 @@ const CONFIG = {
   // وصف "المشكّل" (عدّل الألوان/الكلام لو التشكيلة الفعلية مختلفة)
   mixNote: { "1":"علبة واحدة = 5 أزواج بألوان مختلفة", "1+1":"علبتين = 10 أزواج، وكل علبة فيها تشكيلة ألوان", "2+2":"4 علب = 20 زوج، وكل علبة فيها تشكيلة ألوان" },
   codFee: 10,                       // رسوم الدفع عند الاستلام (إيراد للمتجر)
-  offerEnd: "2026-11-30T23:59:59+03:00", // نهاية عرض الجمعة البيضاء (عدّلها لو التاريخ مختلف)
+  offerEnd: "2026-11-30T23:59:59+03:00", // نهاية العرض (عدّلها لو التاريخ مختلف)
   orderEndpoint: "",                // رابط API لاستقبال الطلبات. فاضي = الطلب لا يُرسل لأي مكان
   cities: ["الرياض","جدة","مكة المكرمة","المدينة المنورة","الدمام","الخبر","الطائف","تبوك","بريدة","أبها","خميس مشيط","حائل","جازان","نجران","أخرى"]
 };
