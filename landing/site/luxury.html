@@ -1583,21 +1583,15 @@ $("#co").addEventListener("submit", async e => {
   } finally { btn.disabled = false; btn.textContent = "تأكيد الطلب"; }
 });
 
-/* countdown: لكل زائر يومين من أول زيارة، ثم يتجدد */
+/* countdown: آخر يوم للعرض = النهارده + يومين، يتحدث تلقائيًا */
 (function(){
   const el = $("#cd"), AR = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   const p = n => String(n).padStart(2, "0"), TZ = 3 * 3600000;
-  /* لكل زائر موعد خاص: ينتهي بعد يومين (48 ساعة) من أول زيارة، ولو خلص يبدأ له يومين جداد */
-  const KEY = "dd_offer_end", DUR = 48 * 3600000;
+  /* موعد متحرك تلقائيًا: دايمًا آخر يوم = بعد يومين من النهارده (بتوقيت السعودية)، وبيتغير كل يوم لوحده */
   function monthEnd(){
-    let end = 0;
-    try { end = +localStorage.getItem(KEY) || 0; } catch(e){}
-    if (!end || end <= Date.now() || end - Date.now() > DUR + 6e4) {
-      end = Date.now() + DUR;
-      try { localStorage.setItem(KEY, end); } catch(e){}
-    }
-    const k = new Date(end + TZ);
-    return { end, label: k.getUTCDate() + " " + AR[k.getUTCMonth()] };
+    const k = new Date(Date.now() + TZ), y = k.getUTCFullYear(), m = k.getUTCMonth(), d = k.getUTCDate() + 2;
+    const e = new Date(Date.UTC(y, m, d, 23, 59, 59));
+    return { end: e.getTime() - TZ, label: e.getUTCDate() + " " + AR[e.getUTCMonth()] };
   }
   function tick(){
     const { end, label } = monthEnd(), s = Math.max(0, Math.floor((end - Date.now()) / 1000));
