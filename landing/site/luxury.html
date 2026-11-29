@@ -1020,7 +1020,6 @@ const CONFIG = {
   cities: ["الرياض","جدة","مكة المكرمة","المدينة المنورة","الدمام","الخبر","الطائف","تبوك","بريدة","أبها","خميس مشيط","حائل","جازان","نجران","أخرى"]
 };
 const OFFERS = { "1":{pairs:5,price:99,was:0,label:"علبة واحدة",line:"علبة واحدة · 5 أزواج · سعر الزوج 19.8 ر.س"}, "1+1":{pairs:10,price:149,was:298,label:"علبة + علبة",line:"علبة + علبة <span class=\"gift\">مجانًا</span> · 10 أزواج · سعر الزوج 14.9 ر.س"}, "2+2":{pairs:20,price:298,was:596,label:"علبتين + علبتين",line:"2 + 2 <span class=\"gift\">مجانًا</span> · 20 زوج · سعر الزوج 14.9 ر.س"} };
-const TYPES = [["diabetic","سكري"],["classic","كلاسيك"],["sport","سبورت"]];
 const GENDERS = [["men","رجالي"],["women","حريمي"]];
 const COLORS = [["white","أبيض"],["black","أسود"],["grey","رمادي"],["navy","كحلي"],["mix","مشكّل"]];
 const LENS = [["long","طويل"],["mid","متوسط"]];
@@ -1148,7 +1147,7 @@ function setOffer(id){
 }
 $$("#offer-wrap [data-offer]").forEach(b => { b.addEventListener("click", () => setOffer(b.dataset.offer)); b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOffer(b.dataset.offer); } }); });
 $$("#seg-o button, #hsel button").forEach(b => b.addEventListener("click", () => setOffer(b.dataset.offer)));
-const newBox = () => ({ type:"diabetic", gender:"men", color:"black", len:"long" });
+const newBox = () => ({ gender:"men", color:"black", len:"long" });
 function renderBoxes(){
   const n = BOXES_N[st.offer];
   while (st.boxes.length < n) st.boxes.push({ ...(st.boxes[0] || newBox()) });
@@ -1157,7 +1156,6 @@ function renderBoxes(){
   $("#boxes").innerHTML = st.boxes.map((b, k) => `
     <div class="bxc">
       <div class="bxh"><b>علبة ${k + 1}</b><small>5 أزواج · مقاس موحّد</small>${k ? `<button type="button" class="bcopy" data-k="${k}">نفس اختيار علبة 1</button>` : ""}</div>
-      ${chips(k, "type", TYPES, b.type)}
       ${chips(k, "gender", GENDERS, b.gender)}
       <div class="bcl"><span>اللون</span><div class="bsws" role="group" aria-label="اللون">${COLORS.map(([v, t]) => `<button type="button" class="bsw" data-k="${k}" data-f="color" data-v="${v}" aria-pressed="${b.color === v}" aria-label="${t}"><i class="sw sw-${v}"></i><em>${t}</em></button>`).join("")}</div></div>
       ${b.color === "mix" ? `<p class="bmix">5 أزواج بألوان مختلفة في العلبة</p>` : ""}
@@ -1171,7 +1169,7 @@ $("#boxes").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if (!b) return;
   st.boxes[+b.dataset.k][b.dataset.f] = b.dataset.v; renderBoxes(); renderSum();
 });
-const boxLine = b => `${nameOf(TYPES, b.type)} · ${nameOf(GENDERS, b.gender)} · ${nameOf(COLORS, b.color)} · ${nameOf(LENS, b.len)}`;
+const boxLine = b => `${nameOf(GENDERS, b.gender)} · ${nameOf(COLORS, b.color)} · ${nameOf(LENS, b.len)}`;
 
 /* summary */
 function calc(){
