@@ -647,6 +647,19 @@ dialog#dlg .bmix{margin:-3px 0 9px;font-size:13px;color:var(--gold-t);font-weigh
 dialog#dlg .sum .bx{font-size:13px;color:var(--muted);padding-block:2px}
 @media (max-width:380px){dialog#dlg .bcl{flex-direction:column;align-items:stretch;gap:6px}dialog#dlg .bcl>span{width:auto}}
 
+
+/* ===== V38: colour picker in hero ===== */
+.hcol{max-width:430px;margin:14px auto 0}
+.hcl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-weight:700;font-size:15.5px;color:var(--ink)}
+.hcl b{color:var(--green);font-weight:800}
+.hcl small{color:var(--muted);font-weight:600;font-size:12.5px}
+.hsws{display:flex;gap:12px;flex-wrap:wrap}
+.hsw{width:46px;height:46px;border-radius:50%;border:2px solid transparent;background:#fff;padding:5px;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+.hsw .sw{width:100%;height:100%}
+.hsw[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--green),0 0 0 6px rgba(174,192,149,.4)}
+@media (hover:hover){.hsw:hover{transform:scale(1.08)}}
+@media (max-width:759px){.hsws{justify-content:space-between;flex-wrap:nowrap;gap:6px}.hsw{width:min(48px,14vw);height:min(48px,14vw)}}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -808,6 +821,7 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
       <button class="hs" type="button" data-offer="1+1" aria-pressed="true"><span class="pop">الأكثر طلبًا</span><b>1 + 1</b><em>10 أزواج</em><s>بدل 298</s><strong>149 ر.س</strong></button>
       <button class="hs" type="button" data-offer="2+2" aria-pressed="false"><span class="pop">الأوفر</span><b>2 + 2</b><em>20 زوج</em><s>بدل 596</s><strong>298 ر.س</strong></button>
     </div>
+    <div class="hcol" id="hcol" role="group" aria-label="اختر اللون"><div class="hcl"><span>اللون: <b id="hcol-n">أسود</b></span><small id="hcol-s" hidden>العلبة المجانية بنفس اللون</small></div><div class="hsws"><button type="button" class="hsw" data-c="white" aria-pressed="false" aria-label="أبيض"><i class="sw sw-white"></i></button><button type="button" class="hsw" data-c="black" aria-pressed="false" aria-label="أسود"><i class="sw sw-black"></i></button><button type="button" class="hsw" data-c="grey" aria-pressed="false" aria-label="رمادي"><i class="sw sw-grey"></i></button><button type="button" class="hsw" data-c="navy" aria-pressed="false" aria-label="كحلي"><i class="sw sw-navy"></i></button><button type="button" class="hsw" data-c="mix" aria-pressed="false" aria-label="مشكّل"><i class="sw sw-mix"></i></button></div></div>
     <div class="hsave"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9.5H8.3M4.7 15.5H2V6M13 9h4.4l3.1 3.2v3.3h-1.2M15.7 15.5H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span><b>شحن <span class="fs">مجاني</span></b><small>لجميع مدن المملكة</small></span></div><i aria-hidden="true"></i><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="11" rx="2.2"/><path d="M5.5 4.8h14a2 2 0 0 1 2 2V15" opacity=".45"/><circle cx="10.8" cy="13" r="2.8" stroke="#9C7A2E"/><path d="M10.8 11.8v2.4M10 13h1.6" stroke="#9C7A2E"/></svg><span><b class="ul">الدفع عند الاستلام</b><small>ادفع عند التوصيل</small></span></div></div>
     <div class="cta"><button class="btn" id="hero-cta" data-open><span>اطلب الآن</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
     <ul class="feats" aria-label="مميزات لمرضى السكري">
@@ -1162,7 +1176,20 @@ function renderBoxes(){
       <div class="bcl"><span>الطول</span>${chips(k, "len", LENS, b.len)}</div>
     </div>`).join("");
   $("#freenote").hidden = st.offer === "1";
+  syncHero();
 }
+const GAL_FOR = { grey:0, white:1, mix:1, navy:3, black:4 };
+function syncHero(){
+  const c = st.boxes[0] ? st.boxes[0].color : "black";
+  $$("#hcol .hsw").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c));
+  $("#hcol-n").textContent = nameOf(COLORS, c);
+  $("#hcol-s").hidden = st.offer === "1";
+}
+$("#hcol").addEventListener("click", e => {
+  const b = e.target.closest(".hsw"); if (!b) return;
+  st.boxes.forEach(x => x.color = b.dataset.c); renderBoxes(); renderSum();
+  if (typeof show === "function") show(GAL_FOR[b.dataset.c] ?? 0);
+});
 $("#boxes").addEventListener("click", e => {
   const c = e.target.closest(".bcopy");
   if (c) { st.boxes[+c.dataset.k] = { ...st.boxes[0] }; renderBoxes(); renderSum(); return; }
