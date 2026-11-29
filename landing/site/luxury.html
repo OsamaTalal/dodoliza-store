@@ -718,6 +718,12 @@ dialog#dlg .bfo{margin-top:10px;padding:12px;border-radius:14px;background:#F8F6
 .nb .it b.wd{background:linear-gradient(180deg,#FFFFFF 10%,#C9DDAE 100%);-webkit-background-clip:text;background-clip:text}
 .nb .it>span{color:rgba(243,236,225,.85)}
 
+
+/* ===== V45: tiny phones ===== */
+.hsel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hs{min-width:0}
+@media (max-width:350px){.hsel{gap:6px}.hs{padding-inline:3px}.hs b{font-size:25px}.hs strong{font-size:14px;padding-inline:8px}.hs em,.hs s{font-size:12.5px}}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
