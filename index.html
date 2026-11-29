@@ -666,6 +666,28 @@ dialog#dlg .sum .bx{font-size:13px;color:var(--muted);padding-block:2px}
 @media (hover:hover){.hsw:hover{transform:scale(1.08)}}
 @media (max-width:759px){.hsws{justify-content:space-between;flex-wrap:nowrap;gap:6px}.hsw{width:min(48px,14vw);height:min(48px,14vw)}}
 
+
+/* ===== V39: rating -> eyebrow -> title -> description (+chips) ===== */
+.ir{display:flex;align-items:center;gap:8px;margin:0;font-size:14.5px;color:var(--muted);text-decoration:none;flex-wrap:wrap}
+.ir .stars{color:var(--gold);letter-spacing:1.5px;font-size:15px}
+.ir b{color:var(--ink);font-size:16px;font-weight:800}
+.ir>span:last-child{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(95,107,96,.45)}
+.info .eyebrow{margin-top:12px;margin-bottom:0}
+.info h1{margin-top:2px;margin-bottom:0;font-size:clamp(32px,9vw,40px);line-height:1.2;text-wrap:balance}
+.info .desc{margin-top:10px;margin-bottom:0;max-width:none;text-align:start;font-size:16px;line-height:1.85;color:#4A554B;text-wrap:pretty}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin-top:14px;margin-bottom:0}
+.chips li{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;white-space:nowrap;border:1.5px solid var(--line);border-radius:99px;background:#fff;font-size:min(13.5px,3.25vw);font-weight:700;color:var(--ink)}
+.chips svg{width:15px;height:15px;color:var(--green);flex:none}
+@media (max-width:899px){
+  .hero .info>.ir{order:-5;margin-top:16px}
+  .hero .info>.eyebrow{order:-4;margin-top:12px}
+  .hero .info>h1{order:-3}
+  .hero .info>.desc{order:-2;margin-top:10px}
+  .hero .info>.chips{order:-1;margin-bottom:16px}
+}
+@media (min-width:900px){.info h1{font-size:46px}.info .desc{font-size:17.5px;max-width:520px}}
+
+.desc .dt{color:var(--ink);font-weight:800}
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -816,13 +838,11 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
     <div class="thumbs" id="thumbs" role="group" aria-label="اختيار الصورة"></div>
   </div>
   <div class="info">
+    <a class="ir" href="#r-h" aria-label="تقييم العملاء 4.9 من 5، 227 تقييم"><span class="stars" aria-hidden="true">★★★★★</span><b>4.9</b><span>من 227 تقييم</span></a>
     <div class="eyebrow">عروض لفترة محدودة</div>
-    <div class="th">
-      <h1>شراب دودوليزا <span class="h1b">بامبو</span></h1>
-      <div class="hrate"><span class="stars" aria-hidden="true">★★★★★</span><b>4.9</b><span>(227)</span></div>
-    </div>
-    <div class="sbar"><p class="sub">مصمم خصيصًا <span class="hl">لمرضى السكري</span></p></div>
-    <p class="desc">لأن قدم صاحب السكري تحتاج عناية زيادة، صممنا الشراب يعطيك راحة طول اليوم بدون ضغط أو احتكاك.</p>
+    <h1>شراب دودوليزا <span class="h1b">بامبو</span></h1>
+    <p class="desc"><b class="dt">مصمم خصيصًا لمرضى السكري.</b> لأن قدم صاحب السكري تحتاج عناية زيادة، صممنا الشراب يعطيك راحة طول اليوم بدون ضغط أو احتكاك.</p>
+    <ul class="chips" aria-label="مميزات"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>حافة بدون أستك ضاغط</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>خياطة ناعمة بدون حواف</li></ul>
     <div class="price"><b id="hp-p">149<small>ر.س</small></b><span class="was" id="hp-wrap"><small>كان</small><s id="hp-w">298</s><small>ر.س</small></span></div>
     <p class="ppair" id="hp-l">علبة + علبة <span class="gift">مجانًا</span> · 10 أزواج · سعر الزوج 14.9 ر.س</p>
     <div class="hsel" id="hsel" role="group" aria-label="اختر العرض">
