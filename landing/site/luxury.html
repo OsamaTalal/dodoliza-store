@@ -1337,10 +1337,12 @@ function renderSum(){
   $("#sticky-total").textContent = money(r.total);
   const db = $("#discbox");
   db.hidden = !r.online;
+  $(".coupon").hidden = !r.online;
   if (r.online) { db.classList.toggle("off", !r.ok); $("#discbox-t").textContent = r.ok ? `وفّرت ${money(r.disc)} + بدون رسوم دفع` : "على الطلبات فوق 100 ر.س (اختر علبة + علبة أو أكثر)"; }
 }
 $$("#seg-p button").forEach(b => b.addEventListener("click", () => {
   st.pay = b.dataset.pay;
+  if (st.pay !== "online"){ st.code = ""; $("#f-code").value = ""; } // الدفع عند الاستلام: لا كود ولا خصم
   if (st.pay === "online" && !st.code){ st.code = CONFIG.coupon.code; $("#f-code").value = st.code; } // الأونلاين يطبّق الكود تلقائيًا
   renderSum();
 }));
