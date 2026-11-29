@@ -628,6 +628,31 @@ h1 .h1b{color:var(--gold)}
 .nb .it b.wd{font-size:30px;padding-top:4px}
 @media (min-width:760px){.nb .it b.wd{font-size:36px}}
 
+
+/* ===== V36: per-box options (type / gender / colour / length) ===== */
+dialog#dlg .freenote{margin:2px 0 10px;font-size:13.5px;color:var(--green);font-weight:700}
+dialog#dlg .bxc{border:1.5px solid var(--line);border-radius:18px;padding:14px 14px 12px;margin:0 0 12px;background:#fff}
+dialog#dlg .bxh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+dialog#dlg .bxh b{font-size:16px;color:var(--ink)}
+dialog#dlg .bxh small{color:var(--muted);font-size:12.5px}
+dialog#dlg .bcopy{margin-inline-start:auto;border:0;background:none;color:var(--green);font:700 12.5px Cairo,sans-serif;text-decoration:underline;padding:2px 0;cursor:pointer}
+dialog#dlg .bchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 9px}
+dialog#dlg .bchip{min-height:38px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 14px Cairo,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+dialog#dlg .bchip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+@media (hover:hover){dialog#dlg .bchip:hover:not([aria-pressed="true"]){border-color:var(--green);background:#F1F6EA}}
+dialog#dlg .bcl{display:flex;align-items:center;gap:10px;margin:0 0 9px}
+dialog#dlg .bcl>span{flex:none;width:44px;font-size:13.5px;color:var(--muted);font-weight:700}
+dialog#dlg .bcl .bchips{margin:0}
+dialog#dlg .bsws{display:flex;gap:6px;flex:1;min-width:0}
+dialog#dlg .bsw{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;color:var(--ink)}
+dialog#dlg .bsw .sw{width:26px;height:26px}
+dialog#dlg .bsw em{font-style:normal;font-size:11.5px;font-weight:700;line-height:1.2}
+dialog#dlg .bsw[aria-pressed="true"]{border-color:var(--green);background:#F1F6EA;box-shadow:0 0 0 3px rgba(174,192,149,.4);color:var(--green)}
+.sw-grey{background:#9A9D9A}.sw-navy{background:#23304F}
+dialog#dlg .bmix{margin:-3px 0 9px;font-size:13px;color:var(--gold-t);font-weight:700}
+dialog#dlg .sum .bx{font-size:13px;color:var(--muted);padding-block:2px}
+@media (max-width:380px){dialog#dlg .bcl{flex-direction:column;align-items:stretch;gap:6px}dialog#dlg .bcl>span{width:auto}}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -956,13 +981,9 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
         <button type="button" class="dopt" data-offer="1+1" aria-pressed="true"><span class="pop">الأكثر طلبًا</span><span class="dopt-t"><b>علبة + علبة</b><em>10 أزواج · الزوج 14.9 ر.س</em></span><span class="dopt-p"><s>298 ر.س</s><strong>149 <small>ر.س</small></strong></span></button>
         <button type="button" class="dopt" data-offer="2+2" aria-pressed="false"><span class="pop">الأوفر</span><span class="dopt-t"><b>علبتين + علبتين</b><em>20 زوج · الزوج 14.9 ر.س</em></span><span class="dopt-p"><s>596 ر.س</s><strong>298 <small>ر.س</small></strong></span></button>
       </div>
-      <span class="lbl" id="lb-c">اللون</span>
-      <div class="dcols" id="seg-c" role="group" aria-labelledby="lb-c">
-        <button type="button" class="dcol" data-color="black"><i class="sw sw-black"></i><span>أسود</span></button>
-        <button type="button" class="dcol" data-color="white"><i class="sw sw-white"></i><span>أبيض</span></button>
-        <button type="button" class="dcol" data-color="mix"><i class="sw sw-mix"></i><span>مشكّل</span></button>
-      </div>
-      <div class="mixnote" id="mixnote" role="status" aria-live="polite" hidden><i class="mdots" aria-hidden="true"><u style="background:#1d1f1d"></u><u style="background:#8f9391"></u><u style="background:#23304f"></u><u style="background:#fff"></u></i><div><b>المشكّل: تشكيلة ألوان في كل علبة</b><span id="mixnote-t"></span></div></div>
+      <span class="lbl" id="lb-b">حدد علبتك</span>
+      <p class="freenote" id="freenote" hidden>تصلك مع كل علبة علبة مجانية بنفس اللون والطول</p>
+      <div id="boxes"></div>
       <form id="co" novalidate>
         <div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" required><p class="msg" hidden></p></div>
         <div class="field"><label for="f-phone">رقم الجوال</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right" required><p class="msg" hidden></p></div>
@@ -1008,8 +1029,13 @@ const CONFIG = {
   cities: ["الرياض","جدة","مكة المكرمة","المدينة المنورة","الدمام","الخبر","الطائف","تبوك","بريدة","أبها","خميس مشيط","حائل","جازان","نجران","أخرى"]
 };
 const OFFERS = { "1":{pairs:5,price:99,was:0,label:"علبة واحدة",line:"علبة واحدة · 5 أزواج · سعر الزوج 19.8 ر.س"}, "1+1":{pairs:10,price:149,was:298,label:"علبة + علبة",line:"علبة + علبة <span class=\"gift\">مجانًا</span> · 10 أزواج · سعر الزوج 14.9 ر.س"}, "2+2":{pairs:20,price:298,was:596,label:"علبتين + علبتين",line:"2 + 2 <span class=\"gift\">مجانًا</span> · 20 زوج · سعر الزوج 14.9 ر.س"} };
-const COLOR_NAME = { black:"أسود", white:"أبيض", mix:"مشكّل" };
-const st = { offer:"1+1", color:"black", pay:"cod", code:"" };
+const TYPES = [["diabetic","سكري"],["classic","كلاسيك"],["sport","سبورت"]];
+const GENDERS = [["men","رجالي"],["women","حريمي"]];
+const COLORS = [["white","أبيض"],["black","أسود"],["grey","رمادي"],["navy","كحلي"],["mix","مشكّل"]];
+const LENS = [["long","طويل"],["mid","متوسط"]];
+const BOXES_N = { "1":1, "1+1":1, "2+2":2 };           // عدد العلب اللي العميل بيختار لها (العلب المجانية بنفس الاختيار)
+const nameOf = (list, v) => (list.find(x => x[0] === v) || [])[1] || "";
+const st = { offer:"1+1", boxes:[], pay:"cod", code:"" };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const money = n => `${n} ${CONFIG.currency}`;
 const num = n => String(n).replace(/\d/g, d => d);
@@ -1127,12 +1153,34 @@ function setOffer(id){
   $$("#hsel button").forEach(b => b.setAttribute("aria-pressed", b.dataset.offer === id));
   $("#bar-p").innerHTML = `${money(o.price)}<small>${o.label}</small>`;
   $$("#seg-o button").forEach(b => b.setAttribute("aria-pressed", b.dataset.offer === id));
-  renderSum();
+  renderBoxes(); renderSum();
 }
 $$("#offer-wrap [data-offer]").forEach(b => { b.addEventListener("click", () => setOffer(b.dataset.offer)); b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOffer(b.dataset.offer); } }); });
 $$("#seg-o button, #hsel button").forEach(b => b.addEventListener("click", () => setOffer(b.dataset.offer)));
-$$("#seg-c button").forEach(b => b.addEventListener("click", () => { st.color = b.dataset.color; paintColor(); }));
-function paintColor(){ $$("#seg-c button").forEach(b => b.setAttribute("aria-pressed", b.dataset.color === st.color)); }
+const newBox = () => ({ type:"diabetic", gender:"men", color:"black", len:"long" });
+function renderBoxes(){
+  const n = BOXES_N[st.offer];
+  while (st.boxes.length < n) st.boxes.push({ ...(st.boxes[0] || newBox()) });
+  st.boxes.length = n;
+  const chips = (k, f, list, cur) => `<div class="bchips" role="group">${list.map(([v, t]) => `<button type="button" class="bchip" data-k="${k}" data-f="${f}" data-v="${v}" aria-pressed="${cur === v}">${t}</button>`).join("")}</div>`;
+  $("#boxes").innerHTML = st.boxes.map((b, k) => `
+    <div class="bxc">
+      <div class="bxh"><b>علبة ${k + 1}</b><small>5 أزواج · مقاس موحّد</small>${k ? `<button type="button" class="bcopy" data-k="${k}">نفس اختيار علبة 1</button>` : ""}</div>
+      ${chips(k, "type", TYPES, b.type)}
+      ${chips(k, "gender", GENDERS, b.gender)}
+      <div class="bcl"><span>اللون</span><div class="bsws" role="group" aria-label="اللون">${COLORS.map(([v, t]) => `<button type="button" class="bsw" data-k="${k}" data-f="color" data-v="${v}" aria-pressed="${b.color === v}" aria-label="${t}"><i class="sw sw-${v}"></i><em>${t}</em></button>`).join("")}</div></div>
+      ${b.color === "mix" ? `<p class="bmix">5 أزواج بألوان مختلفة في العلبة</p>` : ""}
+      <div class="bcl"><span>الطول</span>${chips(k, "len", LENS, b.len)}</div>
+    </div>`).join("");
+  $("#freenote").hidden = st.offer === "1";
+}
+$("#boxes").addEventListener("click", e => {
+  const c = e.target.closest(".bcopy");
+  if (c) { st.boxes[+c.dataset.k] = { ...st.boxes[0] }; renderBoxes(); renderSum(); return; }
+  const b = e.target.closest("[data-f]"); if (!b) return;
+  st.boxes[+b.dataset.k][b.dataset.f] = b.dataset.v; renderBoxes(); renderSum();
+});
+const boxLine = b => `${nameOf(TYPES, b.type)} · ${nameOf(GENDERS, b.gender)} · ${nameOf(COLORS, b.color)} · ${nameOf(LENS, b.len)}`;
 
 /* summary */
 function calc(){
@@ -1151,12 +1199,12 @@ function calc(){
 function renderSum(){
   const r = calc(), o = r.o;
   $("#sum").innerHTML = `
-    <div><span>${o.label} · ${o.pairs} زوج · ${COLOR_NAME[st.color]}</span><span>${money(o.price)}</span></div>
+    <div><span>${o.label} · ${o.pairs} زوج</span><span>${money(o.price)}</span></div>
+    ${st.boxes.map((b, k) => `<div class="bx"><span>علبة ${k + 1}: ${boxLine(b)}</span></div>`).join("")}
     ${r.disc ? `<div class="dsc"><span>خصم الكود (${CONFIG.coupon.pct}%)</span><span>-${money(r.disc)}</span></div>` : ""}
     <div><span>الشحن</span><span>مجاني</span></div>
     <div><span>${r.online ? "رسوم الدفع" : "رسوم الدفع عند الاستلام"}</span><span>${r.fee ? money(r.fee) : "بدون رسوم"}</span></div>
     <div class="t"><span>الإجمالي</span><span>${money(r.total)}</span></div>`;
-  const mn = $("#mixnote"); mn.hidden = st.color !== "mix"; if (st.color === "mix") $("#mixnote-t").textContent = CONFIG.mixNote[st.offer];
   const m = $("#code-msg");
   m.textContent = st.code ? r.msg : "الكود يعمل مع الدفع الأونلاين على الطلبات فوق 100 ر.س";
   m.className = "cmsg" + (st.code ? (r.ok ? " ok" : " bad") : "");
@@ -1182,7 +1230,7 @@ const dlg = $("#dlg");
 $("#f-city").innerHTML += CONFIG.cities.map(c => `<option>${c}</option>`).join("");
 function openDlg(){
   $("#v-form").hidden = false; $("#v-ok").hidden = true; $("#dlg-t").textContent = "إتمام الطلب";
-  paintColor(); setOffer(st.offer);
+  setOffer(st.offer);
   if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
 }
 function closeDlg(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
@@ -1209,7 +1257,7 @@ $("#co").addEventListener("submit", async e => {
   if (first) { first.focus(); return; }
   const o = OFFERS[st.offer];
   const r = calc();
-  const order = { offer:st.offer, pairs:o.pairs, color:st.color, price:o.price, payment:st.pay, coupon:r.ok ? st.code : "", discount:r.disc, codFee:r.fee, total:r.total,
+  const order = { offer:st.offer, pairs:o.pairs, boxes:st.boxes.map(b => ({ ...b, label:boxLine(b) })), freeBoxesSameAsPaid:st.offer !== "1", price:o.price, payment:st.pay, coupon:r.ok ? st.code : "", discount:r.disc, codFee:r.fee, total:r.total,
     name:$("#f-name").value.trim(), phone:$("#f-phone").value.trim(), city:$("#f-city").value, address:$("#f-addr").value.trim(), createdAt:new Date().toISOString() };
   const btn = $("#confirm"), err = $("#co-err");
   btn.disabled = true; btn.textContent = "جاري الإرسال…"; err.hidden = true;
@@ -1289,7 +1337,7 @@ if ("IntersectionObserver" in window && !reduce) {
   addEventListener("scroll", req, {passive:true}); addEventListener("resize", req); upd();
 })();
 
-setOffer("1+1"); paintColor();
+setOffer("1+1");
 
 (function(){ const mq=document.getElementById("mq"); if(mq && "IntersectionObserver" in window) new IntersectionObserver(([e])=>mq.classList.toggle("off",!e.isIntersecting)).observe(mq.parentElement); })();
 (function(){ const nb=document.querySelector(".nb"); if(!nb) return; if(!("IntersectionObserver" in window)){nb.classList.add("go");return;} const o=new IntersectionObserver(([e])=>{ if(e.isIntersecting){ nb.classList.add("go"); o.disconnect(); } },{threshold:.35}); o.observe(nb); })();
