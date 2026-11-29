@@ -801,6 +801,12 @@ dialog#dlg #lb-o,dialog#dlg #seg-o,dialog#dlg #lb-b,dialog#dlg #freenote,dialog#
 .och{min-height:44px;padding:0 22px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 15px Cairo,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
 .och[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
 
+/* V64: mobile first screen = rating, title, image, price; description below the CTA */
+@media (max-width:899px){
+  .hero .info>.desc{order:3;margin-top:20px;margin-bottom:0}
+  .hero .info>.pay{order:4}
+}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
