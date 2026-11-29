@@ -750,13 +750,13 @@ dialog#dlg .bfo{margin-top:10px;padding:12px;border-radius:14px;background:#F8F6
 .info .feats{margin-top:16px;margin-bottom:4px}
 
 
-/* ===== V52: old price = plain number crossed with an X, no pill ===== */
-.was{background:none;padding:0;border-radius:0;gap:0;position:relative;align-items:center;color:var(--muted)}
+/* ===== V52b: old price = readable number, thin X over it ===== */
+.was{background:none;padding:0;border-radius:0;gap:0;position:relative;align-items:center}
 .was small{display:none}
-.was s{position:relative;text-decoration:none;font-size:24px;font-weight:700;color:#9AA39B;padding:0 4px;line-height:1}
-.was s::before,.was s::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;background:#C4727E;border-radius:2px;transform:rotate(-14deg)}
-.was s::after{transform:rotate(14deg)}
-@media (max-width:899px){.was s{font-size:24px}}
+.was s{position:relative;text-decoration:none;font-size:23px;font-weight:700;color:#58635A;padding:0 6px;line-height:1.1;letter-spacing:.5px}
+.was s::before,.was s::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:#D0505F;opacity:.8;border-radius:2px;transform:rotate(-22deg)}
+.was s::after{transform:rotate(22deg)}
+@media (max-width:899px){.was s{font-size:23px}}
 
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
