@@ -740,6 +740,9 @@ dialog#dlg .bfo{margin-top:10px;padding:12px;border-radius:14px;background:#F8F6
 .info .desc{margin-top:0;margin-bottom:14px}
 @media (max-width:899px){.hero .info>.desc{order:-1;margin-top:-4px;margin-bottom:16px}}
 
+/* V51: feats back under shipping/COD strip */
+.info .feats{margin-top:16px;margin-bottom:4px}
+
 /* closing */
 .close-cta{text-align:center;padding:72px 0 84px}
 .close-cta h2{font-size:30px;margin:0 0 8px;font-weight:800}
@@ -885,13 +888,6 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
   <div class="gal">
     <div class="slides" id="slides" tabindex="0" aria-label="صور المنتج"></div>
     <div class="thumbs" id="thumbs" role="group" aria-label="اختيار الصورة"></div>
-    <ul class="feats gfeats" aria-label="مميزات لمرضى السكري">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v8l1.5 6.5A3 3 0 0 1 14.6 21H10a3 3 0 0 1-2.9-2.3L8 11z"/><path d="M8 6.5h8"/></svg><span>حافة واسعة</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c3-5 13-5 16 0-3 5-13 5-16 0Z"/><path d="M12 9.5v5"/></svg><span>خياطة ناعمة</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.3 12 3 12 3Z"/></svg><span>يمتص العرق</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><span>نانو الفضة</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>مرن ومريح</span></li>
-    </ul>
   </div>
   <div class="info">
     <a class="ir" href="#r-h" aria-label="تقييم العملاء 4.9 من 5، 227 تقييم"><span class="stars" aria-hidden="true">★★★★★</span><b>4.9</b><span>من 227 تقييم</span></a>
@@ -908,6 +904,13 @@ dialog::backdrop{background:rgba(30,42,31,.45)}
     </div>
     <div class="hcol" id="hcol" role="group" aria-label="اختر اللون"><div class="hcl"><span>اللون: <b id="hcol-n">أسود</b></span><small id="hcol-s" hidden>والعلبة المجانية بنفس اللون (تقدر تغيّرها في الطلب)</small></div><div class="hsws"><button type="button" class="hsw" data-c="white" aria-pressed="false" aria-label="أبيض"><i class="sw sw-white"></i></button><button type="button" class="hsw" data-c="black" aria-pressed="false" aria-label="أسود"><i class="sw sw-black"></i></button><button type="button" class="hsw" data-c="grey" aria-pressed="false" aria-label="رمادي"><i class="sw sw-grey"></i></button><button type="button" class="hsw" data-c="navy" aria-pressed="false" aria-label="كحلي"><i class="sw sw-navy"></i></button><button type="button" class="hsw" data-c="mix" aria-pressed="false" aria-label="مشكّل"><i class="sw sw-mix"></i></button></div></div>
     <div class="hsave"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9.5H8.3M4.7 15.5H2V6M13 9h4.4l3.1 3.2v3.3h-1.2M15.7 15.5H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span><b>شحن <span class="fs">مجاني</span></b><small>لجميع مدن المملكة</small></span></div><i aria-hidden="true"></i><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="11" rx="2.2"/><path d="M5.5 4.8h14a2 2 0 0 1 2 2V15" opacity=".45"/><circle cx="10.8" cy="13" r="2.8" stroke="#9C7A2E"/><path d="M10.8 11.8v2.4M10 13h1.6" stroke="#9C7A2E"/></svg><span><b class="ul">الدفع عند الاستلام</b><small>ادفع عند التوصيل</small></span></div></div>
+    <ul class="feats" aria-label="مميزات لمرضى السكري">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v8l1.5 6.5A3 3 0 0 1 14.6 21H10a3 3 0 0 1-2.9-2.3L8 11z"/><path d="M8 6.5h8"/></svg><span>حافة واسعة<small>بدون أستك ضاغط</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c3-5 13-5 16 0-3 5-13 5-16 0Z"/><path d="M12 9.5v5"/></svg><span>خياطة ناعمة<small>بدون حواف</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.3 12 3 12 3Z"/></svg><span>يمتص العرق<small>ويتنفس</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><span>نانو الفضة<small>لتقليل الروائح</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>مرن ومريح<small>للقدم الحساسة</small></span></li>
+    </ul>
     <div class="cta"><button class="btn" id="hero-cta" data-open><span>اطلب الآن</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
     <div class="pay" aria-label="طرق الدفع">
       <em>دفع إلكتروني آمن</em>
