@@ -54,7 +54,7 @@
     body.innerHTML = c.map((l, i) => `<div class="line">${l.img ? `<img src="${l.img}" alt="">` : '<span class="ph"></span>'}<div><b>${l.name}</b><small>${l.detail}</small>
       <div class="qty sm"><button data-i="${i}" data-d="1" aria-label="زيادة">+</button><output>${l.qty}</output><button data-i="${i}" data-d="-1" aria-label="نقص">−</button></div></div><b class="lp">${fmt(l.unit * l.qty)}</b></div>`).join('');
     const bi = c.findIndex(l => l.kind === 'box');
-    if (t.boxes === 1 && bi > -1) body.insertAdjacentHTML('beforeend', `<button type="button" class="more-box" data-i="${bi}" data-d="1"><span class="mb-ic">+</span><span class="mb-t"><b>أضف علبة ثانية من نفس المنتج</b><small>واحصل على شحن مجاني بتوفير ${fmt(D.shipping)}</small></span><span class="mb-p">+${fmt(D.boxPrice)}</span></button>`);
+    if (t.boxes === 1 && bi > -1) body.insertAdjacentHTML('beforeend', `<button type="button" class="more-box" data-i="${bi}" data-d="1"><span class="mb-ic">+</span><span class="mb-t"><b>أضف علبة ثانية</b><small>من نفس المنتج، مع شحن مجاني لطلبك</small></span><span class="mb-p">+${fmt(D.boxPrice)}</span></button>`);
     $$('[data-d]', body).forEach(b => b.onclick = () => { const cc = load(); const l = cc[+b.dataset.i]; l.qty += +b.dataset.d; if (l.qty <= 0) cc.splice(+b.dataset.i, 1); store(cc); });
     $('#drawer-ship').textContent = t.ship ? fmt(t.ship) : 'مجاني';
     $('#drawer-total').textContent = fmt(t.total);
@@ -217,6 +217,7 @@
       color: prod.colors.some(c => c.id === qs.get('c')) ? qs.get('c') : prod.colors[0].id,
       length: prod.lengths[0], qty: 1, offer: false
     };
+    pdp._st = st;
     const picked = new Set();
     const main = $('#g-main');
     const thumbs = $$('#g-thumbs button');
@@ -242,6 +243,7 @@
     const sizeHint = g => ({ 'رجالي': 'يناسب 40 إلى 45', 'نسائي': 'يناسب 36 إلى 40', 'شباب': 'يناسب 40 إلى 45', 'بنات': 'يناسب 36 إلى 40' })[g] || '';
 
     function render() {
+      document.dispatchEvent(new Event('favpaint'));
       $('#color-photos').innerHTML = prod.colors.map(c => `<button type="button" class="cp ${c.id === st.color ? 'on' : ''}" data-color="${c.id}" aria-label="${c.name}" aria-pressed="${c.id === st.color}"><img src="img/${D.vimg[prod.id][c.id]}" alt=""><span style="background:${c.hex}"></span></button>`).join('');
       $('#sel-color').textContent = colorName(st.color);
       $('#size-hint').textContent = sizeHint(st.gender);
@@ -286,13 +288,56 @@
   /* ---------- favourites (hearts on cards and the product page), kept on this device ---------- */
   const FKEY = 'dodo_favs';
   const favs = new Set((() => { try { return JSON.parse(localStorage.getItem(FKEY)) || []; } catch (e) { return []; } })());
-  const favKey = b => b.dataset.fav || (pdp ? pdp.dataset.product : '');
+  const favKey = b => b.dataset.fav || (pdp && pdp._st ? pdp.dataset.product + '|' + pdp._st.gender : '');
   function paintFav(b) { const on = favs.has(favKey(b)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'إزالة من المفضلة' : 'أضف للمفضلة'); }
-  $$('.fav-c, #fav').forEach(b => { paintFav(b); b.onclick = e => {
-    e.preventDefault(); const k = favKey(b); if (favs.has(k)) favs.delete(k); else favs.add(k);
+  const favGrid = $('#fav-grid');
+  function syncFav() {
+    $$('.fav-c, #fav').forEach(paintFav);
+    $$('.fav-count').forEach(c => { c.textContent = favs.size; c.classList.toggle('on', favs.size > 0); });
+    if (favGrid) {
+      let n = 0;
+      $$('.pcard', favGrid).forEach(c => { const on = favs.has(c.dataset.pid + '|' + c.dataset.gender); c.hidden = !on; if (on) n++; });
+      $('#fav-empty').hidden = n > 0; favGrid.hidden = n === 0;
+      $('#fav-n').textContent = n ? (n === 1 ? 'منتج واحد' : n === 2 ? 'منتجين' : n + ' منتجات') : '';
+    }
+  }
+  $$('.fav-c, #fav').forEach(b => { b.onclick = e => {
+    e.preventDefault(); const k = favKey(b); if (!k) return; if (favs.has(k)) favs.delete(k); else favs.add(k);
     try { localStorage.setItem(FKEY, JSON.stringify([...favs])); } catch (er) {}
-    $$('.fav-c, #fav').forEach(paintFav); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    syncFav(); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    $$('.fav-count').forEach(c => { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); });
   }; });
+  document.addEventListener('favpaint', syncFav);
+  syncFav();
+
+  /* ---------- hero slider ---------- */
+  const hs = $('#hero-slides');
+  if (hs) {
+    const imgs = $$('.hero-img', hs), dots = $$('.hero-dots button', hs);
+    let hi = 0, timer;
+    const go = i => { hi = (i + imgs.length) % imgs.length; imgs.forEach((im, k) => im.classList.toggle('on', k === hi)); dots.forEach((d, k) => { d.classList.toggle('on', k === hi); d.setAttribute('aria-selected', k === hi); }); };
+    const play = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.body.classList.contains('shot')) timer = setInterval(() => go(hi + 1), 5000); };
+    dots.forEach((d, k) => d.onclick = () => { go(k); play(); });
+    let x0 = null;
+    hs.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    hs.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(hi + (dx > 0 ? 1 : -1)); play(); } x0 = null; });
+    play();
+  }
+
+  /* ---------- card photo slider: each card cycles through its photos while on screen ---------- */
+  const slideCards = $$('.pimg[data-slides]');
+  if (slideCards.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.body.classList.contains('shot')) {
+    const vis = new Set();
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }), { threshold: .5 });
+    slideCards.forEach(c => { c._i = 0; io.observe(c); });
+    setInterval(() => vis.forEach(c => {
+      if (c.matches(':hover')) return;
+      const sl = $$('.sl', c), dots = $$('.pdots i', c);
+      c._i = (c._i + 1) % (sl.length + 1);
+      sl.forEach((im, k) => im.classList.toggle('on', k === c._i - 1));
+      dots.forEach((d, k) => d.classList.toggle('on', k === c._i));
+    }), 1300);
+  }
 
   /* ---------- checkout ---------- */
   const co = $('#checkout');

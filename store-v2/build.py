@@ -6,7 +6,7 @@ import json, os, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from data import COLORS, PRODUCTS, VIMG, CATS, BEST, ADDONS, REVIEWS, ICONS, TAGLINE, HOVER  # noqa: E402
+from data import COLORS, PRODUCTS, VIMG, CATS, BEST, ADDONS, REVIEWS, ICONS, TAGLINE, HOVER, SLIDES  # noqa: E402
 
 # ---------------- pricing (proposal) ----------------
 BOX_PRICE = 99          # one box = 5 pairs, VAT included
@@ -60,7 +60,7 @@ def header():
 <button class="icon-btn menu-btn" id="menu-btn" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <a class="logo" href="index.html" aria-label="دودوليزا، الصفحة الرئيسية"><img src="img/logo-green.webp" alt="دودوليزا"></a>
 <nav class="nav" id="nav">{nav}</nav>
-<button class="icon-btn cart-btn" data-open-cart aria-label="السلة">{icon("bag",22)}<span class="cart-count">0</span></button>
+<div class="h-acts"><a class="icon-btn fav-link" href="favorites.html" aria-label="المفضلة">{icon("heart",22)}<span class="fav-count"></span></a><button class="icon-btn cart-btn" data-open-cart aria-label="السلة">{icon("bag",22)}<span class="cart-count">0</span></button></div>
 </div></header>'''
 
 def drawer():
@@ -152,11 +152,13 @@ def product_card(p, gender, color, rank=None):
         tag = ""
     stars = f'<span class="stars" aria-label="التقييم {p["rating"]} من 5">★★★★★<small>{p["rating"]}</small></span>' if p["rating"] else '<span class="stars muted">خط جديد</span>'
     href = f'{p["page"]}?g={gender}&c={color}'
-    hov = HOVER[p["id"]]
-    hover = f'<img class="i2" src="img/{hov}" alt="" aria-hidden="true" loading="lazy">' if hov != VIMG[p["id"]][color] else ""
+    extra = [x for x in SLIDES[p["id"]] if x != VIMG[p["id"]][color]][:3]
+    hover = "".join(f'<img class="sl" src="img/{x}" alt="" aria-hidden="true" loading="lazy">' for x in extra)
+    hover += '<span class="pdots" aria-hidden="true">' + "".join(f'<i{" class=on" if k == 0 else ""}></i>' for k in range(len(extra) + 1)) + '</span>'
+
     sw = "".join(f'<button type="button" data-sw="{c["id"]}" style="--c:{c["hex"]}" aria-label="{c["name"]}" aria-pressed="{str(c["id"]==color).lower()}"{" class=on" if c["id"]==color else ""}></button>' for c in COLORS)
     return f'''<article class="pcard ln-{p["id"]}" data-pid="{p["id"]}" data-gender="{gender}" data-color="{color}">
-<div class="pmedia"><a class="pimg" href="{href}"><img class="i1" src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {cname(color)}" loading="lazy">{hover}{tag}</a><button type="button" class="fav-c" data-fav="{p["id"]}|{gender}" aria-label="أضف للمفضلة" aria-pressed="false">{icon("heart",18)}</button></div>
+<div class="pmedia"><a class="pimg" href="{href}" data-slides><img class="i1" src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {cname(color)}" loading="lazy">{hover}{tag}</a><button type="button" class="fav-c" data-fav="{p["id"]}|{gender}" aria-label="أضف للمفضلة" aria-pressed="false">{icon("heart",18)}</button></div>
 <div class="pbody"><a class="pname" href="{href}">{p["short"].replace(p["line"], f'<span class="kw">{p["line"]}</span>', 1)} {gender}، <span class="pcol">{cname(color)}</span></a>
 <span class="ptag">{TAGLINE[p["id"]]}</span>
 <div class="prow"><div class="pprice"><b>{BOX_PRICE}</b><span>ر.س</span></div><span class="ppill">5 أزواج</span></div>
@@ -196,7 +198,7 @@ def build_home():
     feat_html = "".join(f'<div class="feat">{icon(i,30)}<h3>{a}</h3><p>{b}</p></div>' for i, a, b in feats)
     body = f'''
 <section class="hero" data-section="hero">
-<img class="hero-img" src="img/g-black-bench.webp" alt="رجل بثوب أبيض يلبس شراب دودوليزا الأسود">
+<div class="hero-slides" id="hero-slides" aria-roledescription="عرض صور"><img class="hero-img on" src="img/g-black-bench.webp" alt="رجل بثوب أبيض يلبس شراب دودوليزا الأسود" style="--op:35% 78%;--opm:38% 82%"><img class="hero-img" src="img/g-navy-sofa.webp" alt="شراب دودوليزا الكحلي في المجلس" loading="lazy" style="--op:50% 72%;--opm:62% 72%"><img class="hero-img" src="img/g-grey-stretch.webp" alt="شراب دودوليزا الرمادي يتمدد بسهولة" loading="lazy" style="--op:40% 55%;--opm:42% 58%"><div class="hero-dots" role="tablist" aria-label="صور الهيرو"><button type="button" class="on" aria-label="الصورة 1"></button><button type="button" aria-label="الصورة 2"></button><button type="button" aria-label="الصورة 3"></button></div></div>
 <div class="hero-shade"></div>
 <div class="wrap hero-in">
 <h1>لأن قدمك تستاهل، صمّمنا لك شراب <mark class="hl">مصمَّم خصيصًا</mark> لراحتها</h1>
@@ -303,6 +305,15 @@ def build_product(p):
     page(p["page"], f'{p["name"]} | دودوليزا', p["one"], body, sticky=True, extra_cls="zpdp")
 
 # ---------------- checkout / thank you ----------------
+def build_favorites():
+    cards = "".join(product_card(p, g, "black") for p in PRODUCTS for g in p["genders"])
+    body = f'''<section class="sec fav-page"><div class="wrap">
+<div class="fav-head"><h1>المفضلة</h1><p>الموديلات اللي حفظتها، وتفضل محفوظة على جهازك.</p><span class="fav-n" id="fav-n"></span></div>
+<div class="fav-empty" id="fav-empty"><span class="fe-ic">{icon("heart",30)}</span><h2>ما حفظت أي منتج لسه</h2><p>اضغط على القلب في أي منتج، وتلاقيه هنا وقت ما تحتاجه.</p><a class="btn btn-primary" href="collection-best.html">تسوّق الأكثر مبيعًا</a></div>
+<div class="grid fav-grid" id="fav-grid">{cards}</div>
+</div></section>'''
+    page("favorites.html", "المفضلة | دودوليزا", "المنتجات المحفوظة في المفضلة", body)
+
 def build_checkout():
     cities = ["الرياض", "جدة", "مكة المكرمة", "المدينة المنورة", "الدمام", "الخبر", "الطائف", "تبوك", "بريدة", "أبها", "خميس مشيط", "حائل", "جازان", "نجران", "الأحساء", "مدينة أخرى"]
     bag = ADDONS[1]
@@ -325,7 +336,7 @@ def build_checkout():
 <p class="note">في نسخة المعاينة ما يُخصم أي مبلغ. نأكد طلبك على واتساب قبل الشحن.</p>
 </form></div>
 <aside class="co-side"><div class="panel" data-section="co-summary"><h2>ملخص طلبك</h2><div id="co-lines"></div>
-<button type="button" class="more-box" id="co-more" hidden><span class="mb-ic">{icon("plus",18)}</span><span class="mb-t"><b>أضف علبة ثانية من نفس المنتج</b><small>واحصل على شحن مجاني بتوفير {SHIPPING} ر.س</small></span><span class="mb-p">+{BOX_PRICE} ر.س</span></button>
+<button type="button" class="more-box" id="co-more" hidden><span class="mb-ic">{icon("plus",18)}</span><span class="mb-t"><b>أضف علبة ثانية</b><small>من نفس المنتج، مع شحن مجاني لطلبك</small></span><span class="mb-p">+{BOX_PRICE} ر.س</span></button>
 <label class="bump" data-section="co-bump"><input type="checkbox" id="bump"><span class="ai">{icon(bag["icon"],24)}</span><span><b>أضف {bag["name"]}</b><small>{bag["why"]} +{bag["price"]} ر.س</small></span></label>
 <div class="sum-line"><span>المجموع</span><span id="co-sub"></span></div>
 <div class="sum-line"><span>الشحن</span><span id="co-ship"></span></div>
@@ -355,6 +366,7 @@ def main():
     for p in PRODUCTS:
         build_product(p)
     build_checkout()
+    build_favorites()
     build_thanks()
     print("built")
 

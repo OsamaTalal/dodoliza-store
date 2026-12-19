@@ -50,7 +50,7 @@ BEST = [("diabetic", "رجالي", "black"), ("classic", "رجالي", "white"),
         ("diabetic", "رجالي", "navy"), ("youth", "شباب", "black"), ("classic", "نسائي", "grey"), ("youth", "بنات", "white")]
 ADDONS = [
     {"id": "cream", "name": "كريم ترطيب للقدم الجافة", "note": "مقترح: يحتاج مورد", "price": 49, "icon": "drop", "why": "القدم الجافة تتشقق، والترطيب اليومي جزء من روتين العناية."},
-    {"id": "bag",   "name": "كيس غسيل شبكي للشرابات", "note": "مقترح: يحتاج مورد", "price": 19, "icon": "bag",  "why": "يحافظ على نعومة البامبو ويمنع ضياع الأزواج في الغسالة."},
+    {"id": "bag",   "name": "3 أزواج شراب قصير للرياضة والبيت", "note": "مقترح: من نفس خامة البامبو", "price": 39, "icon": "box",  "why": "خفيف وقصير للجيم والمشي ولبس البيت، من نفس الخامة الناعمة."},
     {"id": "slipper","name": "شبشب بيت ناعم بنعل طري", "note": "مقترح: يحتاج مورد", "price": 89, "icon": "home", "why": "يكمل راحة الشراب داخل البيت ويحمي القدم من الأرض الباردة."},
 ]
 # Review text is copied from the client's live pages (socks.dodoliza.com and the product page on dodoliza.com).
@@ -94,3 +94,6 @@ ICONS = {
 TAGLINE = {"diabetic": "حافة واسعة ما تضغط على الساق", "classic": "ناعم ويتنفس من الصبح للمغرب", "youth": "قصير وخفيف للجامعة والجيم"}
 # second photo shown when the shopper hovers a card on desktop
 HOVER = {"diabetic": "g-black-bench.webp", "classic": "g-black-stand.webp", "youth": "g-colors.webp"}
+
+# extra photos each card cycles through (lifestyle, box, colours)
+SLIDES = {"diabetic": ["g-black-bench.webp", "box-open.webp", "g-colors.webp"], "classic": ["g-black-stand.webp", "card-box-1.webp", "g-colors.webp"], "youth": ["g-colors.webp", "box-white.webp", "g-grey-stretch.webp"]}

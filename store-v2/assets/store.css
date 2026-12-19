@@ -784,3 +784,39 @@ mark.u{background:linear-gradient(transparent 58%,#F2DFA9 58%);color:inherit;pad
 .more-box .mb-t b{display:block;color:var(--ink);font-family:var(--head);font-weight:600;font-size:15px}
 .more-box .mb-t small{display:block;color:var(--palm-2);font-size:13px;margin-top:2px}
 .more-box .mb-p{flex:0 0 auto;background:var(--palm);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+/* round 8: header favourites, favourites page, hero slider */
+.h-acts{display:flex;align-items:center;gap:2px}
+.fav-link{color:var(--ink)} .fav-link svg{width:22px;height:22px}
+.fav-count{position:absolute;top:4px;left:2px;min-width:18px;height:18px;border-radius:9px;background:#C2413A;color:#fff;font-size:11px;font-weight:700;display:none;place-items:center;padding:0 4px}
+.fav-count.on{display:grid} .fav-count.bump{animation:cbump .5s cubic-bezier(.2,.8,.2,1)}
+.fav-page .fav-head{text-align:center;margin-bottom:26px}
+.fav-page .fav-head h1{font-size:clamp(28px,3.4vw,40px);color:var(--palm)}
+.fav-page .fav-head p{color:var(--muted);margin-top:6px}
+.fav-n{display:inline-block;margin-top:12px;background:var(--mist);color:var(--palm);border-radius:999px;padding:4px 14px;font-weight:600;font-size:14px}
+.fav-n:empty{display:none}
+.fav-empty{max-width:420px;margin:10px auto 0;text-align:center;padding:40px 22px;border:1.5px dashed #C9D6C4;border-radius:18px;background:#FAFBF9}
+.fav-empty[hidden],.fav-grid[hidden],.pcard[hidden]{display:none}
+.fav-empty .fe-ic{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 14px;border-radius:50%;background:#FBECEA;color:#C2413A}
+.fav-empty h2{font-size:21px;margin-bottom:6px}
+.fav-empty p{color:var(--muted);margin-bottom:20px}
+.hero-slides{position:absolute;inset:0;overflow:hidden}
+.hero-slides .hero-img{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:var(--op,center);opacity:0;transform:scale(1.06);transition:opacity 1.1s ease,transform 6s ease}
+.hero-slides .hero-img.on{opacity:1;transform:scale(1)}
+.hero-dots{position:absolute;z-index:3;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.hero-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .3s ease,background .3s ease}
+.hero-dots button.on{width:26px;background:#fff}
+@media (min-width:601px){.hero-dots{left:40px;transform:none}}
+@media (max-width:600px){
+  .hero-slides{position:relative;height:56svh;min-height:330px}
+  .hero-slides .hero-img{object-position:var(--opm,center)}
+  .hero-dots{bottom:76px}
+  .h-acts .icon-btn{width:40px}
+}
+@media (prefers-reduced-motion:reduce){.hero-slides .hero-img{transition:none;transform:none}}
+body.shot .hero-slides .hero-img{transition:none}
+/* round 8: card photo slider */
+.pimg .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
+.pimg .sl.on{opacity:1}
+.pdots{position:absolute;z-index:2;bottom:12px;right:12px;display:flex;gap:4px}
+.pdots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.08);transition:width .3s ease,background .3s ease}
+.pdots i.on{width:16px;background:#fff}
