@@ -295,3 +295,5 @@ html,body{overflow-x:clip}
 
 body.shot .sticky-buy{display:none!important}
 @media (max-width:520px){.features{grid-template-columns:1fr 1fr}.feat{padding:16px}}
+
+@media (max-width:900px){.co>div:last-child{order:-1}}
