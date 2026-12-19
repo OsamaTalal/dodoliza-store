@@ -10,8 +10,8 @@
 <a class="logo" href="index.html" aria-label="دودوليزا، الصفحة الرئيسية"><img src="img/logo-green.webp" alt="دودوليزا"></a>
 <nav class="nav" id="nav"><a href="collection-best.html">الأكثر مبيعًا</a><a href="collection-diabetic.html">مرضى السكري</a><a href="collection-classic.html">الكلاسيك</a><a href="collection-youth.html">الشبابي</a></nav>
 <button class="icon-btn cart-btn" data-open-cart aria-label="السلة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-count">0</span></button>
-</div></header><main><div class="wrap"><div class="co" id="checkout">
-<div class="co-main"><h1 data-section="co-title">إتمام الطلب</h1><p class="sub">صفحة واحدة، وخمس خانات بس.</p>
+</div></header><main><div class="wrap"><div class="co-head" data-section="co-title"><h1>إتمام الطلب</h1><p class="sub">خمس خانات، ونأكد طلبك معك على واتساب قبل الشحن.</p></div><div class="co" id="checkout">
+<div class="co-main">
 <form id="co-form" class="panel" novalidate data-section="co-form">
 <h2>بيانات التوصيل</h2>
 <label class="field">الاسم الكامل<input required name="name" autocomplete="name" placeholder="مثال: عبدالله محمد"></label>
@@ -29,6 +29,7 @@
 <p class="note">في نسخة المعاينة ما يُخصم أي مبلغ. نأكد طلبك على واتساب قبل الشحن.</p>
 </form></div>
 <aside class="co-side"><div class="panel" data-section="co-summary"><h2>ملخص طلبك</h2><div id="co-lines"></div>
+<button type="button" class="more-box" id="co-more" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span><b>أضف علبة ثانية بنفس الموديل</b><small>+99 ر.س، والشحن يصير مجاني فتوفّر 25 ر.س</small></span></button>
 <label class="bump" data-section="co-bump"><input type="checkbox" id="bump"><span class="ai"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span><b>أضف كيس غسيل شبكي للشرابات</b><small>يحافظ على نعومة البامبو ويمنع ضياع الأزواج في الغسالة. +19 ر.س</small></span></label>
 <div class="sum-line"><span>المجموع</span><span id="co-sub"></span></div>
 <div class="sum-line"><span>الشحن</span><span id="co-ship"></span></div>

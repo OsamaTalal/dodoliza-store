@@ -276,10 +276,15 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.35;letter-spacing
 .note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
 
 /* checkout */
-.co{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;padding:28px 0 20px;align-items:start}
+.co-head{padding:28px 0 0}
+.co{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;padding:4px 0 20px;align-items:start}
+.more-box{display:flex;gap:12px;align-items:center;width:100%;text-align:right;background:var(--mist);border:0;border-radius:var(--r-btn);padding:12px 14px;margin-top:12px;color:var(--palm)}
+.more-box b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
+.more-box small{color:var(--muted);font-size:13px}
+.more-box[hidden]{display:none}
 .co>*{min-width:0}
-.co h1{font-size:clamp(24px,3vw,32px);color:var(--palm)}
-.co .sub{color:var(--muted)}
+.co-head h1{font-size:clamp(24px,3vw,32px);color:var(--palm)}
+.co-head .sub{color:var(--muted)}
 .panel{border:1px solid var(--line);border-radius:var(--r-panel);padding:22px;margin-top:16px;background:#fff}
 .panel h2{font-size:18px;margin-bottom:12px}
 .field{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14.5px;margin-bottom:14px}

@@ -250,8 +250,8 @@ def build_product(p):
 def build_checkout():
     cities = ["الرياض", "جدة", "مكة المكرمة", "المدينة المنورة", "الدمام", "الخبر", "الطائف", "تبوك", "بريدة", "أبها", "خميس مشيط", "حائل", "جازان", "نجران", "الأحساء", "مدينة أخرى"]
     bag = ADDONS[1]
-    body = f'''<div class="wrap"><div class="co" id="checkout">
-<div class="co-main"><h1 data-section="co-title">إتمام الطلب</h1><p class="sub">صفحة واحدة، وخمس خانات بس.</p>
+    body = f'''<div class="wrap"><div class="co-head" data-section="co-title"><h1>إتمام الطلب</h1><p class="sub">خمس خانات، ونأكد طلبك معك على واتساب قبل الشحن.</p></div><div class="co" id="checkout">
+<div class="co-main">
 <form id="co-form" class="panel" novalidate data-section="co-form">
 <h2>بيانات التوصيل</h2>
 <label class="field">الاسم الكامل<input required name="name" autocomplete="name" placeholder="مثال: عبدالله محمد"></label>
@@ -269,6 +269,7 @@ def build_checkout():
 <p class="note">في نسخة المعاينة ما يُخصم أي مبلغ. نأكد طلبك على واتساب قبل الشحن.</p>
 </form></div>
 <aside class="co-side"><div class="panel" data-section="co-summary"><h2>ملخص طلبك</h2><div id="co-lines"></div>
+<button type="button" class="more-box" id="co-more" hidden>{icon("truck",22)}<span><b>أضف علبة ثانية بنفس الموديل</b><small>+{BOX_PRICE} ر.س، والشحن يصير مجاني فتوفّر {SHIPPING} ر.س</small></span></button>
 <label class="bump" data-section="co-bump"><input type="checkbox" id="bump"><span class="ai">{icon(bag["icon"],24)}</span><span><b>أضف {bag["name"]}</b><small>{bag["why"]} +{bag["price"]} ر.س</small></span></label>
 <div class="sum-line"><span>المجموع</span><span id="co-sub"></span></div>
 <div class="sum-line"><span>الشحن</span><span id="co-ship"></span></div>

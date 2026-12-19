@@ -146,9 +146,11 @@
       const total = t.total - disc;
       $('#co-total').textContent = fmt(total);
       $('#co-btn').textContent = `تأكيد الطلب، ${fmt(total)}`;
+      $('#co-more').hidden = t.boxes !== 1;
       $$('.pm').forEach(p => { p.classList.toggle('on', p.dataset.pay === pay); p.setAttribute('aria-pressed', p.dataset.pay === pay); });
     }
     $$('.pm').forEach(p => p.onclick = () => { pay = p.dataset.pay; render(); });
+    $('#co-more').onclick = () => { const l = cart.find(x => x.kind === 'box'); if (l) { l.qty += 1; store(cart); render(); } };
     const bi = $('#bump'); bi.onchange = () => { bump = bi.checked; bi.closest('.bump').classList.toggle('on', bump); render(); };
     $('#co-form').onsubmit = e => { e.preventDefault(); const f = e.target; if (!f.checkValidity()) { f.reportValidity(); return; } location.href = 'thank-you.html'; };
     render();
