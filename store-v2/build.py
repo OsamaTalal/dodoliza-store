@@ -41,7 +41,7 @@ PRODUCTS = [
      "images": imgs(("g-black-bench.webp", "حافة واسعة ما تترك علامة"), ("card-black-1.webp", "تتمدد بسهولة وتلبسها بدون شد"),
                     ("g-grey-stretch.webp", "لبس سهل حتى مع صعوبة الانحناء"), ("fabric.webp", "خيوط فضة داخل النسيج"),
                     ("g-navy-sofa.webp", "مريح للبيت والمجلس"), ("card-box-1.webp", "5 أزواج في كل علبة"), ("g-colors.webp", "4 ألوان")),
-     "features": [("cuff", "حافة واسعة", "ما تضغط ولا تعلّم"), ("seam", "خياطة ناعمة", "بدون حواف عند الأصابع"), ("leaf", "ألياف بامبو", "تتنفس وتمتص الرطوبة"), ("spark", "نانو الفضة", "ريحة أقل طول اليوم"), ("size", "مقاس موحد", "40 إلى 45")],
+     "features": [("cuff", "حافة واسعة", "ما تضغط ولا تعلّم"), ("seam", "خياطة ناعمة", "بدون حواف عند الأصابع"), ("leaf", "ألياف بامبو", "تتنفس وتمتص الرطوبة"), ("spark", "نانو الفضة", "ريحة أقل طول اليوم"), ("size", "رجالي ونسائي", "مقاسان")],
      },
     {"id": "classic", "page": "product-classic.html", "line": "الكلاسيك",
      "name": "شراب البامبو الكلاسيك بنانو الفضة", "short": "شراب الكلاسيك",
@@ -49,7 +49,7 @@ PRODUCTS = [
      "badge": "جديد", "rating": "4.9", "genders": ["رجالي", "نسائي"], "colors": COLORS, "lengths": ["طويل", "متوسط"],
      "images": imgs(("g-black-stand.webp", "يناسب الثوب والحذاء الرسمي"), ("g-colors.webp", "4 ألوان"), ("card-black-2.webp", "نعومة البامبو"),
                     ("fabric.webp", "خيوط فضة داخل النسيج"), ("card-white-2.webp", "أبيض للثوب"), ("box-open.webp", "5 أزواج في كل علبة")),
-     "features": [("leaf", "ألياف بامبو", "أنعم من القطن"), ("spark", "نانو الفضة", "ريحة أقل"), ("drop", "يمتص الرطوبة", "قدم ناشفة"), ("wind", "يتنفس", "مناسب للحر"), ("size", "مقاس موحد", "40 إلى 45")],
+     "features": [("leaf", "ألياف بامبو", "أنعم من القطن"), ("spark", "نانو الفضة", "ريحة أقل"), ("drop", "يمتص الرطوبة", "قدم ناشفة"), ("wind", "يتنفس", "مناسب للحر"), ("size", "رجالي ونسائي", "مقاسان")],
      },
     {"id": "youth", "page": "product-youth.html", "line": "الشبابي",
      "name": "شراب البامبو الشبابي القصير بنانو الفضة", "short": "الشبابي القصير",
@@ -224,7 +224,7 @@ def build_home():
 <h1>راحة تحسّها من أول لبسة</h1>
 <p class="lead">حافة واسعة ما تضغط على الساق، وخياطة ناعمة عند الأصابع، ونسيج بامبو يتنفس طول اليوم. مصمم لراحة القدم الحساسة ولليوم الطويل.</p>
 <div class="ctas"><a class="btn btn-primary" href="product-diabetic.html">تسوّق شراب السكري</a><a class="btn btn-ghost" href="product-classic.html">تسوّق الكلاسيك</a></div>
-<div class="hero-points"><span>5 أزواج في كل علبة</span><span>4 ألوان</span><span>مقاس 40 إلى 45</span></div></div>
+<div class="hero-points"><span>5 أزواج في كل علبة</span><span>4 ألوان</span><span>رجالي ونسائي وشبابي</span></div></div>
 <div class="hero-media"><img src="img/hero-gen.webp" alt="شراب دودوليزا الأسود مع علبة 5 أزواج"></div>
 </div></section>
 {trust_bar()}
@@ -243,7 +243,7 @@ def build_home():
 <div class="feat"><div class="ic">{icon("leaf")}</div><h3>ألياف بامبو</h3><p>أنعم من القطن، تمتص الرطوبة وتخلي القدم ناشفة.</p></div>
 <div class="feat"><div class="ic">{icon("spark")}</div><h3>خيوط نانو الفضة</h3><p>داخل النسيج نفسه، تقلل الريحة طول اليوم.</p></div>
 <div class="feat"><div class="ic">{icon("wind")}</div><h3>يتنفس في الحر</h3><p>مناسب لصيف المملكة والمشاوير الطويلة.</p></div>
-<div class="feat"><div class="ic">{icon("size")}</div><h3>مقاس واحد مريح</h3><p>يناسب من 40 إلى 45 بدون ما يشد.</p></div>
+<div class="feat"><div class="ic">{icon("size")}</div><h3>مقاسات تناسب الكل</h3><p>رجالي ونسائي وشبابي، بدون ما يشد.</p></div>
 </div></div></section>
 <section class="sec" data-section="compare"><div class="wrap"><div class="sec-head"><h2>دودوليزا مقابل الشراب القطن العادي</h2></div>
 <div class="compare"><table><thead><tr><th></th><th>دودوليزا</th><th>قطن عادي</th></tr></thead><tbody>
