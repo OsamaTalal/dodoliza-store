@@ -204,8 +204,8 @@ h1,h2,h3{line-height:1.35;margin:0}
 /* drawer */
 .overlay{position:fixed;inset:0;background:rgba(10,20,12,.45);opacity:0;pointer-events:none;transition:.25s;z-index:60}
 .overlay.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;left:0;width:min(420px,100%);background:#fff;z-index:61;transform:translateX(-105%);transition:transform .3s ease;display:flex;flex-direction:column}
-.drawer.on{transform:none}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(420px,100%);background:#fff;z-index:61;transform:translateX(105%);visibility:hidden;transition:transform .3s ease;display:flex;flex-direction:column}
+.drawer.on{transform:none;visibility:visible}
 .drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);font-weight:800}
 .drawer .db{flex:1;overflow:auto;padding:16px 18px}
 .drawer .df{border-top:1px solid var(--line);padding:16px 18px}
@@ -291,7 +291,7 @@ h1,h2,h3{line-height:1.35;margin:0}
   .row2{grid-template-columns:1fr}
 }
 .pdp>*,.co>*,.hero .wrap>*,.split>*{min-width:0}
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 
 body.shot .sticky-buy{display:none!important}
 @media (max-width:520px){.features{grid-template-columns:1fr 1fr}.feat{padding:16px}}
