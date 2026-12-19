@@ -77,7 +77,7 @@ def footer():
     return f'''<footer class="footer" data-section="footer"><div class="wrap"><div class="cols">
 <div class="about"><img src="img/logo-white.webp" alt="دودوليزا" width="120"><p>شرابات بامبو بخيوط الفضة، مصممة لراحة القدم في اليوم الطويل. متجر سعودي مسجّل.</p>
 <h4 class="pay-h">طرق الدفع</h4>{paymarks()}</div>
-<div><h4>تسوّق</h4>{shop}<a href="index.html#gift">هدية للأهل</a></div>
+<div><h4>تسوّق</h4>{shop}<a href="favorites.html">المفضلة</a></div>
 <div><h4>المساعدة</h4><a href="#">تتبع طلبك</a><a href="#">الشحن والتوصيل</a><a href="#">الاستبدال والاسترجاع</a><a href="#">الخصوصية</a></div>
 <div><h4>تواصل معنا</h4><a href="#">واتساب خدمة العملاء</a><a href="#">من نحن</a><a href="index.html#faq">الأسئلة الشائعة</a></div>
 </div><div class="legal"><span>© 2026 دودوليزا. الرقم الضريبي ووثيقة المركز السعودي للأعمال تظهر هنا.</span><span>نسخة معاينة، والأسعار مقترحة للاختبار.</span></div></div></footer>'''
@@ -228,9 +228,6 @@ def build_home():
 <p>كل علبة بلون وطول واحد، بسعر {BOX_PRICE} ر.س شامل الضريبة. تبغى أكثر من لون؟ أضف علبة لكل لون، والشحن يصير مجاني من علبتين.</p>
 <a class="btn btn-primary" href="collection-best.html">اختر علبتك</a></div></div></section>
 {reviews_block()}
-<section class="sec" id="gift" data-section="gift"><div class="wrap gift">
-<div><h2>اهتمامك براحة أهلك يبان في التفاصيل</h2><p>علبة مرتبة فيها 5 أزواج، تقدر تهديها للوالد أو الوالدة، ونوصلها باسمك مع بطاقة.</p>
-<a class="btn btn-light" href="collection-diabetic.html">جهّز الهدية</a></div><img src="img/g-gift-box.webp" alt="علبة دودوليزا الهدية" loading="lazy"></div></section>
 {faq_block()}'''
     page("index.html", "دودوليزا | شرابات بامبو بخيوط الفضة", "شرابات بامبو بخيوط الفضة بحافة واسعة ما تضغط. شراب السكري والكلاسيك والشبابي.", body)
 
@@ -277,7 +274,6 @@ def build_product(p):
 <div class="opt-label">المقاس<small id="size-hint"></small></div><div class="seg" id="seg-gender"></div>
 <div class="opt-label">الطول</div><div class="seg" id="seg-length"></div></div>
 <div class="zsec" data-section="pdp-upsell"><h2>كمّل راحتك <span aria-hidden="true">✨</span></h2><p>إضافات مختارة تنضاف لنفس الطلب، واللي تعلّم عليه يدخل في السعر</p><div class="upsell" id="upsell">{ups}</div></div>
-<a class="zgift" href="#">{icon("gift",24)}<span><b>أرسلها كهدية</b><small>نغلّفها ونوصلها باسمك لمن تحب</small></span>{icon("chev",18)}</a>
 <div class="zsec" data-section="pdp-promise"><h2>وعد دودوليزا لك</h2><div class="pgrid">{prom}</div></div>
 <div class="insts" data-section="pdp-installments">
 <div class="instbox"><p><b class="em js-inst"></b> شهريًا لمدة <b>4 أشهر</b>، <mark class="u">بدون فوائد</mark>. <a href="#">تعرّف على خياراتك</a></p>{PAYMARKS["tamara"]}</div>
@@ -290,7 +286,7 @@ def build_product(p):
 <section class="zband" data-section="pdp-craft"><h2 class="divh"><span>صُنع ليريح قدمك</span></h2>
 <figure class="craft"><img src="img/card-black-1.webp" alt="شراب دودوليزا الأسود مشدود باليدين" loading="lazy">{co}</figure></section>
 <section class="zband" data-section="pdp-inbox"><h2 class="divh"><span>داخل كل علبة</span></h2>
-<div class="inbox"><img src="img/card-box-1.webp" alt="علبة دودوليزا وفيها 5 أزواج" loading="lazy"><ul><li>{icon("box",26)}<b>5 أزواج</b><small>بنفس اللون والطول</small></li><li>{icon("gift",26)}<b>علبة مرتبة</b><small>تنفع هدية للأهل</small></li><li>{icon("shield",26)}<b>استبدال 14 يوم</b><small>لو المقاس ما ناسبك</small></li></ul></div></section>
+<div class="inbox"><img src="img/card-box-1.webp" alt="علبة دودوليزا وفيها 5 أزواج" loading="lazy"><ul><li>{icon("box",26)}<b>5 أزواج</b><small>بنفس اللون والطول</small></li><li>{icon("gift",26)}<b>علبة مرتبة</b><small>تحفظ الأزواج نظيفة</small></li><li>{icon("shield",26)}<b>استبدال 14 يوم</b><small>لو المقاس ما ناسبك</small></li></ul></div></section>
 <section class="narrow acc zacc" data-section="pdp-details">
 <details open><summary>المواصفات</summary><ul class="specs"><li><b>الخامة:</b> ألياف بامبو مع خيوط الفضة داخل النسيج (النسبة تحتاج تأكيد من المصنع: المكتوب حاليًا مجموعه 102%).</li><li><b>الحافة:</b> واسعة بدون أستك ضاغط، ما تترك علامة على الساق.</li><li><b>الخياطة:</b> ناعمة عند الأصابع بدون حواف بارزة.</li><li><b>العلبة:</b> 5 أزواج بنفس اللون والطول.</li></ul><p class="znote"><b>ملاحظة:</b> شراب للراحة اليومية وليس منتجًا علاجيًا، ولو عندك جرح أو التهاب في القدم راجع طبيبك.</p></details>
 <details><summary>المقاس</summary><p>{size}</p></details>
