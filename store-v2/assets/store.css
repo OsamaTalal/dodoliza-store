@@ -701,3 +701,12 @@ mark.u{background:linear-gradient(transparent 58%,#F2DFA9 58%);color:inherit;pad
 }
 .upsell,.rail,.zg .thumbs,.reviews{scrollbar-width:none}
 .upsell::-webkit-scrollbar,.rail::-webkit-scrollbar,.zg .thumbs::-webkit-scrollbar,.reviews::-webkit-scrollbar{display:none}
+.hero h1{max-width:600px}
+.hero .hl{white-space:normal}
+.hero .lead{margin-bottom:24px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:rgba(255,255,255,.92)}
+.hb{display:inline-flex;align-items:center;gap:6px}
+.hb svg{width:18px;height:18px;padding:2px;border-radius:50%;background:#E8EFE3;color:var(--palm)}
+.hb i{font-style:normal;color:#E5C07B}
+.hb b{font-weight:700}
+@media (max-width:600px){.hero h1{font-size:29px}.hero-badges{font-size:13px;gap:6px 14px}}

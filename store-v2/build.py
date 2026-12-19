@@ -199,11 +199,10 @@ def build_home():
 <img class="hero-img" src="img/g-black-bench.webp" alt="رجل بثوب أبيض يلبس شراب دودوليزا الأسود">
 <div class="hero-shade"></div>
 <div class="wrap hero-in">
-<h1>قدمك تستاهل شراب <mark class="hl">مصمَّم خصيصًا</mark></h1>
-<p class="lead">صُمّم خصيصًا للقدم الحساسة ومرضى السكري: حافة لا تضغط، وبامبو يتنفس، وخياطة ناعمة عند الأصابع.</p>
-<p class="hero-trust"><span class="ht-ic">{icon("shield",18)}</span><span>بمواصفات <b>ينصح بها أطباء القدم السكرية</b></span><span class="ht-sep" aria-hidden="true"></span><span class="ht-rate"><i>★</i> <b>4.9</b> من تقييمات عملائنا</span></p>
+<h1>لأن قدمك تستاهل، صمّمنا لك شراب <mark class="hl">مصمَّم خصيصًا</mark> لراحتها</h1>
+<p class="lead">للقدم الحساسة ومرضى السكري: حافة لا تضغط، وبامبو يتنفس، وخياطة ناعمة عند الأصابع.</p>
 <div class="ctas hero-ctas"><a class="hbtn hbtn-main" href="collection-diabetic.html"><span>شراب مرضى السكري، اطلبه الآن</span><i>{icon("arrow",18)}</i></a><a class="hbtn hbtn-glass" href="collection-best.html">الأكثر مبيعًا</a><a class="hbtn hbtn-glass" href="collection-classic.html">الكلاسيك</a></div>
-<p class="hero-note">{icon("check",16)}5 أزواج في العلبة · الدفع عند الاستلام · شحن مجاني من علبتين</p>
+<p class="hero-badges"><span class="hb">{icon("check",16)}مواصفات ينصح بها الأطباء</span><span class="hb"><i>★</i><b>4.9</b> - تقييمات عملائنا</span></p>
 </div></section>
 {trust_row()}
 <section class="sec" data-section="categories"><div class="wrap">{section_head("اختر شرابك حسب احتياجك")}<div class="cats">{cats}</div></div></section>
