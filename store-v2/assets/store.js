@@ -76,7 +76,7 @@
   function showAdded(line, extra = []) {
     if (!toast) { openCart(); return; }
     $('#added-img').src = line.img; $('#added-name').textContent = line.name;
-    $('#added-detail').textContent = `${boxWord(line.qty)}، ${line.detail}`;
+    $('#added-detail').textContent = line.qty > 1 ? `${boxWord(line.qty)}، ${line.detail}` : line.detail;
     $('#added-price').textContent = fmt([line].concat(extra).reduce((a, l) => a + l.unit * l.qty, 0));
     const t = totals(load()); const left = Math.max(0, D.freeShipBoxes - t.boxes);
     const withTxt = extra.length ? `ومعاه: ${extra.map(e => e.kind === 'box' ? 'علبة ثانية ' + e.name.split('، ')[1] : e.name).join('، ')}. ` : '';

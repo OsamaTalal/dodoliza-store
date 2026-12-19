@@ -699,3 +699,5 @@ mark.u{background:linear-gradient(transparent 58%,#F2DFA9 58%);color:inherit;pad
   .inbox li svg{grid-row:auto}
   .inbox li b{font-size:14px}.inbox li small{font-size:11.5px;line-height:1.5}
 }
+.upsell,.rail,.zg .thumbs,.reviews{scrollbar-width:none}
+.upsell::-webkit-scrollbar,.rail::-webkit-scrollbar,.zg .thumbs::-webkit-scrollbar,.reviews::-webkit-scrollbar{display:none}
