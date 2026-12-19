@@ -97,7 +97,7 @@ def badge(text, kind="solid"):
 def product_card(p, gender, color, rank=None):
     best = (p["id"], gender, color) in BEST
     if rank:
-        tag = badge("الأكثر مبيعًا") + f'<span class="rank" aria-label="الترتيب {rank}">{rank}</span>'
+        tag = f'<span class="rank" aria-label="الترتيب {rank}">{rank}</span>' + (badge("جديد", "line") if p["id"] == "youth" else "")
     elif best:
         tag = badge("الأكثر مبيعًا")
     elif p["id"] == "youth":
