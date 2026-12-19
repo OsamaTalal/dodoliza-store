@@ -358,6 +358,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.35;letter-spacing
   .pname{font-size:14px}
   .pprice{font-size:16.5px}
   .badge{right:8px;font-size:11px;padding:7px 8px 6px}
+  .badge-line{right:auto;left:8px;padding:5px 7px}
   .rank{min-width:30px;height:30px;line-height:30px;font-size:13.5px;top:8px;right:8px;border-radius:15px}
   .banner{min-height:340px}
   .gift>div{padding:28px}
