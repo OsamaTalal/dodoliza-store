@@ -451,3 +451,13 @@ body.locked{overflow:hidden}
 .mini-sw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);padding:0}
 .mini-sw button.on{box-shadow:0 0 0 2px var(--palm)}
 .opt-label .req{color:#A4532A;font-weight:600}
+
+/* hero category CTAs */
+.hero .hero-ctas{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:10px}
+.hero .hero-ctas .cta-main{gap:8px;font-weight:700}
+.hero .hero-ctas .cta-main svg{color:var(--palm)}
+@media (max-width:600px){
+  .hero .hero-ctas{grid-template-columns:1fr 1fr}
+  .hero .hero-ctas .cta-main{grid-column:1 / -1;font-size:16px}
+  .hero .hero-ctas .btn{flex:none}
+}

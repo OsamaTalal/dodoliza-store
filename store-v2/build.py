@@ -185,7 +185,7 @@ def build_home():
 <div class="wrap hero-in">
 <h1>لأن قدمك تستاهل، صمّمنا لك شراب <mark class="hl">مصمَّم خصيصًا</mark> لراحتها</h1>
 <p class="lead">بامبو يتنفس، وحافة واسعة ما تضغط على الساق، وخياطة ناعمة عند الأصابع. راحة تحسها من أول لبسة، ولآخر اليوم.</p>
-<div class="ctas"><button class="btn btn-light" data-quick="diabetic|رجالي|black">اطلب علبتك الآن، {BOX_PRICE} ر.س</button><a class="btn btn-outline-light" href="#best">شوف الأكثر مبيعًا</a></div>
+<div class="ctas hero-ctas"><a class="btn btn-light cta-main" href="collection-diabetic.html">{icon("check",18)}شراب مرضى السكري، اطلبه الآن</a><a class="btn btn-outline-light" href="collection-best.html">الأكثر مبيعًا</a><a class="btn btn-outline-light" href="collection-classic.html">الكلاسيك</a></div>
 <p class="hero-note">{icon("check",16)}5 أزواج في العلبة · الدفع عند الاستلام · الشحن مجاني من علبتين</p>
 </div></section>
 {trust_row()}
