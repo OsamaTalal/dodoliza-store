@@ -322,3 +322,58 @@ body.shot .header{position:static}
 .count{color:var(--muted);font-size:14px;margin-bottom:12px}
 .card.hide{display:none}
 @media (max-width:900px){.cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.cat b{font-size:13px}.cat small{display:none}.cat-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}.cat-tabs a{white-space:nowrap}}
+
+/* v3: hero with copy over the photo */
+.hero{position:relative;background:#14301a;min-height:620px;display:flex;align-items:flex-end;overflow:hidden}
+.hero .hero-bg{position:absolute;inset:0}
+.hero .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:30% center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(14,32,18,.92) 0%,rgba(14,32,18,.7) 38%,rgba(14,32,18,0) 70%)}
+.hero .wrap{position:relative;z-index:1;display:block;padding-top:80px;padding-bottom:70px;width:100%}
+.hero-copy{max-width:560px}
+.hero .eyebrow{color:var(--gold-soft)}
+.hero h1{color:#fff;font-size:clamp(34px,5vw,60px);line-height:1.2}
+.hero p.lead{color:rgba(255,255,255,.88)}
+.hero-points{color:#fff}
+.btn-outline-light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.85)}
+@media (max-width:900px){
+  .hero{min-height:86vh}
+  .hero .hero-bg img{object-position:40% top}
+  .hero::after{background:linear-gradient(0deg,rgba(14,32,18,.96) 0%,rgba(14,32,18,.82) 42%,rgba(14,32,18,.1) 72%)}
+  .hero .wrap{padding-top:0;padding-bottom:34px}
+  .hero .ctas .btn{flex:1;padding:0 14px}
+  .hero-points{gap:12px;font-size:13px}
+}
+
+/* v3: product buy box (name and price on one line, photo colors, tiles, add-ons) */
+.name-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.name-row h1{flex:1}
+.price-now b{font-size:24px;color:var(--green);font-weight:800;white-space:nowrap}
+.vat{font-size:13px;color:var(--muted)}
+.color-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cp{position:relative;border:2px solid var(--line);border-radius:12px;overflow:hidden;padding:0;background:#fff;cursor:pointer;aspect-ratio:1}
+.cp img{width:100%;height:100%;object-fit:cover}
+.cp span{position:absolute;bottom:6px;left:6px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.cp.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg .opt{flex:1;border-radius:10px}
+.pack-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.pack-tiles .pack{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 6px 10px;text-align:center;border-radius:12px}
+.pack-tiles .pack b{font-size:15px}
+.pack-tiles .pack .p{text-align:center;font-size:17px}
+.pack-tiles .pack small{font-size:11.5px;color:var(--gold);font-weight:700}
+.pack-tiles .pack .badge{left:50%;transform:translateX(-50%);white-space:nowrap;top:-10px}
+.addon-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(130px,1fr);gap:8px;overflow-x:auto;padding-bottom:4px}
+.addon{position:relative;display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;background:#fff;font-size:13px}
+.addon input{position:absolute;top:8px;right:8px;width:18px;height:18px;accent-color:var(--green)}
+.addon .ai{width:44px;height:44px;border-radius:10px;background:var(--sage);display:grid;place-items:center;color:var(--green);margin:0 auto}
+.addon b{font-size:13px;line-height:1.4}
+.addon .ap{color:var(--green);font-weight:800}
+.addon small{color:var(--gold);font-size:11px}
+.addon.on{border-color:var(--green);background:var(--green-soft)}
+.btn-order{margin-top:18px;min-height:56px;font-size:17px}
+.inst{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
+.gift-row{display:flex;align-items:center;gap:12px;margin-top:14px;border:1.5px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink)}
+.gift-row svg{color:var(--gold)}
+.gift-row span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.gift-row small{color:var(--muted)}
+.buy .label{margin-top:16px}

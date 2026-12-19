@@ -67,41 +67,47 @@
     thumbs.forEach((t,i) => t.onclick = () => { clearInterval(timer); show(i); });
     show(0); timer = setInterval(()=>show(gi+1), 4500);
 
-    function renderPacks(){
-      $$('.pack').forEach(p => p.classList.toggle('on', +p.dataset.boxes === boxes));
-      while(picks.length < boxes) picks.push(defaultPick());
-      picks = picks.slice(0, boxes);
-      const wrap = $('#boxes'); let h = '';
-      picks.forEach((pk, i) => {
-        const c = prod.colors.find(x=>x.id===pk.color);
-        h += `<div class="box"><div class="bh">علبة ${i+1} · 5 أزواج <span>${pk.gender} · ${c.name} · ${pk.length}</span></div>`;
-        if(prod.genders.length>1) h += `<div class="opts">${prod.genders.map(g=>`<button class="opt ${g===pk.gender?'on':''}" data-i="${i}" data-k="gender" data-v="${g}">${g}</button>`).join('')}</div>`;
-        h += `<div class="opts">${prod.colors.map(cc=>`<button class="sw ${cc.id===pk.color?'on':''}" style="background:${cc.hex}" title="${cc.name}" aria-label="${cc.name}" data-i="${i}" data-k="color" data-v="${cc.id}"></button>`).join('')}</div>`;
-        h += `<div class="opts">${prod.lengths.map(l=>`<button class="opt ${l===pk.length?'on':''}" data-i="${i}" data-k="length" data-v="${l}">${l}</button>`).join('')}</div></div>`;
-      });
-      if(boxes > 1) h += `<button class="copy-all" id="copy-all">نفس اختيار العلبة 1 لكل العلب</button>`;
-      wrap.innerHTML = h;
-      $$('[data-k]', wrap).forEach(b => b.onclick = () => { picks[+b.dataset.i][b.dataset.k] = b.dataset.v; renderPacks(); });
-      const ca = $('#copy-all'); if(ca) ca.onclick = () => { picks = picks.map(()=>({...picks[0]})); renderPacks(); };
+    let st = { color: qc, gender: qg, length: prod.lengths[0] };
+    const picked = new Set();
+    const cname = id => prod.colors.find(c=>c.id===id).name;
+    const pairsWord = n => n + (n > 10 ? ' زوجًا' : ' أزواج');
+    function renderPdp(){
       const pk = packByBoxes(boxes);
+      $$('.pack').forEach(p => p.classList.toggle('on', +p.dataset.boxes === boxes));
+      $('#color-photos').innerHTML = prod.colors.map(c => `<button class="cp ${c.id===st.color?'on':''}" data-color="${c.id}" aria-label="${c.name}"><img src="img/${D.vimg[prod.id][c.id]}" alt="${c.name}"><span style="background:${c.hex}"></span></button>`).join('');
+      $('#sel-color').textContent = cname(st.color);
+      $('#seg-gender').innerHTML = prod.genders.map(g => `<button class="opt ${g===st.gender?'on':''}" data-g="${g}">${g}</button>`).join('');
+      $('#seg-length').innerHTML = prod.lengths.map(l => `<button class="opt ${l===st.length?'on':''}" data-l="${l}">${l}</button>`).join('');
+      $$('#color-photos [data-color]').forEach(b => b.onclick = () => { st.color = b.dataset.color; clearInterval(timer); main.src = 'img/' + D.vimg[prod.id][st.color]; callout.style.display = 'none'; renderPdp(); });
+      $$('#seg-gender [data-g]').forEach(b => b.onclick = () => { st.gender = b.dataset.g; renderPdp(); });
+      $$('#seg-length [data-l]').forEach(b => b.onclick = () => { st.length = b.dataset.l; renderPdp(); });
+      let total = pk.price;
+      picked.forEach(id => { total += addonById(id).price; });
       $('#pdp-total').textContent = fmt(pk.price);
-      $('#pdp-pp').textContent = `${pk.pairs} ${pk.pairs>10?"زوجًا":"أزواج"} · ${(pk.price/pk.pairs).toFixed(1)} ر.س للزوج`;
-      $$('.js-sticky-price').forEach(el => el.innerHTML = `${fmt(pk.price)}<small>${pk.label}</small>`);
+      $('#pdp-pp').textContent = `${pairsWord(pk.pairs)} · ${(pk.price/pk.pairs).toFixed(1)} ر.س للزوج`;
+      $$('.js-btn-total').forEach(el => el.textContent = fmt(total));
+      $('#pdp-inst').textContent = fmt(Math.round(total / 4 * 100) / 100);
+      $$('.js-sticky-price').forEach(el => el.innerHTML = `${fmt(total)}<small>${pk.label} · ${cname(st.color)}</small>`);
     }
-    $$('.pack').forEach(p => p.onclick = () => { boxes = +p.dataset.boxes; renderPacks(); });
-    renderPacks();
+    $$('.pack').forEach(p => p.onclick = () => { boxes = +p.dataset.boxes; renderPdp(); });
+    $$('[data-addon-pick]').forEach(cb => cb.onchange = () => {
+      if (cb.checked) picked.add(cb.dataset.addonPick); else picked.delete(cb.dataset.addonPick);
+      cb.closest('.addon').classList.toggle('on', cb.checked);
+      renderPdp();
+    });
+    renderPdp();
 
     function addToCart(){
       const pk = packByBoxes(boxes);
-      const detail = picks.map((p,i)=>`علبة ${i+1}: ${p.gender} · ${prod.colors.find(c=>c.id===p.color).name} · ${p.length}`).join('<br>');
-      const c = load(); c.push({kind:'pack', product:prod.id, name:`${prod.short} · ${pk.label}`, detail, price:pk.price, img:prod.images[0].src, qty:1}); save(c);
+      const img = 'img/' + D.vimg[prod.id][st.color];
+      const detail = `${st.gender} · ${cname(st.color)} · ${st.length} · ${pairsWord(pk.pairs)}`;
+      const c = load();
+      c.push({kind:'pack', product:prod.id, name:`${prod.short} · ${pk.label}`, detail, price:pk.price, img, qty:1});
+      picked.forEach(id => { const ad = addonById(id); c.push({kind:'addon', name:ad.name, detail:ad.note, price:ad.price, img, qty:1}); });
+      save(c);
     }
     $$('[data-add]').forEach(b => b.onclick = () => { addToCart(); openCart(); });
     $$('[data-buy]').forEach(b => b.onclick = () => { addToCart(); location.href = 'checkout.html'; });
-    $$('[data-addon]').forEach(b => b.onclick = () => {
-      const a = addonById(b.dataset.addon); const c = load();
-      c.push({kind:'addon', name:a.name, detail:a.note, price:a.price, img:a.img || prod.images[0].src, qty:1}); save(c); openCart();
-    });
   }
 
   /* ---------- checkout ---------- */

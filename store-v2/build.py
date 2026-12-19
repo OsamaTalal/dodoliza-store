@@ -11,8 +11,8 @@ OUT_IMG = os.path.join(ROOT, 'img')
 # ---------------- pricing (proposal) ----------------
 PACKS = [
     {"boxes": 1, "pairs": 5,  "price": 119, "label": "علبة التجربة",   "badge": "",            "perks": ["5 أزواج بنفس اللون والطول", "شحن 25 ر.س"]},
-    {"boxes": 2, "pairs": 10, "price": 179, "label": "باقة الأسبوعين", "badge": "الأكثر طلبًا", "perks": ["زوج نظيف لكل يوم لأسبوعين", "شحن مجاني", "تختار لون وطول كل علبة"]},
-    {"boxes": 4, "pairs": 20, "price": 319, "label": "باقة العائلة",   "badge": "أفضل قيمة",    "perks": ["تكفي شهر كامل أو تتوزع على العائلة", "شحن مجاني", "تخلط بين السكري والكلاسيك"]},
+    {"boxes": 2, "pairs": 10, "price": 179, "label": "باقة الأسبوعين", "badge": "الأكثر طلبًا", "perks": ["زوج نظيف لكل يوم لأسبوعين", "شحن مجاني", "تقدر تضيف ألوان ثانية من السلة"]},
+    {"boxes": 4, "pairs": 20, "price": 319, "label": "باقة العائلة",   "badge": "أفضل قيمة",    "perks": ["تكفي شهر كامل أو تتوزع على العائلة", "شحن مجاني", "وفّر 157 ر.س مقابل 4 علب منفصلة"]},
 ]
 SHIPPING = 25
 BOXW = {1: "علبة واحدة", 2: "علبتان", 4: "4 علب"}
@@ -159,7 +159,7 @@ def footer():
 
 def page(name, title, desc, body, sticky=False, extra_js=""):
     data = {"products": PRODUCTS, "packs": PACKS, "shipping": SHIPPING, "freeShipping": FREE_SHIPPING,
-            "onlineDiscount": ONLINE_DISCOUNT, "cross": CROSS, "bump": BUMP, "addons": ADDONS}
+            "onlineDiscount": ONLINE_DISCOUNT, "cross": CROSS, "bump": BUMP, "addons": ADDONS, "vimg": VIMG}
     html = head(title, desc) + f'<body{" class=\"has-sticky\"" if sticky else ""}>' + header() + body + footer() + drawer()
     html += f'<script>window.DODO={json.dumps(data, ensure_ascii=False)};</script><script src="assets/store.js"></script>{extra_js}</body></html>'
     with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
@@ -220,24 +220,23 @@ def trust_bar():
 def build_home():
     d, c = PRODUCTS[0], PRODUCTS[1]
     body = f'''
-<section class="hero" data-section="hero"><div class="wrap">
-<div><span class="eyebrow">شراب بامبو بنانو الفضة</span>
-<h1>راحة تحسّها من أول لبسة</h1>
-<p class="lead">حافة واسعة ما تضغط على الساق، وخياطة ناعمة عند الأصابع، ونسيج بامبو يتنفس طول اليوم. مصمم لراحة القدم الحساسة ولليوم الطويل.</p>
-<div class="ctas"><a class="btn btn-primary" href="product-diabetic.html">تسوّق شراب السكري</a><a class="btn btn-ghost" href="product-classic.html">تسوّق الكلاسيك</a></div>
-<div class="hero-points"><span>5 أزواج في كل علبة</span><span>4 ألوان</span><span>رجالي ونسائي وشبابي</span></div></div>
-<div class="hero-media"><img src="img/hero-gen.webp" alt="شراب دودوليزا الأسود مع علبة 5 أزواج"></div>
-</div></section>
+<section class="hero" data-section="hero"><div class="hero-bg"><img src="img/hero-gen.webp" alt="شراب دودوليزا الأسود مع علبة 5 أزواج"></div>
+<div class="wrap"><div class="hero-copy"><span class="eyebrow">صُنع لراحتك</span>
+<h1>قدمك تستاهل شراب ما يضغط عليها</h1>
+<p class="lead">مصمَّم خصيصًا لك: حافة واسعة ما تعلّم على الساق، خياطة ناعمة عند الأصابع، وبامبو يتنفس طول اليوم.</p>
+<div class="ctas"><a class="btn btn-light" href="collection-diabetic.html">تسوّق شراب السكري</a><a class="btn btn-outline-light" href="collection-classic.html">تسوّق الكلاسيك</a></div>
+<div class="hero-points"><span>5 أزواج في كل علبة</span><span>4 ألوان</span><span>الدفع عند الاستلام</span></div></div></div>
+</section>
 {trust_bar()}
-<section class="sec" style="padding-bottom:10px" data-section="categories"><div class="wrap"><div class="sec-head"><h2>تسوّق حسب الفئة</h2></div>{cat_tiles()}</div></section>
-<section class="sec" id="best" data-section="bestsellers"><div class="wrap"><div class="sec-head"><span class="eyebrow">اختيار عملائنا</span><h2>الأكثر مبيعًا</h2><p>أغلب الطلبات تكون على باقة الأسبوعين: 10 أزواج بـ {PACKS[1]["price"]} ر.س.</p></div>
+<section class="sec" style="padding-bottom:10px" data-section="categories"><div class="wrap"><div class="sec-head"><h2>اختر شرابك حسب احتياجك</h2></div>{cat_tiles()}</div></section>
+<section class="sec" id="best" data-section="bestsellers"><div class="wrap"><div class="sec-head"><span class="eyebrow">اختيار عملائنا</span><h2>الأكثر مبيعًا</h2><p>الموديلات اللي يطلبها عملاؤنا أكثر، وأغلبهم ياخذون باقة الأسبوعين.</p></div>
 <div class="grid4">{"".join(variant_card(next(x for x in PRODUCTS if x["id"]==l), g, c, i+1) for i,(l,g,c) in enumerate(BEST[:4]))}</div>
 <div style="text-align:center;margin-top:22px"><a class="btn btn-ghost" href="collection-best.html">شوف كل الأكثر مبيعًا</a></div></div></section>
 <section class="sec" style="padding-top:0" data-section="collections"><div class="wrap split">
-<a class="banner" href="collection-diabetic.html"><img src="img/g-black-bench.webp" alt=""><div class="in"><span class="eyebrow" style="color:var(--gold-soft)">مصمم خصيصًا</span><h3>لراحة أقدام مرضى السكري</h3><p>حافة بدون أستك ضاغط، وخياطة ناعمة، ونسيج يحافظ على القدم ناشفة.</p><span class="btn btn-light">تسوّق المجموعة</span></div></a>
-<a class="banner" href="collection-classic.html"><img src="img/g-black-stand.webp" alt=""><div class="in"><span class="eyebrow" style="color:var(--gold-soft)">لكل يوم</span><h3>الكلاسيك: للدوام والمجلس والمسجد</h3><p>ناعم مع الثوب والحذاء الرسمي، وريحته أقل حتى لما تخلع الحذاء.</p><span class="btn btn-light">تسوّق الكلاسيك</span></div></a>
+<a class="banner" href="collection-diabetic.html"><img src="img/g-black-bench.webp" alt=""><div class="in"><span class="eyebrow" style="color:var(--gold-soft)">مصمم خصيصًا لمرضى السكري</span><h3>حافة ما تضغط، لقدم تستاهل عناية أكثر</h3><p>حافة بدون أستك ضاغط، وخياطة ناعمة، ونسيج يحافظ على القدم ناشفة.</p><span class="btn btn-light">تسوّق المجموعة</span></div></a>
+<a class="banner" href="collection-classic.html"><img src="img/g-black-stand.webp" alt=""><div class="in"><span class="eyebrow" style="color:var(--gold-soft)">الكلاسيك لكل يوم</span><h3>اخلع حذاءك في المجلس وأنت مطمّن</h3><p>ناعم مع الثوب والحذاء الرسمي، وريحته أقل حتى لما تخلع الحذاء.</p><span class="btn btn-light">تسوّق الكلاسيك</span></div></a>
 </div></section>
-<section class="sec" style="background:var(--sage)" data-section="why"><div class="wrap"><div class="sec-head"><span class="eyebrow">ليش دودوليزا</span><h2>تفاصيل صغيرة تفرق طول اليوم</h2></div>
+<section class="sec" style="background:var(--sage)" data-section="why"><div class="wrap"><div class="sec-head"><span class="eyebrow">ليش دودوليزا</span><h2>ليش تحس بالفرق من أول يوم؟</h2></div>
 <div class="features">
 <div class="feat"><div class="ic">{icon("cuff")}</div><h3>حافة واسعة ما تضغط</h3><p>ما تترك خط على الساق حتى بعد ساعات من اللبس.</p></div>
 <div class="feat"><div class="ic">{icon("seam")}</div><h3>خياطة ناعمة عند الأصابع</h3><p>بدون حواف بارزة تحتك بالقدم الحساسة.</p></div>
@@ -246,12 +245,12 @@ def build_home():
 <div class="feat"><div class="ic">{icon("wind")}</div><h3>يتنفس في الحر</h3><p>مناسب لصيف المملكة والمشاوير الطويلة.</p></div>
 <div class="feat"><div class="ic">{icon("size")}</div><h3>مقاسات تناسب الكل</h3><p>رجالي ونسائي وشبابي، بدون ما يشد.</p></div>
 </div></div></section>
-<section class="sec" data-section="compare"><div class="wrap"><div class="sec-head"><h2>دودوليزا مقابل الشراب القطن العادي</h2></div>
+<section class="sec" data-section="compare"><div class="wrap"><div class="sec-head"><h2>الشراب العادي يضغط ويعلّم… دودوليزا لا</h2></div>
 <div class="compare"><table><thead><tr><th></th><th>دودوليزا</th><th>قطن عادي</th></tr></thead><tbody>
 <tr><td>الخامة</td><td>بامبو مع نانو الفضة</td><td>قطن</td></tr><tr><td>الحافة</td><td>واسعة وما تضغط</td><td>أستك يشد ويعلّم</td></tr>
 <tr><td>الرطوبة</td><td>يسحبها ويجف بسرعة</td><td>يحتفظ بها</td></tr><tr><td>الريحة</td><td>أقل طول اليوم</td><td>تبان مع العرق</td></tr><tr><td>الخياطة</td><td>ناعمة بدون حواف</td><td>بارزة عند الأصابع</td></tr>
 </tbody></table></div></div></section>
-<section class="sec" id="packs" style="background:var(--sage)" data-section="pricing"><div class="wrap"><div class="sec-head"><span class="eyebrow">اختر على قد احتياجك</span><h2>كل ما زادت العلب، قلّ سعر الزوج</h2><p>زوج نظيف لكل يوم بدل ما تغسل كل ليلة. الباقات الكبيرة تتوزع على العائلة.</p></div>
+<section class="sec" id="packs" style="background:var(--sage)" data-section="pricing"><div class="wrap"><div class="sec-head"><span class="eyebrow">اختر على قد احتياجك</span><h2>اطلب مرة، وارتاح شهر كامل</h2><p>زوج نظيف لكل يوم بدل ما تغسل كل ليلة، وكل ما زادت العلب قلّ سعر الزوج.</p></div>
 {ladder()}</div></section>
 {reviews_block()}
 <section class="sec" id="gift" data-section="gift"><div class="wrap"><div class="gift"><div class="in"><span class="eyebrow" style="color:var(--gold-soft)">هدية تفرق</span><h2>اهتمامك براحة أهلك يبان في التفاصيل</h2>
@@ -274,10 +273,9 @@ def build_product(p):
     packs = ""
     for pk in PACKS:
         badge = f'<span class="badge{" gold" if pk["boxes"]==4 else ""}">{pk["badge"]}</span>' if pk["badge"] else ""
-        packs += f'''<button type="button" class="pack" data-boxes="{pk["boxes"]}">{badge}<span class="dot"></span><span><b>{pk["label"]}</b><span class="meta">{PAIRW[pk["pairs"]]} · {" · ".join(pk["perks"][1:2])}</span></span>
-<span class="p">{pk["price"]} ر.س<small>{pk["price"]/pk["pairs"]:.1f} للزوج</small></span></button>'''
-    addons = "".join(f'''<div class="upsell" style="grid-template-columns:56px 1fr auto"><div class="ic" style="width:56px;height:56px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--green)">{icon(a["icon"])}</div>
-<div><b>{a["name"]}</b><div style="color:var(--muted)">{a["why"]}</div><small style="color:var(--gold)">{a["note"]}</small></div><button class="btn btn-ghost" data-addon="{a["id"]}">أضف · {a["price"]} ر.س</button></div>''' for a in ADDONS)
+        packs += f'''<button type="button" class="pack" data-boxes="{pk["boxes"]}">{badge}<b>{BOXW[pk["boxes"]]}</b><span class="meta">{PAIRW[pk["pairs"]]}</span><span class="p">{pk["price"]} ر.س</span><small>{pk["price"]/pk["pairs"]:.1f} للزوج</small></button>'''
+    addons = "".join(f'''<label class="addon"><input type="checkbox" data-addon-pick="{a["id"]}"><span class="ai">{icon(a["icon"],30)}</span><b>{a["name"]}</b><span class="ap">+ {a["price"]} ر.س</span><small>{a["note"]}</small></label>''' for a in ADDONS)
+    rating = (f'<div class="rate"><span class="stars">★★★★★</span><b>{p["rating"]}</b><a href="#reviews">تقييمات العملاء</a></div>' if p["rating"] else '<div class="rate"><span class="tag" style="position:static">جديد</span> كن أول من يقيّم بعد الاستلام</div>')
     other = {"diabetic": PRODUCTS[1], "classic": PRODUCTS[0], "youth": PRODUCTS[1]}[p["id"]]
     forwho = ('<div><b>لمرضى السكري</b><span>قدم حساسة تحتاج حافة ما تضغط وخياطة ناعمة.</span></div><div><b>لكبار السن</b><span>لبس سهل بدون شد، حتى مع صعوبة الانحناء.</span></div>'
               '<div><b>للوقفة الطويلة</b><span>دوام طويل أو مشي كثير، والقدم تحتاج تتنفس.</span></div><div><b>هدية للأهل</b><span>علبة مرتبة تقدر تهديها للوالد أو الوالدة.</span></div>') if p["id"] == "diabetic" else (
@@ -290,18 +288,23 @@ def build_product(p):
 <div class="pdp" id="pdp" data-product="{p["id"]}">
 <div class="gallery" data-section="pdp-gallery"><div class="main"><img id="g-main" src="{p["images"][0]["src"]}" alt="{p["name"]}"><span class="tag" style="top:14px;right:14px">{p["badge"]}</span><span class="callout" id="g-callout"></span></div><div class="thumbs" id="g-thumbs">{thumbs}</div></div>
 <div class="buy">
-<div data-section="pdp-title"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1>{p["name"]}</h1></div>
-{f'<div class="rate"><span class="stars">★★★★★</span><b>{p["rating"]}</b><a href="#reviews">تقييمات العملاء</a></div>' if p["rating"] else '<div class="rate"><span class="tag" style="position:static">جديد</span> كن أول من يقيّم بعد الاستلام</div>'}
+<div data-section="pdp-title"><div class="name-row"><h1>{p["name"]}</h1><div class="price-now"><b id="pdp-total"></b></div></div>
+<div class="vat">شامل الضريبة · <span id="pdp-pp"></span></div>
+{rating}
 <p class="one">{p["one"]}</p></div>
 <div class="icons-row" data-section="pdp-features">{feats}</div>
 <div data-section="pdp-buybox">
-<div class="label">اختر الباقة <small>كل علبة 5 أزواج</small></div><div class="packs">{packs}</div>
-<div class="label">حدد علبك <small>جاهزة باختيار افتراضي، غيّر اللي تبغاه</small></div><div class="boxes" id="boxes"></div>
-<div class="total-line"><span id="pdp-pp"></span><b id="pdp-total"></b></div>
-<div class="buy-actions"><button class="btn btn-primary" data-buy>اشترِ الآن</button><button class="btn btn-ghost" data-add>أضف للسلة</button></div>
-<div class="assure"><div>{icon("cod",18)} الدفع عند الاستلام</div><div>{icon("card",18)} تمارا وتابي</div><div>{icon("truck",18)} توصيل 1 إلى 5 أيام</div><div>{icon("swap",18)} استبدال خلال 14 يوم</div></div>
-<div class="ship-est">اطلب اليوم ويوصلك خلال 1 إلى 5 أيام عمل. نأكد طلبك على واتساب قبل الشحن.</div></div>
-<div data-section="pdp-upsell"><div class="label" style="margin-top:26px">قد تحتاجه مع الشراب</div>{addons}</div>
+<div class="label">اللون: <b id="sel-color"></b></div><div class="color-photos" id="color-photos"></div>
+<div class="label">المقاس</div><div class="seg" id="seg-gender"></div>
+<div class="label">الطول</div><div class="seg" id="seg-length"></div>
+<div class="label">الكمية <small>كل علبة 5 أزواج</small></div><div class="pack-tiles">{packs}</div>
+<div class="label">منتجات تكمّل راحتك <small>اللي تختاره ينضاف لطلبك</small></div><div class="addon-row">{addons}</div>
+<button class="btn btn-primary btn-block btn-order" data-buy>اطلب الآن · <span class="js-btn-total"></span></button>
+<button class="btn btn-ghost btn-block" data-add style="margin-top:8px">أضف للسلة</button>
+<div class="inst">أو قسّطها على 4 دفعات بـ <b id="pdp-inst"></b> مع تمارا أو تابي، بدون فوائد</div>
+<a class="gift-row" href="#">{icon("gift",22)}<span><b>أرسلها هدية</b><small>نغلّفها ونوصلها باسمك لمن تحب</small></span><span>‹</span></a>
+<div class="assure"><div>{icon("cod",18)} الدفع عند الاستلام</div><div>{icon("truck",18)} توصيل 1 إلى 5 أيام</div><div>{icon("swap",18)} استبدال خلال 14 يوم</div><div>{icon("card",18)} أونلاين ووفّر 10 ر.س</div></div>
+</div>
 </div></div>
 <section class="sec" data-section="pdp-forwho"><div class="sec-head"><h2>لمين هذا الشراب؟</h2></div><div class="forwho">{forwho}</div></section>
 <section data-section="pdp-details" class="acc" style="max-width:780px;margin:0 auto">
@@ -363,7 +366,7 @@ def build_thanks():
 
 def main():
     os.makedirs(OUT_IMG, exist_ok=True)
-    for f in os.listdir(SRC_IMG):
+    for f in (os.listdir(SRC_IMG) if os.path.isdir(SRC_IMG) else []):
         if f.endswith(".webp") and not f.startswith("offer-"):
             shutil.copy(os.path.join(SRC_IMG, f), os.path.join(OUT_IMG, f))
     build_home()
