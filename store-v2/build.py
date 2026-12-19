@@ -325,7 +325,7 @@ def build_checkout():
 <p class="note">في نسخة المعاينة ما يُخصم أي مبلغ. نأكد طلبك على واتساب قبل الشحن.</p>
 </form></div>
 <aside class="co-side"><div class="panel" data-section="co-summary"><h2>ملخص طلبك</h2><div id="co-lines"></div>
-<button type="button" class="more-box" id="co-more" hidden>{icon("truck",22)}<span><b>أضف علبة ثانية بنفس الموديل</b><small>+{BOX_PRICE} ر.س، والشحن يصير مجاني فتوفّر {SHIPPING} ر.س</small></span></button>
+<button type="button" class="more-box" id="co-more" hidden><span class="mb-ic">{icon("plus",18)}</span><span class="mb-t"><b>أضف علبة ثانية من نفس المنتج</b><small>واحصل على شحن مجاني بتوفير {SHIPPING} ر.س</small></span><span class="mb-p">+{BOX_PRICE} ر.س</span></button>
 <label class="bump" data-section="co-bump"><input type="checkbox" id="bump"><span class="ai">{icon(bag["icon"],24)}</span><span><b>أضف {bag["name"]}</b><small>{bag["why"]} +{bag["price"]} ر.س</small></span></label>
 <div class="sum-line"><span>المجموع</span><span id="co-sub"></span></div>
 <div class="sum-line"><span>الشحن</span><span id="co-ship"></span></div>
