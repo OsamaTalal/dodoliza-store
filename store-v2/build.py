@@ -286,7 +286,7 @@ def build_product(p):
 <section class="zband" data-section="pdp-craft"><h2 class="divh"><span>صُنع ليريح قدمك</span></h2>
 <figure class="craft"><img src="img/card-black-1.webp" alt="شراب دودوليزا الأسود مشدود باليدين" loading="lazy">{co}</figure></section>
 <section class="zband" data-section="pdp-inbox"><h2 class="divh"><span>داخل كل علبة</span></h2>
-<div class="inbox"><img src="img/card-box-1.webp" alt="علبة دودوليزا وفيها 5 أزواج" loading="lazy"><ul><li>{icon("box",26)}<b>5 أزواج</b><small>بنفس اللون والطول</small></li><li>{icon("gift",26)}<b>علبة مرتبة</b><small>تحفظ الأزواج نظيفة</small></li><li>{icon("shield",26)}<b>استبدال 14 يوم</b><small>لو المقاس ما ناسبك</small></li></ul></div></section>
+<div class="inbox"><img src="img/card-box-1.webp" alt="علبة دودوليزا وفيها 5 أزواج" loading="lazy"><ul><li>{icon("box",26)}<b>5 أزواج</b><small>بنفس اللون والطول</small></li><li>{icon("box",26)}<b>علبة مرتبة</b><small>تحفظ الأزواج نظيفة</small></li><li>{icon("shield",26)}<b>استبدال 14 يوم</b><small>لو المقاس ما ناسبك</small></li></ul></div></section>
 <section class="narrow acc zacc" data-section="pdp-details">
 <details open><summary>المواصفات</summary><ul class="specs"><li><b>الخامة:</b> ألياف بامبو مع خيوط الفضة داخل النسيج (النسبة تحتاج تأكيد من المصنع: المكتوب حاليًا مجموعه 102%).</li><li><b>الحافة:</b> واسعة بدون أستك ضاغط، ما تترك علامة على الساق.</li><li><b>الخياطة:</b> ناعمة عند الأصابع بدون حواف بارزة.</li><li><b>العلبة:</b> 5 أزواج بنفس اللون والطول.</li></ul><p class="znote"><b>ملاحظة:</b> شراب للراحة اليومية وليس منتجًا علاجيًا، ولو عندك جرح أو التهاب في القدم راجع طبيبك.</p></details>
 <details><summary>المقاس</summary><p>{size}</p></details>
