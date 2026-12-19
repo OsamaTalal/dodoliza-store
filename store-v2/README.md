@@ -17,3 +17,12 @@ Front-end only: no order is sent anywhere. Built from `build.py` (edit prices an
 - Reviews are copied from the client's own live pages; confirm before going live.
 - Classic product photos are placeholders from the diabetic line.
 - Material composition on the live product page adds up to 102%; needs the factory figure.
+
+
+## الفئات (أضيفت 19 ديسمبر)
+- `collection-best.html` الأكثر مبيعًا: ترتيب مؤقت، يتبدل بأعلى الموديلات مبيعًا من طلبات WooCommerce.
+- `collection-diabetic.html` مرضى السكري: رجالي ونسائي، 4 ألوان، مع فلتر للجنس واللون.
+- `collection-classic.html` الكلاسيك: رجالي ونسائي، 4 ألوان.
+- `collection-youth.html` و `product-youth.html` الشبابي القصير: شباب وبنات. خط مقترح، يحتاج تأكيد إن الموديل الرياضي موجود عند المصنع وصور حقيقية له.
+- كل كارت يفتح صفحة المنتج باللون والجنس مختارين مسبقًا.
+- مقاسات النسائي والبنات (36 إلى 40) تحتاج تأكيد من المصنع.

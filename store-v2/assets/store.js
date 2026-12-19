@@ -55,7 +55,10 @@
     const prod = productById(pdp.dataset.product);
     let boxes = 2;
     let picks = [];
-    const defaultPick = () => ({ gender: prod.genders[0], color: prod.colors[0].id, length: prod.lengths[0] });
+    const qs = new URLSearchParams(location.search);
+    const qg = prod.genders.includes(qs.get('g')) ? qs.get('g') : prod.genders[0];
+    const qc = prod.colors.some(c=>c.id===qs.get('c')) ? qs.get('c') : prod.colors[0].id;
+    const defaultPick = () => ({ gender: qg, color: qc, length: prod.lengths[0] });
 
     // gallery
     const main = $('#g-main'); const thumbs = $$('#g-thumbs button'); const callout = $('#g-callout');
@@ -137,4 +140,21 @@
   if(ty) ty.onclick = () => { ty.textContent = 'تمت الإضافة لطلبك ✓'; ty.disabled = true; };
 
   renderCart();
+
+  // collection filters
+  const fgrid = $('#f-grid');
+  if(fgrid){
+    const st = { gender: '', color: '' };
+    const apply = () => {
+      let n = 0;
+      $$('.card', fgrid).forEach(c => { const ok = (!st.gender || c.dataset.gender === st.gender) && (!st.color || c.dataset.color === st.color); c.classList.toggle('hide', !ok); if(ok) n++; });
+      const cnt = $('#f-count'); if(cnt) cnt.textContent = n + ' منتج';
+    };
+    $$('[data-f]').forEach(b => b.onclick = () => {
+      st[b.dataset.f] = b.dataset.v;
+      $$(`[data-f="${b.dataset.f}"]`).forEach(x => x.classList.toggle('on', x === b));
+      apply();
+    });
+    apply();
+  }
 })();

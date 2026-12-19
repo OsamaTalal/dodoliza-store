@@ -51,7 +51,30 @@ PRODUCTS = [
                     ("fabric.webp", "خيوط فضة داخل النسيج"), ("card-white-2.webp", "أبيض للثوب"), ("box-open.webp", "5 أزواج في كل علبة")),
      "features": [("leaf", "ألياف بامبو", "أنعم من القطن"), ("spark", "نانو الفضة", "ريحة أقل"), ("drop", "يمتص الرطوبة", "قدم ناشفة"), ("wind", "يتنفس", "مناسب للحر"), ("size", "مقاس موحد", "40 إلى 45")],
      },
+    {"id": "youth", "page": "product-youth.html", "line": "الشبابي",
+     "name": "شراب البامبو الشبابي القصير بنانو الفضة", "short": "الشبابي القصير",
+     "one": "قصير وخفيف للجامعة والجيم والكوتشي: يمتص العرق، ويتنفس، وريحته أقل بعد التمرين.",
+     "badge": "جديد", "rating": "4.8", "genders": ["شباب", "بنات"], "colors": COLORS, "lengths": ["قصير", "متوسط"],
+     "images": imgs(("g-black-stand.webp", "قصير يناسب الكوتشي"), ("card-white-2.webp", "أبيض للجيم والجامعة"), ("g-colors.webp", "4 ألوان"),
+                    ("fabric.webp", "خيوط فضة داخل النسيج"), ("box-open.webp", "5 أزواج في كل علبة")),
+     "features": [("wind", "خفيف ويتنفس", "للتمرين والمشي"), ("drop", "يمتص العرق", "قدم ناشفة"), ("spark", "نانو الفضة", "ريحة أقل بعد الجيم"), ("leaf", "ألياف بامبو", "ناعم على البشرة"), ("size", "مقاسان", "شباب وبنات")],
+     },
 ]
+
+VIMG = {  # photo per line and color; the youth and women photos are placeholders until the client shoots them
+    "diabetic": {"black": "card-black-1.webp", "white": "card-white-1.webp", "grey": "g-grey-stretch.webp", "navy": "g-navy-sofa.webp"},
+    "classic":  {"black": "card-black-2.webp", "white": "card-white-2.webp", "grey": "g-grey-stretch.webp", "navy": "g-navy-sofa.webp"},
+    "youth":    {"black": "g-black-stand.webp", "white": "box-white.webp", "grey": "g-grey-stretch.webp", "navy": "g-navy-sofa.webp"},
+}
+CATS = [
+    {"id": "best", "page": "collection-best.html", "name": "الأكثر مبيعًا", "img": "card-box-1.webp", "sub": "اختيارات عملائنا"},
+    {"id": "diabetic", "page": "collection-diabetic.html", "name": "مرضى السكري", "img": "g-black-bench.webp", "sub": "رجالي ونسائي"},
+    {"id": "classic", "page": "collection-classic.html", "name": "الكلاسيك", "img": "card-black-2.webp", "sub": "رجالي ونسائي"},
+    {"id": "youth", "page": "collection-youth.html", "name": "الشبابي", "img": "g-black-stand.webp", "sub": "شباب وبنات"},
+]
+# Ranking for the best-sellers page. Placeholder order: replace with the real top variants from WooCommerce orders.
+BEST = [("diabetic", "رجالي", "black"), ("classic", "رجالي", "white"), ("diabetic", "نسائي", "white"), ("classic", "رجالي", "black"),
+        ("diabetic", "رجالي", "navy"), ("youth", "شباب", "black"), ("classic", "نسائي", "grey"), ("youth", "بنات", "white")]
 
 # Proposed add-ons. None of these is in the client's socks catalog today; each needs a supplier and a decision.
 ADDONS = [
@@ -113,7 +136,7 @@ def header():
 <header class="header" data-section="header"><div class="wrap">
 <button class="icon-btn menu-btn" aria-label="القائمة"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <a class="logo" href="index.html" aria-label="دودوليزا"><img src="img/logo-green.webp" alt="دودوليزا Bamboo Socks"></a>
-<nav class="nav"><a href="index.html">الرئيسية</a><a href="collection-diabetic.html">شراب السكري</a><a href="collection-classic.html">الكلاسيك</a><a href="index.html#packs">الباقات</a><a href="index.html#faq">الأسئلة</a></nav>
+<nav class="nav"><a href="collection-best.html">الأكثر مبيعًا</a><a href="collection-diabetic.html">مرضى السكري</a><a href="collection-classic.html">الكلاسيك</a><a href="collection-youth.html">الشبابي</a><a href="index.html#packs">الباقات</a></nav>
 <button class="icon-btn" data-open-cart aria-label="السلة">{icon("bag",24)}<span class="cart-count">0</span></button>
 </div></header>'''
 
@@ -129,7 +152,7 @@ def footer():
     return f'''<footer class="footer" data-section="footer"><div class="wrap"><div class="cols">
 <div><img src="img/logo-white.webp" alt="دودوليزا" style="height:40px"><p style="opacity:.8;margin-top:10px">شرابات بامبو بنانو الفضة، مصممة لراحة يومك الطويل. متجر سعودي مسجل.</p>
 <div class="pays"><img src="img/pay-applepay.webp" alt="Apple Pay"><img src="img/pay-visa.webp" alt="Visa"><img src="img/pay-mastercard.webp" alt="Mastercard"></div></div>
-<div><h4>تسوّق</h4><a href="collection-diabetic.html">شراب السكري</a><a href="collection-classic.html">الكلاسيك</a><a href="index.html#packs">الباقات</a><a href="index.html#gift">هدية للأهل</a></div>
+<div><h4>تسوّق</h4><a href="collection-best.html">الأكثر مبيعًا</a><a href="collection-diabetic.html">مرضى السكري</a><a href="collection-classic.html">الكلاسيك</a><a href="collection-youth.html">الشبابي</a><a href="index.html#packs">الباقات</a><a href="index.html#gift">هدية للأهل</a></div>
 <div><h4>المساعدة</h4><a href="#">تتبع طلبك</a><a href="#">سياسة الشحن</a><a href="#">الاستبدال والاسترجاع</a><a href="#">الخصوصية</a></div>
 <div><h4>تواصل معنا</h4><a href="#">واتساب خدمة العملاء</a><a href="#">من نحن</a><a href="index.html#faq">الأسئلة الشائعة</a></div>
 </div><div class="legal"><span>© 2026 دودوليزا · الرقم الضريبي ووثيقة المركز السعودي للأعمال تظهر هنا</span><span>نسخة معاينة · الأسعار مقترحة للاختبار</span></div></div></footer>'''
@@ -148,6 +171,24 @@ def product_card(p, img2, tag_gold=False):
 <span class="tag{' gold' if tag_gold else ''}">{p["badge"]}</span></div>
 <span class="stars">★★★★★ <small style="color:var(--muted)">{p["rating"]}</small></span><h3>{p["name"]}</h3>
 <span class="sub">{p["one"]}</span><span class="price">من {PACKS[0]["price"]} ر.س</span><small style="color:var(--muted)">{pk["label"]}: 10 أزواج بـ {pk["price"]} ر.س</small></a>'''
+
+def variant_card(p, gender, color, rank=None):
+    c = next(x for x in COLORS if x["id"] == color)
+    tag = f'<span class="tag gold">#{rank} الأكثر مبيعًا</span>' if rank else (f'<span class="tag">{p["badge"]}</span>' if p["badge"] else "")
+    sw = "".join(f'<i style="background:{x["hex"]}"{" class=on" if x["id"]==color else ""}></i>' for x in COLORS)
+    return f'''<a class="card" data-gender="{gender}" data-color="{color}" href="{p["page"]}?g={gender}&c={color}"><div class="card-img"><img src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {c["name"]}" loading="lazy">{tag}</div>
+<span class="stars">★★★★★ <small style="color:var(--muted)">{p["rating"]}</small></span><h3>{p["short"]} · {gender} · {c["name"]}</h3>
+<span class="swatches">{sw}</span><span class="price">من {PACKS[0]["price"]} ر.س <small>· 10 أزواج بـ {PACKS[1]["price"]}</small></span></a>'''
+
+def cat_tiles():
+    return '<div class="cats">' + "".join(f'<a class="cat" href="{c["page"]}"><span class="ci"><img src="img/{c["img"]}" alt="" loading="lazy"></span><b>{c["name"]}</b><small>{c["sub"]}</small></a>' for c in CATS) + '</div>'
+
+def filters(genders):
+    g = "".join(f'<button class="opt" data-f="gender" data-v="{x}">{x}</button>' for x in genders)
+    c = "".join(f'<button class="sw" data-f="color" data-v="{x["id"]}" style="background:{x["hex"]}" title="{x["name"]}" aria-label="{x["name"]}"></button>' for x in COLORS)
+    return f'''<div class="filters" data-section="collection-filters"><div class="chips"><button class="opt on" data-f="gender" data-v="">الكل</button>{g}</div>
+<div class="chips"><span class="fl">اللون</span><button class="opt on sm" data-f="color" data-v="">الكل</button>{c}</div>
+<div class="cat-tabs">{"".join(f'<a href="{x["page"]}">{x["name"]}</a>' for x in CATS)}</div></div>'''
 
 def ladder():
     out = ['<div class="ladder">']
@@ -176,7 +217,7 @@ def trust_bar():
 
 # ---------------- pages ----------------
 def build_home():
-    d, c = PRODUCTS
+    d, c = PRODUCTS[0], PRODUCTS[1]
     body = f'''
 <section class="hero" data-section="hero"><div class="wrap">
 <div><span class="eyebrow">شراب بامبو بنانو الفضة</span>
@@ -187,13 +228,10 @@ def build_home():
 <div class="hero-media"><img src="img/hero-gen.webp" alt="شراب دودوليزا الأسود مع علبة 5 أزواج"></div>
 </div></section>
 {trust_bar()}
+<section class="sec" style="padding-bottom:10px" data-section="categories"><div class="wrap"><div class="sec-head"><h2>تسوّق حسب الفئة</h2></div>{cat_tiles()}</div></section>
 <section class="sec" id="best" data-section="bestsellers"><div class="wrap"><div class="sec-head"><span class="eyebrow">اختيار عملائنا</span><h2>الأكثر مبيعًا</h2><p>أغلب الطلبات تكون على باقة الأسبوعين: 10 أزواج بـ {PACKS[1]["price"]} ر.س.</p></div>
-<div class="grid4">
-{product_card(d, "img/card-black-1.webp")}
-{product_card(c, "img/card-black-2.webp", True)}
-{product_card({**d, "name":"شراب السكري نسائي", "images":[{"src":"img/card-white-1.webp"}], "badge":"للقدم الحساسة"}, "img/g-gift-box.webp")}
-{product_card({**c, "name":"الكلاسيك نسائي", "images":[{"src":"img/card-white-2.webp"}], "badge":"خفيف وناعم"}, "img/g-colors.webp", True)}
-</div></div></section>
+<div class="grid4">{"".join(variant_card(next(x for x in PRODUCTS if x["id"]==l), g, c, i+1) for i,(l,g,c) in enumerate(BEST[:4]))}</div>
+<div style="text-align:center;margin-top:22px"><a class="btn btn-ghost" href="collection-best.html">شوف كل الأكثر مبيعًا</a></div></div></section>
 <section class="sec" style="padding-top:0" data-section="collections"><div class="wrap split">
 <a class="banner" href="collection-diabetic.html"><img src="img/g-black-bench.webp" alt=""><div class="in"><span class="eyebrow" style="color:var(--gold-soft)">مصمم خصيصًا</span><h3>لراحة أقدام مرضى السكري</h3><p>حافة بدون أستك ضاغط، وخياطة ناعمة، ونسيج يحافظ على القدم ناشفة.</p><span class="btn btn-light">تسوّق المجموعة</span></div></a>
 <a class="banner" href="collection-classic.html"><img src="img/g-black-stand.webp" alt=""><div class="in"><span class="eyebrow" style="color:var(--gold-soft)">لكل يوم</span><h3>الكلاسيك: للدوام والمجلس والمسجد</h3><p>ناعم مع الثوب والحذاء الرسمي، وريحته أقل حتى لما تخلع الحذاء.</p><span class="btn btn-light">تسوّق الكلاسيك</span></div></a>
@@ -221,11 +259,12 @@ def build_home():
 {faq_block()}'''
     page("index.html", "دودوليزا | شرابات بامبو بنانو الفضة", "شرابات بامبو بنانو الفضة بحافة واسعة ما تضغط. شراب السكري والكلاسيك. الدفع عند الاستلام.", body)
 
-def build_collection(fname, title, lead, prod_main, cards):
-    body = f'''<section class="col-hero" data-section="collection-hero"><div class="wrap"><h1>{title}</h1><p>{lead}</p>
-<div class="chips"><span class="opt on">الكل</span><span class="opt">رجالي</span><span class="opt">نسائي</span><span class="opt">طويل</span><span class="opt">متوسط</span></div></div></section>
-<section class="sec" data-section="collection-grid"><div class="wrap"><div class="grid4">{cards}</div></div></section>
-<section class="sec" style="background:var(--sage)" data-section="collection-packs"><div class="wrap"><div class="sec-head"><h2>وفّر مع الباقات</h2></div>{ladder()}</div></section>'''
+def build_collection(fname, title, lead, cards, genders, cur):
+    tabs = "".join(f'<a class="{"on" if x["id"]==cur else ""}" href="{x["page"]}">{x["name"]}</a>' for x in CATS)
+    body = f'''<section class="col-hero" data-section="collection-hero"><div class="wrap"><div class="cat-tabs top">{tabs}</div><h1>{title}</h1><p>{lead}</p>
+{filters(genders).replace('<div class="cat-tabs">'+"".join(f'<a href="{x["page"]}">{x["name"]}</a>' for x in CATS)+'</div>','')}</div></section>
+<section class="sec" data-section="collection-grid"><div class="wrap"><p class="count" id="f-count"></p><div class="grid4" id="f-grid">{cards}</div></div></section>
+<section class="sec" style="background:var(--sage)" data-section="collection-packs"><div class="wrap"><div class="sec-head"><h2>وفّر مع الباقات</h2><p>تقدر تخلط علب من أكثر من فئة في باقة العائلة.</p></div>{ladder()}</div></section>'''
     page(fname, f"{title} | دودوليزا", lead, body)
 
 def build_product(p):
@@ -238,11 +277,14 @@ def build_product(p):
 <span class="p">{pk["price"]} ر.س<small>{pk["price"]/pk["pairs"]:.1f} للزوج</small></span></button>'''
     addons = "".join(f'''<div class="upsell" style="grid-template-columns:56px 1fr auto"><div class="ic" style="width:56px;height:56px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--green)">{icon(a["icon"])}</div>
 <div><b>{a["name"]}</b><div style="color:var(--muted)">{a["why"]}</div><small style="color:var(--gold)">{a["note"]}</small></div><button class="btn btn-ghost" data-addon="{a["id"]}">أضف · {a["price"]} ر.س</button></div>''' for a in ADDONS)
-    other = PRODUCTS[1] if p["id"] == "diabetic" else PRODUCTS[0]
+    other = {"diabetic": PRODUCTS[1], "classic": PRODUCTS[0], "youth": PRODUCTS[1]}[p["id"]]
     forwho = ('<div><b>لمرضى السكري</b><span>قدم حساسة تحتاج حافة ما تضغط وخياطة ناعمة.</span></div><div><b>لكبار السن</b><span>لبس سهل بدون شد، حتى مع صعوبة الانحناء.</span></div>'
               '<div><b>للوقفة الطويلة</b><span>دوام طويل أو مشي كثير، والقدم تحتاج تتنفس.</span></div><div><b>هدية للأهل</b><span>علبة مرتبة تقدر تهديها للوالد أو الوالدة.</span></div>') if p["id"] == "diabetic" else (
               '<div><b>الدوام</b><span>من الصبح للمغرب مع الحذاء الرسمي.</span></div><div><b>المسجد والمجلس</b><span>تخلع الحذاء وأنت مطمّن.</span></div>'
               '<div><b>السفر</b><span>ساعات طيران وجلوس طويل.</span></div><div><b>الرياضة الخفيفة</b><span>مشي يومي ونسيج يمتص الرطوبة.</span></div>')
+    if p["id"] == "youth":
+        forwho = ('<div><b>الجامعة والمدرسة</b><span>يوم كامل بالكوتشي وقدم ناشفة.</span></div><div><b>الجيم والمشي</b><span>يمتص العرق ويقلل الريحة بعد التمرين.</span></div>'
+                  '<div><b>الطلعات</b><span>قصير ما يبان مع البنطلون والجينز.</span></div><div><b>هدية للأخ أو الأخت</b><span>علبة ألوان تناسب كل يوم.</span></div>')
     body = f'''<div class="wrap"><div class="crumb"><a href="index.html">الرئيسية</a> / <a href="collection-{p["id"]}.html">{p["line"]}</a> / {p["short"]}</div>
 <div class="pdp" id="pdp" data-product="{p["id"]}">
 <div class="gallery" data-section="pdp-gallery"><div class="main"><img id="g-main" src="{p["images"][0]["src"]}" alt="{p["name"]}"><span class="tag" style="top:14px;right:14px">{p["badge"]}</span><span class="callout" id="g-callout"></span></div><div class="thumbs" id="g-thumbs">{thumbs}</div></div>
@@ -263,7 +305,7 @@ def build_product(p):
 <section class="sec" data-section="pdp-forwho"><div class="sec-head"><h2>لمين هذا الشراب؟</h2></div><div class="forwho">{forwho}</div></section>
 <section data-section="pdp-details" class="acc" style="max-width:780px;margin:0 auto">
 <details open><summary>الخامة والتصميم</summary><p>ألياف بامبو مع خيوط نانو الفضة داخل النسيج، وحافة واسعة بدون أستك ضاغط، وخياطة ناعمة عند الأصابع. (تحتاج نسبة الخامة الصحيحة من المصنع: المكتوب حاليًا في المتجر مجموعه 102%.)</p></details>
-<details><summary>المقاس</summary><p>مقاس موحد يناسب من 40 إلى 45 أوروبي. متوفر بطولين: طويل ومتوسط.</p></details>
+<details><summary>المقاس</summary><p>{"مقاسان: شباب من 40 إلى 45، وبنات من 36 إلى 40 (يحتاج تأكيد من المصنع). متوفر قصير ومتوسط." if p["id"]=="youth" else "رجالي من 40 إلى 45، ونسائي من 36 إلى 40 (يحتاج تأكيد من المصنع). متوفر طويل ومتوسط."}</p></details>
 <details><summary>العناية</summary><ul><li>غسيل بماء بارد أو فاتر حتى 30 درجة</li><li>تجفيف بالهواء</li><li>بدون مبيض أو منعم</li></ul></details>
 <details><summary>الشحن والاستبدال</summary><p>توصيل خلال 1 إلى 5 أيام عمل لكل مدن المملكة. الشحن مجاني من {FREE_SHIPPING} ر.س. استبدال خلال 14 يوم للعلبة بحالتها.</p></details>
 </section>
@@ -274,7 +316,7 @@ def build_product(p):
 </div>
 {reviews_block()}
 <section class="sec" data-section="pdp-cross"><div class="wrap"><div class="sec-head"><h2>كمّل للعائلة</h2><p>تقدر تخلط علب {other["line"]} مع طلبك في باقة العائلة.</p></div>
-<div class="grid4">{product_card(other, other["images"][1]["src"], True)}{product_card({**p, "name": p["short"] + " نسائي", "images":[{"src":"img/card-white-1.webp"}]}, "img/card-white-2.webp")}</div></div></section>
+<div class="grid4">{variant_card(other, other["genders"][0], "black")}{variant_card(other, other["genders"][0], "white")}{variant_card(p, p["genders"][1], "white")}{variant_card(p, p["genders"][1], "grey")}</div></div></section>
 {faq_block()}
 <div class="sticky-buy"><div class="sp js-sticky-price"></div><button class="btn btn-primary" data-buy>اشترِ الآن</button></div>'''
     page(p["page"], f'{p["name"]} | دودوليزا', p["one"], body, sticky=True)
@@ -324,12 +366,13 @@ def main():
         if f.endswith(".webp") and not f.startswith("offer-"):
             shutil.copy(os.path.join(SRC_IMG, f), os.path.join(OUT_IMG, f))
     build_home()
-    d, c = PRODUCTS
-    pk = PACKS
-    build_collection("collection-diabetic.html", "مصمم خصيصًا لراحة أقدام مرضى السكري", "حافة واسعة ما تضغط، وخياطة ناعمة، ونسيج بامبو يتنفس. رجالي ونسائي، طويل ومتوسط.", d,
-                     product_card(d, "img/card-black-1.webp") + product_card({**d, "name": "شراب السكري نسائي", "images": [{"src": "img/card-white-1.webp"}], "badge": "للقدم الحساسة"}, "img/g-gift-box.webp"))
-    build_collection("collection-classic.html", "الكلاسيك: لكل يوم", "للدوام والمجلس والمسجد والسفر. ناعم، يتنفس، وريحته أقل.", c,
-                     product_card(c, "img/card-black-2.webp", True) + product_card({**c, "name": "الكلاسيك نسائي", "images": [{"src": "img/card-white-2.webp"}], "badge": "خفيف وناعم"}, "img/g-colors.webp", True))
+    D, C, Y = PRODUCTS
+    def grid(p): return "".join(variant_card(p, g, c["id"]) for g in p["genders"] for c in COLORS)
+    build_collection("collection-best.html", "الأكثر مبيعًا", "الأكثر طلبًا من عملائنا في كل الفئات: السكري والكلاسيك والشبابي.",
+                     "".join(variant_card(next(x for x in PRODUCTS if x["id"]==l), g, c, i+1) for i,(l,g,c) in enumerate(BEST)), ["رجالي","نسائي","شباب","بنات"], "best")
+    build_collection("collection-diabetic.html", "مصمم خصيصًا لراحة أقدام مرضى السكري", "حافة واسعة ما تضغط، وخياطة ناعمة، ونسيج بامبو يتنفس. رجالي ونسائي، بـ 4 ألوان.", grid(D), D["genders"], "diabetic")
+    build_collection("collection-classic.html", "الكلاسيك: لكل يوم", "للدوام والمجلس والمسجد والسفر. ناعم، يتنفس، وريحته أقل. رجالي ونسائي.", grid(C), C["genders"], "classic")
+    build_collection("collection-youth.html", "الشبابي: قصير وخفيف", "للجامعة والجيم والطلعات. شباب وبنات، بـ 4 ألوان.", grid(Y), Y["genders"], "youth")
     for p in PRODUCTS:
         build_product(p)
     build_checkout()
