@@ -27,7 +27,12 @@
   }
   function addonLine(id) {
     const a = addonById(id);
+    if (a.line) { const lp = productById(a.line); return boxLine(a.line, lp.genders[0], 'black', lp.lengths[0], 1); }
     return { key: 'addon|' + id, kind: 'addon', name: a.name, detail: a.note, unit: a.price, qty: 1, img: '' };
+  }
+  function offerFrom(l) {
+    const [pid, g, c, len] = l.key.split('|');
+    const o = boxLine(pid, g, c, len, 1); o.key += '|offer'; o.unit = D.offerPrice; o.detail = `${len}، علبة العرض مع طلبك`; return o;
   }
   function addLines(lines) {
     const c = load();
@@ -54,7 +59,8 @@
     body.innerHTML = c.map((l, i) => `<div class="line">${l.img ? `<img src="${l.img}" alt="">` : '<span class="ph"></span>'}<div><b>${l.name}</b><small>${l.detail}</small>
       <div class="qty sm"><button data-i="${i}" data-d="1" aria-label="زيادة">+</button><output>${l.qty}</output><button data-i="${i}" data-d="-1" aria-label="نقص">−</button></div></div><b class="lp">${fmt(l.unit * l.qty)}</b></div>`).join('');
     const bi = c.findIndex(l => l.kind === 'box');
-    if (t.boxes === 1 && bi > -1) body.insertAdjacentHTML('beforeend', `<button type="button" class="more-box" data-i="${bi}" data-d="1"><span class="mb-ic">+</span><span class="mb-t"><b>أضف علبة ثانية</b><small>من نفس المنتج، مع شحن مجاني لطلبك</small></span><span class="mb-p">+${fmt(D.boxPrice)}</span></button>`);
+    if (t.boxes === 1 && bi > -1) body.insertAdjacentHTML('beforeend', `<button type="button" class="more-box" data-offer="${bi}"><span class="mb-img"><img src="${c[bi].img}" alt=""></span><span class="mb-t"><b>أضف علبة ثانية</b><small>العلبتين بـ 149 والشحن مجاني</small></span><span class="mb-p">+${fmt(D.offerPrice)}</span><span class="mb-chk" aria-hidden="true"></span></button>`);
+    $$('[data-offer]', body).forEach(b => b.onclick = () => { const cc = load(); cc.push(offerFrom(cc[+b.dataset.offer])); store(cc); });
     $$('[data-d]', body).forEach(b => b.onclick = () => { const cc = load(); const l = cc[+b.dataset.i]; l.qty += +b.dataset.d; if (l.qty <= 0) cc.splice(+b.dataset.i, 1); store(cc); });
     $('#drawer-ship').textContent = t.ship ? fmt(t.ship) : 'مجاني';
     $('#drawer-total').textContent = fmt(t.total);
@@ -150,7 +156,6 @@
     const total = q.qty * D.boxPrice + (q.offer ? D.offerPrice : 0) + (q.bag ? bag.price : 0);
     $('#qs-total').textContent = q.length ? fmt(total) : '';
     $('#qs-offer-cb').checked = q.offer; $('#qs-offer').classList.toggle('on', q.offer);
-    $('#qs-bag').checked = q.bag; $('#qs-bag-row').classList.toggle('on', q.bag);
     $('#qs-offer-colors').innerHTML = p.colors.map(c => `<button type="button" class="${c.id === q.offerColor ? 'on' : ''}" data-oc="${c.id}" style="background:${c.hex}" aria-label="${c.name}" aria-pressed="${c.id === q.offerColor}"></button>`).join('');
     $$('#qs-offer-colors [data-oc]').forEach(x => x.onclick = e => { e.preventDefault(); q.offerColor = x.dataset.oc; q.offer = true; renderSheet(); });
     $('#qs-more').href = `${p.page}?g=${encodeURIComponent(q.gender)}&c=${q.color}`;
@@ -179,7 +184,6 @@
     $('#qs-plus').onclick = () => { q.qty = Math.min(20, q.qty + 1); renderSheet(); };
     $('#qs-minus').onclick = () => { q.qty = Math.max(1, q.qty - 1); renderSheet(); };
     $('#qs-offer-cb').onchange = e => { q.offer = e.target.checked; renderSheet(); };
-    $('#qs-bag').onchange = e => { q.bag = e.target.checked; renderSheet(); };
     $('#qs-add').onclick = () => {
       if (!q.length) return;
       const line = boxLine(q.pid, q.gender, q.color, q.length, q.qty);
@@ -254,7 +258,7 @@
       $$('#seg-length [data-l]').forEach(b => b.onclick = () => { st.length = b.dataset.l; render(); });
       const oi = $('#up-offer-img'); if (oi) oi.src = 'img/' + D.vimg[prod.id][offerColor()];
       $('#q-val').textContent = st.qty;
-      const boxes = st.qty + (st.offer ? 1 : 0);
+      const boxes = st.qty + (st.offer ? 1 : 0) + picked.size;
       const left = D.freeShipBoxes - boxes;
       $('#ship-hint').innerHTML = left > 0 ? `أضف <b>${boxWord(left)}</b> والشحن يصير <mark class="u">مجاني</mark>` : '<b>الشحن مجاني لطلبك</b>';
       let total = st.qty * D.boxPrice + (st.offer ? D.offerPrice : 0); picked.forEach(id => { total += addonById(id).price; });
@@ -346,7 +350,7 @@
     if (!cart.length) cart = [boxLine('diabetic', 'رجالي', 'black', 'طويل', 1), boxLine('diabetic', 'رجالي', 'white', 'طويل', 1)]; // demo so the preview is never empty
     let pay = 'card', bump = false;
     function render() {
-      const lines = cart.concat(bump ? [addonLine('bag')] : []);
+      const lines = cart;
       const t = totals(lines);
       const fee = pay === 'cod' ? D.codFee : 0;
       $('#co-lines').innerHTML = lines.map(l => `<div class="line">${l.img ? `<img src="${l.img}" alt="">` : '<span class="ph"></span>'}<div><b>${l.name}</b><small>${l.qty > 1 ? boxWord(l.qty) + '، ' : ''}${l.detail}</small></div><b class="lp">${fmt(l.unit * l.qty)}</b></div>`).join('');
@@ -357,12 +361,12 @@
       const total = t.total + fee;
       $('#co-total').textContent = fmt(total);
       $('#co-btn').textContent = `تأكيد الطلب، ${fmt(total)}`;
-      $('#co-more').hidden = t.boxes !== 1;
+      $('#co-more').hidden = t.boxes !== 1; { const fb = cart.find(x => x.kind === 'box'); if (fb) $('#co-more-img').src = fb.img; }
       $$('.pm').forEach(p => { p.classList.toggle('on', p.dataset.pay === pay); p.setAttribute('aria-pressed', p.dataset.pay === pay); });
     }
     $$('.pm').forEach(p => p.onclick = () => { pay = p.dataset.pay; render(); });
-    $('#co-more').onclick = () => { const l = cart.find(x => x.kind === 'box'); if (l) { l.qty += 1; store(cart); render(); } };
-    const bi = $('#bump'); if (cart.some(l => l.key === 'addon|bag')) bi.closest('.bump').hidden = true; bi.onchange = () => { bump = bi.checked; bi.closest('.bump').classList.toggle('on', bump); render(); };
+    $('#co-more').onclick = () => { const l = cart.find(x => x.kind === 'box'); if (l) { cart.push(offerFrom(l)); store(cart); render(); } };
+
     $('#co-form').onsubmit = e => { e.preventDefault(); const f = e.target; if (!f.checkValidity()) { f.reportValidity(); return; } location.href = 'thank-you.html'; };
     render();
   }

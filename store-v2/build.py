@@ -14,7 +14,7 @@ PAIRS = 5
 SHIPPING = 25           # one box
 FREE_SHIP_BOXES = 2     # free shipping from two boxes
 FREE_SHIP_AT = BOX_PRICE * FREE_SHIP_BOXES
-OFFER_PRICE = 79  # second box added from the order sheet, optional
+OFFER_PRICE = 50  # second box: two boxes for 149, the price the client already sells at
 COD_FEE = 15    # cash on delivery adds 15; paying online has no fee
 TY_OFFER = {"title": "أضف علبة لنفس الشحنة", "text": "تنضاف لطلبك وتوصلك معه، بدون شحن إضافي.", "price": BOX_PRICE}
 
@@ -106,8 +106,7 @@ def quick_sheet():
 <div class="qty-row"><div class="qty" role="group" aria-label="عدد العلب"><button type="button" id="qs-plus" aria-label="زيادة">+</button><output id="qs-qty">1</output><button type="button" id="qs-minus" aria-label="نقص">−</button></div><p class="ship-hint" id="qs-ship"></p></div>
 <div class="opt-label">عروض لهذا الطلب<small>اختيارية</small></div>
 <div class="qs-offers">
-<label class="offer-row" id="qs-offer"><input type="checkbox" id="qs-offer-cb"><span class="ai">{icon("plus",22)}</span><span class="ot"><b>زوّد علبة ثانية بـ {OFFER_PRICE} ر.س</b><small>بنفس المقاس والطول، والشحن يصير مجاني. اختر لونها:</small><span class="mini-sw" id="qs-offer-colors"></span></span></label>
-<label class="addon" id="qs-bag-row"><input type="checkbox" id="qs-bag"><span class="ai">{icon(ADDONS[1]["icon"],24)}</span><span class="at"><b>{ADDONS[1]["name"]}</b><small>{ADDONS[1]["note"]}</small></span><span class="ap">+{ADDONS[1]["price"]} ر.س</span></label>
+<label class="offer-row" id="qs-offer"><input type="checkbox" id="qs-offer-cb"><span class="ai">{icon("plus",22)}</span><span class="ot"><b>زوّد علبة ثانية بـ {OFFER_PRICE} ر.س بس</b><small>العلبتين بـ 149 والشحن مجاني، بنفس المقاس والطول. اختر لونها:</small><span class="mini-sw" id="qs-offer-colors"></span></span></label>
 </div>
 </div>
 <div class="qs-foot"><button class="btn btn-primary btn-block btn-order" id="qs-add" disabled><span id="qs-add-label">اختر الطول</span><span id="qs-total"></span></button>
@@ -252,8 +251,8 @@ def build_product(p):
     other = {"diabetic": PRODUCTS[1], "classic": PRODUCTS[0], "youth": PRODUCTS[1]}[p["id"]]
     gbadge = badge(p["badge"]) if p["badge"] == "الأكثر مبيعًا" else badge(p["badge"], "line")
     size = "شباب من 40 إلى 45، وبنات من 36 إلى 40 (يحتاج تأكيد من المصنع). قصير أو متوسط." if p["id"] == "youth" else "رجالي من 40 إلى 45، ونسائي من 36 إلى 40 (يحتاج تأكيد من المصنع). طويل أو متوسط."
-    ups = f'<label class="ucard" data-up="offer"><input type="checkbox" data-offer-pick><span class="uimg"><img id="up-offer-img" src="" alt=""></span><b>علبة ثانية بلون ثاني</b><span class="up"><b>{OFFER_PRICE}</b> ر.س</span><small>والشحن يصير مجاني</small></label>'
-    ups += "".join(f'<label class="ucard" data-up="{a["id"]}"><input type="checkbox" data-addon-pick="{a["id"]}"><span class="uimg ic">{icon(a["icon"],34)}</span><b>{a["name"]}</b><span class="up"><b>{a["price"]}</b> ر.س</span><small>{a["note"]}</small></label>' for a in ADDONS)
+    ups = f'<label class="ucard" data-up="offer"><input type="checkbox" data-offer-pick><span class="uimg"><img id="up-offer-img" src="" alt=""></span><b>علبة ثانية بلون ثاني</b><span class="up">+<b>{OFFER_PRICE}</b> ر.س</span><small>العلبتين بـ 149 والشحن مجاني</small></label>'
+    ups += "".join(f'<label class="ucard" data-up="{a["id"]}"><input type="checkbox" data-addon-pick="{a["id"]}"><span class="uimg"><img src="img/{a["img"]}" alt="" loading="lazy"></span><b>{a["name"]}</b><span class="up"><b>{a["price"]}</b> ر.س</span><small>{a["note"]}</small></label>' for a in ADDONS if a["line"] != p["id"])
     promise = [("cod", "الدفع عند الاستلام", "برسوم 15 ر.س، والأونلاين بدون رسوم"), ("swap", "استبدال سهل", "خلال 14 يوم"), ("truck", "توصيل سريع", "من 1 إلى 5 أيام"), ("chat", "نأكد طلبك", "على واتساب قبل الشحن")]
     prom = "".join(f'<div>{icon(i,26)}<span><b>{a}</b><small>{b}</small></span></div>' for i, a, b in promise)
     # Zyros-style "made to last" picture with callouts
@@ -332,8 +331,7 @@ def build_checkout():
 <p class="note">في نسخة المعاينة ما يُخصم أي مبلغ. نأكد طلبك على واتساب قبل الشحن.</p>
 </form></div>
 <aside class="co-side"><div class="panel" data-section="co-summary"><h2>ملخص طلبك</h2><div id="co-lines"></div>
-<button type="button" class="more-box" id="co-more" hidden><span class="mb-ic">{icon("plus",18)}</span><span class="mb-t"><b>أضف علبة ثانية</b><small>من نفس المنتج، مع شحن مجاني لطلبك</small></span><span class="mb-p">+{BOX_PRICE} ر.س</span></button>
-<label class="bump" data-section="co-bump"><input type="checkbox" id="bump"><span class="ai">{icon(bag["icon"],24)}</span><span><b>أضف {bag["name"]}</b><small>{bag["why"]} +{bag["price"]} ر.س</small></span></label>
+<button type="button" class="more-box" id="co-more" hidden><span class="mb-img"><img id="co-more-img" src="" alt=""></span><span class="mb-t"><b>أضف علبة ثانية</b><small>العلبتين بـ 149 والشحن مجاني</small></span><span class="mb-p">+{OFFER_PRICE} ر.س</span><span class="mb-chk" aria-hidden="true"></span></button>
 <div class="sum-line"><span>المجموع</span><span id="co-sub"></span></div>
 <div class="sum-line"><span>الشحن</span><span id="co-ship"></span></div>
 <div class="sum-line" id="co-disc-row"><span>رسوم الدفع عند الاستلام</span><span id="co-disc"></span></div>

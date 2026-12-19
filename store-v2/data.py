@@ -48,10 +48,9 @@ CATS = [
 ]
 BEST = [("diabetic", "رجالي", "black"), ("classic", "رجالي", "white"), ("diabetic", "نسائي", "white"), ("classic", "رجالي", "black"),
         ("diabetic", "رجالي", "navy"), ("youth", "شباب", "black"), ("classic", "نسائي", "grey"), ("youth", "بنات", "white")]
-ADDONS = [
-    {"id": "cream", "name": "كريم ترطيب للقدم الجافة", "note": "مقترح: يحتاج مورد", "price": 49, "icon": "drop", "why": "القدم الجافة تتشقق، والترطيب اليومي جزء من روتين العناية."},
-    {"id": "bag",   "name": "3 أزواج شراب قصير للرياضة والبيت", "note": "مقترح: من نفس خامة البامبو", "price": 39, "icon": "box",  "why": "خفيف وقصير للجيم والمشي ولبس البيت، من نفس الخامة الناعمة."},
-    {"id": "slipper","name": "شبشب بيت ناعم بنعل طري", "note": "مقترح: يحتاج مورد", "price": 89, "icon": "home", "why": "يكمل راحة الشراب داخل البيت ويحمي القدم من الأرض الباردة."},
+ADDONS = [  # upsell is socks only: another line's box at the regular box price
+    {"id": "classic-box",  "name": "علبة شراب الكلاسيك", "note": "5 أزواج للبيت والدوام", "price": 99, "icon": "box", "img": "card-black-2.webp", "line": "classic"},
+    {"id": "diabetic-box", "name": "علبة شراب السكري",   "note": "5 أزواج بحافة ما تضغط", "price": 99, "icon": "box", "img": "card-black-1.webp", "line": "diabetic"},
 ]
 # Review text is copied from the client's live pages (socks.dodoliza.com and the product page on dodoliza.com).
 # The photos are placeholders from the product shoot and are labelled as such on the page:
