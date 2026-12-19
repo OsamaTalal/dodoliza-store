@@ -14,6 +14,7 @@ PAIRS = 5
 SHIPPING = 25           # one box
 FREE_SHIP_BOXES = 2     # free shipping from two boxes
 FREE_SHIP_AT = BOX_PRICE * FREE_SHIP_BOXES
+OFFER_PRICE = 79  # second box added from the order sheet, optional
 ONLINE_DISCOUNT = 10    # no cash-on-delivery fee; paying online saves 10
 TY_OFFER = {"title": "أضف علبة لنفس الشحنة", "text": "تنضاف لطلبك وتوصلك معه، بدون شحن إضافي.", "price": BOX_PRICE}
 
@@ -22,7 +23,7 @@ FAQ = [
     ("وش المقاس؟", "رجالي من 40 إلى 45، ونسائي من 36 إلى 40، والحافة الواسعة تتمدد بدون ما تضغط. (مقاس النسائي يحتاج تأكيد من المصنع.)"),
     ("كم زوج في العلبة؟", "كل علبة فيها 5 أزواج بنفس اللون والطول. تبغى ألوان مختلفة؟ أضف علبة لكل لون."),
     ("هل يخسر خصائصه بعد الغسيل؟", "خيوط الفضة داخل النسيج نفسه وليست طبقة على السطح. اغسله بماء بارد أو فاتر وجففه بالهواء، وتجنب المبيض والمنعم."),
-    ("كيف أدفع؟", "Apple Pay ومدى والبطاقات وتمارا وتابي، أو الدفع عند الاستلام بدون رسوم. الدفع أونلاين يوفر لك 10 ر.س."),
+    ("كيف أدفع؟", "Apple Pay ومدى والبطاقات وتابي وتمارا، أو الدفع عند الاستلام. الدفع أونلاين يوفر لك 10 ر.س."),
     ("متى يوصل طلبي؟", "من 1 إلى 5 أيام عمل لكل مدن المملكة، ونأكد طلبك على واتساب قبل الشحن. الشحن مجاني من علبتين."),
     ("لو المقاس أو الإحساس ما ناسبني؟", "نستبدل لك العلبة خلال 14 يوم من الاستلام إذا كانت بحالتها. (مقترح: يحتاج اعتماد سياسة الاستبدال)"),
 ]
@@ -49,7 +50,7 @@ def head(title, desc):
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/store.css"></head>'''
 
-MARQUEE = ["الشحن مجاني من علبتين", "الدفع عند الاستلام بدون رسوم", "نأكد طلبك على واتساب قبل الشحن", "توصيل لكل مدن المملكة خلال 1 إلى 5 أيام", "قسّطها مع تمارا وتابي"]
+MARQUEE = ["الشحن مجاني من علبتين", "الدفع عند الاستلام متاح", "نأكد طلبك على واتساب قبل الشحن", "توصيل لكل مدن المملكة خلال 1 إلى 5 أيام", "قسّطها مع تابي وتمارا"]
 
 def header():
     items = "".join(f"<span>{m}</span>" for m in MARQUEE)
@@ -83,12 +84,45 @@ def footer():
 
 def page(name, title, desc, body, sticky=False, extra_cls=""):
     data = {"products": PRODUCTS, "colors": COLORS, "vimg": VIMG, "addons": ADDONS, "boxPrice": BOX_PRICE, "pairs": PAIRS,
-            "shipping": SHIPPING, "freeShipAt": FREE_SHIP_AT, "freeShipBoxes": FREE_SHIP_BOXES, "onlineDiscount": ONLINE_DISCOUNT}
+            "shipping": SHIPPING, "freeShipAt": FREE_SHIP_AT, "freeShipBoxes": FREE_SHIP_BOXES, "onlineDiscount": ONLINE_DISCOUNT, "offerPrice": OFFER_PRICE}
     cls = " ".join(x for x in [("has-sticky" if sticky else ""), extra_cls] if x)
-    html = head(title, desc) + f'<body class="{cls}">' + header() + f'<main>{body}</main>' + footer() + drawer()
+    html = head(title, desc) + f'<body class="{cls}">' + header() + f'<main>{body}</main>' + footer() + drawer() + quick_sheet() + added_toast()
     html += f'<script>window.DODO={json.dumps(data, ensure_ascii=False)};</script><script src="assets/store.js"></script></body></html>'
     with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
         f.write(html)
+
+def quick_sheet():
+    """Order sheet that slides up when a card's button is pressed: pick colour, size and length before adding."""
+    return f'''<div class="qs-overlay" id="qs-overlay"></div>
+<div class="qsheet" id="qsheet" role="dialog" aria-modal="true" aria-labelledby="qs-name" hidden>
+<span class="qs-grab" aria-hidden="true"></span>
+<div class="qs-head"><img id="qs-img" src="" alt=""><div><b id="qs-name"></b><span class="qs-price">{sar(BOX_PRICE)}</span><small>شامل الضريبة، علبة فيها 5 أزواج</small></div>
+<button class="icon-btn" id="qs-close" aria-label="إغلاق">✕</button></div>
+<div class="qs-body">
+<div class="opt-label">اللون<b id="qs-color-name"></b></div><div class="qs-colors" id="qs-colors"></div>
+<div class="opt-label">المقاس<small id="qs-size-hint"></small></div><div class="seg" id="qs-gender"></div>
+<div class="opt-label">الطول<small class="req" id="qs-len-req">اختر الطول</small></div><div class="seg" id="qs-length"></div>
+<div class="opt-label">عدد العلب<small id="qs-pairs"></small></div>
+<div class="qty-row"><div class="qty" role="group" aria-label="عدد العلب"><button type="button" id="qs-plus" aria-label="زيادة">+</button><output id="qs-qty">1</output><button type="button" id="qs-minus" aria-label="نقص">−</button></div><p class="ship-hint" id="qs-ship"></p></div>
+<div class="opt-label">عروض لهذا الطلب<small>اختيارية</small></div>
+<div class="qs-offers">
+<label class="offer-row" id="qs-offer"><input type="checkbox" id="qs-offer-cb"><span class="ai">{icon("plus",22)}</span><span class="ot"><b>زوّد علبة ثانية بـ {OFFER_PRICE} ر.س</b><small>بنفس المقاس والطول، والشحن يصير مجاني. اختر لونها:</small><span class="mini-sw" id="qs-offer-colors"></span></span></label>
+<label class="addon" id="qs-bag-row"><input type="checkbox" id="qs-bag"><span class="ai">{icon(ADDONS[1]["icon"],24)}</span><span class="at"><b>{ADDONS[1]["name"]}</b><small>{ADDONS[1]["note"]}</small></span><span class="ap">+{ADDONS[1]["price"]} ر.س</span></label>
+</div>
+</div>
+<div class="qs-foot"><button class="btn btn-primary btn-block btn-order" id="qs-add" disabled><span id="qs-add-label">اختر الطول</span><span id="qs-total"></span></button>
+<a class="qs-more" id="qs-more" href="#">شوف كل تفاصيل المنتج</a></div>
+</div>'''
+
+def added_toast():
+    """Zyros-style confirmation that drops in from the top after adding, with a timer bar."""
+    return f'''<div class="added" id="added" role="status" aria-live="polite" hidden>
+<span class="added-bar"><i></i></span>
+<div class="added-head">{icon("check",20)}<b>تمت الإضافة إلى السلة</b><button class="icon-btn" id="added-close" aria-label="إغلاق">✕</button></div>
+<div class="added-item"><img id="added-img" src="" alt=""><div><b id="added-name"></b><small id="added-detail"></small></div><b class="lp" id="added-price"></b></div>
+<p class="added-ship" id="added-ship"></p>
+<div class="added-btns"><a class="btn btn-primary" href="checkout.html">إتمام الطلب</a><button type="button" class="btn btn-ghost" id="added-cart">عرض السلة</button></div>
+</div>'''
 
 # ---------------- pieces ----------------
 def badge(text, kind="solid"):
@@ -111,20 +145,20 @@ def product_card(p, gender, color, rank=None):
 <a class="pimg" href="{href}"><img src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {cname(color)}" loading="lazy">{tag}</a>
 <div class="pbody"><a class="pname" href="{href}">{p["short"]} {gender}، {cname(color)}</a>
 {stars}<div class="pprice">{sar(BOX_PRICE)}<small>علبة 5 أزواج</small></div><span class="dots">{sw}</span></div>
-<button class="btn btn-primary btn-block btn-sm" data-quick="{p["id"]}|{gender}|{color}">اطلب الآن</button>
+<button class="btn-add" data-quick="{p["id"]}|{gender}|{color}"><span>اطلب الآن</span>{icon("plus",18)}</button>
 </article>'''
 
 def section_head(title, sub=""):
     return f'<div class="sec-head"><h2>{title}</h2>{f"<p>{sub}</p>" if sub else ""}<span class="stitch" aria-hidden="true"></span></div>'
 
 def trust_row():
-    items = [("cod", "الدفع عند الاستلام", "بدون رسوم إضافية"), ("truck", "شحن مجاني من علبتين", "وتوصيل 1 إلى 5 أيام"),
-             ("card", "تمارا وتابي", "قسّطها بدون فوائد"), ("swap", "استبدال سهل", "خلال 14 يوم")]
+    items = [("cod", "الدفع عند الاستلام", "ادفع لما يوصلك طلبك"), ("truck", "شحن مجاني من علبتين", "وتوصيل 1 إلى 5 أيام"),
+             ("card", "تابي وتمارا", "قسّطها على 4 دفعات"), ("swap", "استبدال سهل", "خلال 14 يوم")]
     return '<section class="trust" data-section="trust"><div class="wrap">' + "".join(
         f'<div>{icon(i,26)}<span><b>{a}</b><small>{b}</small></span></div>' for i, a, b in items) + '</div></section>'
 
 def reviews_block():
-    cards = "".join(f'<figure class="rv"><div class="stars">★★★★★</div><blockquote>{t}</blockquote><figcaption>{n}<small>اشترى من المتجر</small></figcaption></figure>' for n, t in REVIEWS)
+    cards = "".join(f'<figure class="rv"><div class="rv-photo"><img src="img/{im}" alt="" loading="lazy"><span class="rv-tag">صورة توضيحية</span></div><div class="rv-in"><span class="rv-q" aria-hidden="true">”</span><blockquote>{t}</blockquote><div class="stars" aria-label="5 من 5">★★★★★</div><figcaption>{n}<small>اشترى {what}</small></figcaption></div></figure>' for n, t, im, what in REVIEWS)
     return f'''<section class="sec reviews-sec" id="reviews" data-section="reviews"><div class="wrap">
 {section_head("وش قالوا اللي جربوه", "تقييمات من عملاء دودوليزا بعد الاستلام.")}
 <div class="reviews">{cards}</div></div></section>'''
@@ -149,9 +183,10 @@ def build_home():
 <img class="hero-img" src="img/g-black-bench.webp" alt="رجل بثوب أبيض يلبس شراب دودوليزا الأسود">
 <div class="hero-shade"></div>
 <div class="wrap hero-in">
-<h1>قدمك تستاهل شراب صحي مصمَّم خصيصًا لك</h1>
+<h1>لأن قدمك تستاهل، صمّمنا لك شراب <mark class="hl">مصمَّم خصيصًا</mark> لراحتها</h1>
 <p class="lead">بامبو يتنفس، وحافة واسعة ما تضغط على الساق، وخياطة ناعمة عند الأصابع. راحة تحسها من أول لبسة، ولآخر اليوم.</p>
-<div class="ctas"><a class="btn btn-light" href="collection-diabetic.html">تسوّق شراب السكري</a><a class="btn btn-outline-light" href="collection-classic.html">تسوّق الكلاسيك</a></div>
+<div class="ctas"><button class="btn btn-light" data-quick="diabetic|رجالي|black">اطلب علبتك الآن، {BOX_PRICE} ر.س</button><a class="btn btn-outline-light" href="#best">شوف الأكثر مبيعًا</a></div>
+<p class="hero-note">{icon("check",16)}5 أزواج في العلبة · الدفع عند الاستلام · الشحن مجاني من علبتين</p>
 </div></section>
 {trust_row()}
 <section class="sec" data-section="categories"><div class="wrap">{section_head("اختر شرابك حسب احتياجك")}<div class="cats">{cats}</div></div></section>
@@ -160,8 +195,8 @@ def build_home():
 <div class="grid">{bests}</div>
 <div class="more"><a class="btn btn-ghost" href="collection-best.html">شوف كل الأكثر مبيعًا</a></div></div></section>
 <section class="sec" data-section="collections"><div class="wrap split">
-<a class="banner" href="collection-diabetic.html"><img src="img/g-grey-stretch.webp" alt="" loading="lazy"><span class="bshade"></span><span class="bin"><small>مصمم خصيصًا لمرضى السكري</small><b>حافة ما تضغط، لقدم تستاهل عناية أكثر</b><span class="btn btn-light btn-sm">تسوّق مرضى السكري</span></span></a>
-<a class="banner" href="collection-classic.html"><img src="img/g-black-stand.webp" alt="" loading="lazy"><span class="bshade"></span><span class="bin"><small>الكلاسيك لكل يوم</small><b>اخلع حذاءك في المجلس وأنت مطمّن</b><span class="btn btn-light btn-sm">تسوّق الكلاسيك</span></span></a>
+<a class="banner" href="collection-diabetic.html"><img src="img/g-grey-stretch.webp" alt="" loading="lazy"><span class="bshade"></span><span class="bin"><small>مصمم خصيصًا لمرضى السكري</small><b>حافة ما تضغط، لقدم تستاهل عناية أكثر</b><span class="btn btn-light btn-sm">شوف شراب السكري</span></span></a>
+<a class="banner" href="collection-classic.html"><img src="img/g-black-stand.webp" alt="" loading="lazy"><span class="bshade"></span><span class="bin"><small>الكلاسيك لكل يوم</small><b>اخلع حذاءك في المجلس وأنت مطمّن</b><span class="btn btn-light btn-sm">شوف الكلاسيك</span></span></a>
 </div></section>
 <section class="sec" data-section="why"><div class="wrap">{section_head("ليش تحس بالفرق من أول يوم؟")}<div class="feats">{feat_html}</div></div></section>
 <section class="sec tint" data-section="compare"><div class="wrap narrow">{section_head("الشراب العادي يضغط ويعلّم، ودودوليزا لا")}
@@ -182,12 +217,12 @@ def build_home():
     page("index.html", "دودوليزا | شرابات بامبو بخيوط الفضة", "شرابات بامبو بخيوط الفضة بحافة واسعة ما تضغط. شراب السكري والكلاسيك والشبابي.", body)
 
 # ---------------- collections ----------------
-def build_collection(fname, title, lead, cards, genders, cur):
+def build_collection(fname, title, lead, cards, genders, cur, title_html=None):
     tabs = "".join(f'<a class="{"on" if x["id"]==cur else ""}" href="{x["page"]}">{x["name"]}</a>' for x in CATS)
     g = "".join(f'<button class="chip" data-f="gender" data-v="{x}">{x}</button>' for x in genders)
     c = "".join(f'<button class="swatch" data-f="color" data-v="{x["id"]}" style="background:{x["hex"]}" title="{x["name"]}" aria-label="{x["name"]}"></button>' for x in COLORS)
     body = f'''<section class="col-head" data-section="collection-hero"><div class="wrap">
-<nav class="tabs" aria-label="الفئات">{tabs}</nav><h1>{title}</h1><p>{lead}</p></div></section>
+<nav class="tabs" aria-label="الفئات">{tabs}</nav><h1>{title_html or title}</h1><p>{lead}</p></div></section>
 <section class="filters" data-section="collection-filters"><div class="wrap">
 <div class="frow"><span>المقاس</span><button class="chip on" data-f="gender" data-v="">الكل</button>{g}</div>
 <div class="frow"><span>اللون</span><button class="chip on" data-f="color" data-v="">الكل</button>{c}</div>
@@ -215,7 +250,7 @@ def build_product(p):
 <div class="pdp" id="pdp" data-product="{p["id"]}">
 <div class="gallery" data-section="pdp-gallery"><div class="gmain"><img id="g-main" src="{p["images"][0]["src"]}" alt="{p["name"]}">{gbadge}</div><div class="thumbs" id="g-thumbs">{thumbs}</div></div>
 <div class="buy">
-<div data-section="pdp-title"><div class="name-row"><h1>{p["name"]}</h1><div class="price-now" id="pdp-price">{sar(BOX_PRICE)}</div></div>
+<div data-section="pdp-title"><div class="name-row"><h1>{p.get("name_html", p["name"])}</h1><div class="price-now" id="pdp-price">{sar(BOX_PRICE)}</div></div>
 <p class="vat">شامل الضريبة، علبة فيها 5 أزواج</p>{rating}</div>
 <ul class="pfeats" data-section="pdp-features">{feats}</ul>
 <div data-section="pdp-buybox">
@@ -227,9 +262,9 @@ def build_product(p):
 <div class="opt-label">منتجات تكمّل راحتك<small>اللي تختاره ينضاف لطلبك</small></div><div class="addons">{addons}</div>
 <button class="btn btn-primary btn-block btn-order" data-buy>اطلب الآن<span class="js-btn-total"></span></button>
 <button class="btn btn-ghost btn-block" data-add>أضف للسلة</button>
-<p class="inst">أو قسّطها على 4 دفعات بـ <b id="pdp-inst"></b> مع تمارا أو تابي</p>
+<p class="inst">أو قسّطها على 4 دفعات بـ <b id="pdp-inst"></b> مع تابي أو تمارا</p>
 <a class="gift-row" href="#">{icon("gift",22)}<span><b>أرسلها هدية</b><small>نغلّفها ونوصلها باسمك لمن تحب</small></span></a>
-<ul class="assure"><li>{icon("cod",18)}الدفع عند الاستلام بدون رسوم</li><li>{icon("truck",18)}توصيل 1 إلى 5 أيام</li><li>{icon("swap",18)}استبدال خلال 14 يوم</li><li>{icon("chat",18)}نأكد طلبك على واتساب</li></ul>
+<ul class="assure"><li>{icon("cod",18)}الدفع عند الاستلام</li><li>{icon("truck",18)}توصيل 1 إلى 5 أيام</li><li>{icon("swap",18)}استبدال خلال 14 يوم</li><li>{icon("chat",18)}نأكد طلبك على واتساب</li></ul>
 </div></div></div>
 <section class="sec" data-section="pdp-forwho">{section_head("لمين هذا الشراب؟")}<div class="forwho">{fw}</div></section>
 <section class="narrow acc" data-section="pdp-details">
@@ -262,8 +297,8 @@ def build_checkout():
 <h2 data-section="co-payment">طريقة الدفع</h2>
 <div class="paym">
 <button type="button" class="pm" data-pay="card">{icon("card",20)}<span>Apple Pay أو مدى أو بطاقة</span><em>وفّر {ONLINE_DISCOUNT} ر.س</em></button>
-<button type="button" class="pm" data-pay="tamara">{icon("card",20)}<span>قسّطها مع تمارا أو تابي</span><em>وفّر {ONLINE_DISCOUNT} ر.س</em></button>
-<button type="button" class="pm" data-pay="cod">{icon("cod",20)}<span>الدفع عند الاستلام</span><em class="muted">بدون رسوم</em></button>
+<button type="button" class="pm" data-pay="tamara">{icon("card",20)}<span>قسّطها مع تابي أو تمارا</span><em>وفّر {ONLINE_DISCOUNT} ر.س</em></button>
+<button type="button" class="pm" data-pay="cod">{icon("cod",20)}<span>الدفع عند الاستلام</span></button>
 </div>
 <button class="btn btn-primary btn-block btn-order" id="co-btn">تأكيد الطلب</button>
 <p class="note">في نسخة المعاينة ما يُخصم أي مبلغ. نأكد طلبك على واتساب قبل الشحن.</p>
@@ -293,7 +328,7 @@ def main():
     def grid(p): return "".join(product_card(p, g, c["id"]) for g in p["genders"] for c in COLORS)
     build_collection("collection-best.html", "الأكثر مبيعًا", "الأكثر طلبًا من عملائنا في كل الفئات.",
                      "".join(product_card(prod(l), g, c, i + 1) for i, (l, g, c) in enumerate(BEST)), ["رجالي", "نسائي", "شباب", "بنات"], "best")
-    build_collection("collection-diabetic.html", "مصمم خصيصًا لراحة أقدام مرضى السكري", "حافة واسعة ما تضغط، وخياطة ناعمة، وبامبو يتنفس. رجالي ونسائي، بأربعة ألوان.", grid(D), D["genders"], "diabetic")
+    build_collection("collection-diabetic.html", "مصمم خصيصًا لراحة أقدام مرضى السكري", "حافة واسعة ما تضغط، وخياطة ناعمة، وبامبو يتنفس. رجالي ونسائي، بأربعة ألوان.", grid(D), D["genders"], "diabetic", '<mark class="hl">مصمم خصيصًا</mark> لراحة أقدام مرضى السكري')
     build_collection("collection-classic.html", "الكلاسيك لكل يوم", "للدوام والمجلس والمسجد والسفر. ناعم، يتنفس، وريحته أقل.", grid(C), C["genders"], "classic")
     build_collection("collection-youth.html", "الشبابي القصير", "للجامعة والجيم والطلعات. شباب وبنات، بأربعة ألوان.", grid(Y), Y["genders"], "youth")
     for p in PRODUCTS:

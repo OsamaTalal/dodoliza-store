@@ -64,12 +64,102 @@
   const cl = $('#drawer-close'); if (cl) cl.onclick = closeCart;
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
 
-  /* ---------- quick order from a product card ---------- */
-  $$('[data-quick]').forEach(b => b.onclick = () => {
-    const [pid, g, c] = b.dataset.quick.split('|');
-    addLines([boxLine(pid, g, c, productById(pid).lengths[0], 1)]);
-    location.href = 'checkout.html';
-  });
+  /* ---------- "added" confirmation (drops in from the top, like Zyros) ---------- */
+  const toast = $('#added');
+  let toastTimer = null;
+  function hideAdded() {
+    if (!toast) return;
+    toast.classList.remove('on');
+    clearTimeout(toastTimer);
+    setTimeout(() => { if (!toast.classList.contains('on')) toast.hidden = true; }, 300);
+  }
+  function showAdded(line) {
+    if (!toast) { openCart(); return; }
+    $('#added-img').src = line.img; $('#added-name').textContent = line.name;
+    $('#added-detail').textContent = `${boxWord(line.qty)}، ${line.detail}`;
+    $('#added-price').textContent = fmt(line.unit * line.qty);
+    const t = totals(load()); const left = Math.max(0, D.freeShipBoxes - t.boxes);
+    $('#added-ship').innerHTML = left ? `أضف ${boxWord(left)} والشحن يصير مجاني` : '<b>الشحن مجاني لطلبك</b>';
+    toast.hidden = false;
+    const bar = $('.added-bar i', toast); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    requestAnimationFrame(() => toast.classList.add('on'));
+    clearTimeout(toastTimer); toastTimer = setTimeout(hideAdded, 6000);
+  }
+  if (toast) {
+    $('#added-close').onclick = hideAdded;
+    $('#added-cart').onclick = () => { hideAdded(); openCart(); };
+    toast.onmouseenter = () => clearTimeout(toastTimer);
+    toast.onmouseleave = () => { toastTimer = setTimeout(hideAdded, 3000); };
+  }
+
+  /* ---------- order sheet: pick colour, size and length before adding ---------- */
+  const sheet = $('#qsheet'), sheetBg = $('#qs-overlay');
+  const q = { pid: '', gender: '', color: '', length: '', qty: 1, src: null, offer: false, offerColor: '', bag: false };
+  const bag = D.addons[1];
+  const sizeHint = g => ({ 'رجالي': 'يناسب 40 إلى 45', 'نسائي': 'يناسب 36 إلى 40', 'شباب': 'يناسب 40 إلى 45', 'بنات': 'يناسب 36 إلى 40' })[g] || '';
+  function renderSheet() {
+    const p = productById(q.pid);
+    $('#qs-img').src = 'img/' + D.vimg[q.pid][q.color];
+    $('#qs-name').textContent = `${p.short} ${q.gender}، ${colorName(q.color)}`;
+    $('#qs-color-name').textContent = colorName(q.color);
+    $('#qs-colors').innerHTML = p.colors.map(c => `<button type="button" class="cp ${c.id === q.color ? 'on' : ''}" data-c="${c.id}" aria-label="${c.name}" aria-pressed="${c.id === q.color}"><img src="img/${D.vimg[q.pid][c.id]}" alt=""><span style="background:${c.hex}"></span></button>`).join('');
+    $('#qs-gender').innerHTML = p.genders.map(g => `<button type="button" class="${g === q.gender ? 'on' : ''}" data-g="${g}" aria-pressed="${g === q.gender}">${g}</button>`).join('');
+    $('#qs-size-hint').textContent = sizeHint(q.gender);
+    $('#qs-length').innerHTML = p.lengths.map(l => `<button type="button" class="${l === q.length ? 'on' : ''}" data-l="${l}" aria-pressed="${l === q.length}">${l}</button>`).join('');
+    $('#qs-len-req').hidden = !!q.length;
+    $('#qs-length').classList.toggle('need', !q.length);
+    $('#qs-qty').textContent = q.qty;
+    const n = q.qty * D.pairs; $('#qs-pairs').textContent = `${n} ${n <= 10 ? 'أزواج' : 'زوجًا'}`;
+    const boxes = q.qty + (q.offer ? 1 : 0);
+    const left = D.freeShipBoxes - boxes;
+    $('#qs-ship').innerHTML = left > 0 ? `أضف ${boxWord(left)} والشحن يصير مجاني` : '<b>الشحن مجاني لطلبك</b>';
+    const add = $('#qs-add');
+    add.disabled = !q.length;
+    $('#qs-add-label').textContent = q.length ? 'أضف إلى السلة' : 'اختر الطول';
+    const total = q.qty * D.boxPrice + (q.offer ? D.offerPrice : 0) + (q.bag ? bag.price : 0);
+    $('#qs-total').textContent = q.length ? fmt(total) : '';
+    $('#qs-offer-cb').checked = q.offer; $('#qs-offer').classList.toggle('on', q.offer);
+    $('#qs-bag').checked = q.bag; $('#qs-bag-row').classList.toggle('on', q.bag);
+    $('#qs-offer-colors').innerHTML = p.colors.map(c => `<button type="button" class="${c.id === q.offerColor ? 'on' : ''}" data-oc="${c.id}" style="background:${c.hex}" aria-label="${c.name}" aria-pressed="${c.id === q.offerColor}"></button>`).join('');
+    $$('#qs-offer-colors [data-oc]').forEach(x => x.onclick = e => { e.preventDefault(); q.offerColor = x.dataset.oc; q.offer = true; renderSheet(); });
+    $('#qs-more').href = `${p.page}?g=${encodeURIComponent(q.gender)}&c=${q.color}`;
+    $$('#qs-colors [data-c]').forEach(b => b.onclick = () => { q.color = b.dataset.c; renderSheet(); });
+    $$('#qs-gender [data-g]').forEach(b => b.onclick = () => { q.gender = b.dataset.g; renderSheet(); });
+    $$('#qs-length [data-l]').forEach(b => b.onclick = () => { q.length = b.dataset.l; renderSheet(); });
+  }
+  function openSheet(pid, gender, color, src) {
+    Object.assign(q, { pid, gender, color, length: '', qty: 1, src, offer: false, bag: false, offerColor: color === 'black' ? 'white' : 'black' });
+    renderSheet();
+    sheet.hidden = false; sheetBg.classList.add('on');
+    requestAnimationFrame(() => sheet.classList.add('on'));
+    document.body.classList.add('locked');
+    setTimeout(() => { const first = $('#qs-length button'); if (first) first.focus({ preventScroll: true }); }, 250);
+  }
+  function closeSheet() {
+    if (!sheet || sheet.hidden) return;
+    sheet.classList.remove('on'); sheetBg.classList.remove('on'); document.body.classList.remove('locked');
+    setTimeout(() => { if (!sheet.classList.contains('on')) sheet.hidden = true; }, 300);
+    if (q.src) q.src.focus({ preventScroll: true });
+  }
+  if (sheet) {
+    $('#qs-close').onclick = closeSheet; sheetBg.onclick = closeSheet;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); hideAdded(); } });
+    $('#qs-plus').onclick = () => { q.qty = Math.min(20, q.qty + 1); renderSheet(); };
+    $('#qs-minus').onclick = () => { q.qty = Math.max(1, q.qty - 1); renderSheet(); };
+    $('#qs-offer-cb').onchange = e => { q.offer = e.target.checked; renderSheet(); };
+    $('#qs-bag').onchange = e => { q.bag = e.target.checked; renderSheet(); };
+    $('#qs-add').onclick = () => {
+      if (!q.length) return;
+      const line = boxLine(q.pid, q.gender, q.color, q.length, q.qty);
+      const extra = [];
+      if (q.offer) { const o = boxLine(q.pid, q.gender, q.offerColor, q.length, 1); o.key += '|offer'; o.unit = D.offerPrice; o.detail = `${q.length}، علبة العرض مع طلبك`; extra.push(o); }
+      if (q.bag) extra.push(addonLine(bag.id));
+      addLines([line].concat(extra));
+      if (q.src && q.src.classList.contains('btn-add')) q.src.classList.add('is-added');
+      closeSheet(); showAdded(line);
+    };
+  }
+  $$('[data-quick]').forEach(b => b.onclick = () => { const [pid, g, c] = b.dataset.quick.split('|'); openSheet(pid, g, c, b); });
 
   /* ---------- collection filters ---------- */
   const fgrid = $('#f-grid');
@@ -127,7 +217,7 @@
     });
     render();
     const add = () => addLines([boxLine(prod.id, st.gender, st.color, st.length, st.qty)].concat([...picked].map(addonLine)));
-    $$('[data-add]').forEach(b => b.onclick = () => { add(); openCart(); });
+    $$('[data-add]').forEach(b => b.onclick = () => { add(); showAdded(boxLine(prod.id, st.gender, st.color, st.length, st.qty)); });
     $$('[data-buy]').forEach(b => b.onclick = () => { add(); location.href = 'checkout.html'; });
   }
 

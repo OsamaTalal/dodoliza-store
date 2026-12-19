@@ -10,7 +10,7 @@ def imgs(*pairs):
 
 PRODUCTS = [
     {"id": "diabetic", "page": "product-diabetic.html", "line": "السكري",
-     "name": "شراب البامبو لمرضى السكري بنانو الفضة", "short": "شراب السكري",
+     "name": "شراب البامبو لمرضى السكري بنانو الفضة", "name_html": 'شراب البامبو <mark class="hl">لمرضى السكري</mark> بنانو الفضة', "short": "شراب السكري",
      "one": "حافة واسعة ما تضغط على الساق، خياطة ناعمة عند الأصابع، ونسيج بامبو يتنفس طول اليوم.",
      "badge": "الأكثر مبيعًا", "rating": "4.9", "genders": ["رجالي", "نسائي"], "colors": COLORS, "lengths": ["طويل", "متوسط"],
      "images": imgs(("g-black-bench.webp", "حافة واسعة ما تترك علامة"), ("card-black-1.webp", "تتمدد بسهولة وتلبسها بدون شد"),
@@ -53,15 +53,20 @@ ADDONS = [
     {"id": "bag",   "name": "كيس غسيل شبكي للشرابات", "note": "مقترح: يحتاج مورد", "price": 19, "icon": "bag",  "why": "يحافظ على نعومة البامبو ويمنع ضياع الأزواج في الغسالة."},
     {"id": "slipper","name": "شبشب بيت ناعم بنعل طري", "note": "مقترح: يحتاج مورد", "price": 89, "icon": "home", "why": "يكمل راحة الشراب داخل البيت ويحمي القدم من الأرض الباردة."},
 ]
-REVIEWS = [  # copied from the client's live pages (socks.dodoliza.com and the product page on dodoliza.com); confirm before publishing
-    ("Yaser Alharby", "والله أكون من الظالمين لو قلت سيء، بالله إنها ممتازة جدًا وراح أكرر عملية الشراء بإذن الله."),
-    ("سلطان خالد", "ولا كأنك لابس شراب، احساس رائع فعلًا ممتاز."),
-    ("نوف", "رائع، ثاني مره اطلبه وارشحو للجميع."),
-    ("شوق الغامدي", "رهييييب بصراحة، فكرة البامبو عجبتني و الشراب مريح جدا."),
-    ("Khadega Abdullah", "كنت متخوفة من التجربة كأول مرة أطلب أونلاين لكن ما ندمت. خامة رائعة وسرعة وسهولة في التوصيل."),
-    ("عميل موثّق", "الحمدلله المنتجات ولا غلطة، والخامة قوية جدًا وتتمدد بشكل جيد."),
+# Review text is copied from the client's live pages (socks.dodoliza.com and the product page on dodoliza.com).
+# The photos are placeholders from the product shoot and are labelled as such on the page:
+# swap each one for the customer's own photo (collected on WhatsApp after delivery, with their permission).
+REVIEWS = [
+    ("Yaser Alharby", "والله أكون من الظالمين لو قلت سيء، بالله إنها ممتازة جدًا وراح أكرر عملية الشراء بإذن الله.", "g-black-bench.webp", "شراب السكري، أسود"),
+    ("سلطان خالد", "ولا كأنك لابس شراب، احساس رائع فعلًا ممتاز.", "card-black-2.webp", "الكلاسيك، أسود"),
+    ("نوف", "رائع، ثاني مره اطلبه وارشحو للجميع.", "card-white-1.webp", "شراب السكري، أبيض"),
+    ("شوق الغامدي", "رهييييب بصراحة، فكرة البامبو عجبتني و الشراب مريح جدا.", "g-navy-sofa.webp", "شراب السكري، كحلي"),
+    ("Khadega Abdullah", "كنت متخوفة من التجربة كأول مرة أطلب أونلاين لكن ما ندمت. خامة رائعة وسرعة وسهولة في التوصيل.", "box-open.webp", "علبة 5 أزواج"),
+    ("عميل موثّق", "الحمدلله المنتجات ولا غلطة، والخامة قوية جدًا وتتمدد بشكل جيد.", "g-grey-stretch.webp", "شراب السكري، رمادي"),
 ]
 ICONS = {
+ "plus": '<path d="M12 5v14M5 12h14"/>',
+ "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  "cuff": '<path d="M7 3h10v5c0 1-1 2-2 2H9c-1 0-2-1-2-2z"/><path d="M9 10v6a4 4 0 0 0 4 4h4"/>',
  "seam": '<path d="M4 14c3-4 13-4 16 0"/><path d="M6 12l1 2M10 10.6l.5 2.2M14 10.6l-.5 2.2M18 12l-1 2"/>',
  "leaf": '<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19L14 10"/>',
