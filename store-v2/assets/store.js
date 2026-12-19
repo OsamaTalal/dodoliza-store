@@ -107,7 +107,7 @@
       $$('#seg-gender [data-g]').forEach(b => b.onclick = () => { st.gender = b.dataset.g; render(); });
       $$('#seg-length [data-l]').forEach(b => b.onclick = () => { st.length = b.dataset.l; render(); });
       $('#q-val').textContent = st.qty;
-      $('#pairs-note').textContent = `${st.qty * D.pairs} زوج`;
+      const n = st.qty * D.pairs; $("#pairs-note").textContent = `${n} ${n <= 10 ? "أزواج" : "زوجًا"}`;
       const left = D.freeShipBoxes - st.qty;
       $('#ship-hint').innerHTML = left > 0 ? `أضف ${boxWord(left)} والشحن يصير مجاني` : '<b>الشحن مجاني لطلبك</b>';
       let total = st.qty * D.boxPrice; picked.forEach(id => { total += addonById(id).price; });

@@ -363,3 +363,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.35;letter-spacing
 }
 body.shot .sticky-buy{display:none!important}
 body.shot .header,body.shot .filters{position:static}
+@media (max-width:600px){
+  .thumbs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68px;overflow-x:auto;scrollbar-width:none}
+  .thumbs::-webkit-scrollbar{display:none}
+}
