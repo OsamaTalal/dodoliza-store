@@ -156,7 +156,7 @@ def product_card(p, gender, color, rank=None):
     hover = f'<img class="i2" src="img/{hov}" alt="" aria-hidden="true" loading="lazy">' if hov != VIMG[p["id"]][color] else ""
     sw = "".join(f'<button type="button" data-sw="{c["id"]}" style="--c:{c["hex"]}" aria-label="{c["name"]}" aria-pressed="{str(c["id"]==color).lower()}"{" class=on" if c["id"]==color else ""}></button>' for c in COLORS)
     return f'''<article class="pcard" data-pid="{p["id"]}" data-gender="{gender}" data-color="{color}">
-<a class="pimg" href="{href}"><img class="i1" src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {cname(color)}" loading="lazy">{hover}{tag}</a>
+<div class="pmedia"><a class="pimg" href="{href}"><img class="i1" src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {cname(color)}" loading="lazy">{hover}{tag}</a><button type="button" class="fav-c" data-fav="{p["id"]}|{gender}" aria-label="أضف للمفضلة" aria-pressed="false">{icon("heart",18)}</button></div>
 <div class="pbody"><a class="pname" href="{href}">{p["short"]} {gender}، <span class="pcol">{cname(color)}</span></a>
 <span class="ptag">{TAGLINE[p["id"]]}</span>
 <div class="prow"><div class="pprice"><b>{BOX_PRICE}</b><span>ر.س</span></div><span class="ppill">5 أزواج</span></div>
@@ -202,7 +202,7 @@ def build_home():
 <h1>لأن قدمك تستاهل، صمّمنا لك شراب <mark class="hl">مصمَّم خصيصًا</mark> لراحتها</h1>
 <p class="lead">للقدم الحساسة ومرضى السكري: حافة لا تضغط، وبامبو يتنفس، وخياطة ناعمة عند الأصابع.</p>
 <div class="ctas hero-ctas"><a class="hbtn hbtn-main" href="collection-diabetic.html"><span>شراب مرضى السكري، اطلبه الآن</span><i>{icon("arrow",18)}</i></a><a class="hbtn hbtn-glass" href="collection-best.html">الأكثر مبيعًا</a><a class="hbtn hbtn-glass" href="collection-classic.html">الكلاسيك</a></div>
-<p class="hero-badges"><span class="hb">{icon("check",16)}مواصفات ينصح بها الأطباء</span><span class="hb"><i>★</i><b>4.9</b> - تقييمات عملائنا</span></p>
+<p class="hero-badges"><span class="hb hb-doc"><span class="ht-ic">{icon("shield",17)}</span>مواصفات ينصح بها الأطباء</span><span class="hb"><i>★</i><b>4.9</b> - تقييمات عملائنا</span></p>
 </div></section>
 {trust_row()}
 <section class="sec" data-section="categories"><div class="wrap">{section_head("اختر شرابك حسب احتياجك")}<div class="cats">{cats}</div></div></section>
@@ -249,7 +249,7 @@ def build_collection(fname, title, lead, cards, genders, cur, title_html=None):
 # ---------------- product ----------------
 def build_product(p):
     thumbs = "".join(f'<button data-src="{im["src"]}" aria-label="{im["note"]}"><img src="{im["src"]}" alt=""></button>' for im in p["images"])
-    rating = (f'<a class="rate" href="#reviews"><span class="stars">★★★★★</span><b>{p["rating"]}</b><span>تقييمات العملاء</span></a>' if p["rating"] else '<p class="rate">' + badge("جديد", "line") + ' كن أول من يقيّم بعد الاستلام</p>')
+    rating = (f'<a class="rate zrate" href="#reviews"><span class="stars">★★★★★</span><b>{p["rating"]}</b><span class="of">من 5</span><span class="rl">تقييمات العملاء</span></a>' if p["rating"] else '<p class="rate">' + badge("جديد", "line") + ' كن أول من يقيّم بعد الاستلام</p>')
     other = {"diabetic": PRODUCTS[1], "classic": PRODUCTS[0], "youth": PRODUCTS[1]}[p["id"]]
     gbadge = badge(p["badge"]) if p["badge"] == "الأكثر مبيعًا" else badge(p["badge"], "line")
     size = "شباب من 40 إلى 45، وبنات من 36 إلى 40 (يحتاج تأكيد من المصنع). قصير أو متوسط." if p["id"] == "youth" else "رجالي من 40 إلى 45، ونسائي من 36 إلى 40 (يحتاج تأكيد من المصنع). طويل أو متوسط."

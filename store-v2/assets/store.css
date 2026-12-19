@@ -710,3 +710,60 @@ mark.u{background:linear-gradient(transparent 58%,#F2DFA9 58%);color:inherit;pad
 .hb i{font-style:normal;color:#E5C07B}
 .hb b{font-weight:700}
 @media (max-width:600px){.hero h1{font-size:29px}.hero-badges{font-size:13px;gap:6px 14px}}
+
+/* ===================== round 6: bigger key info, hearts, one spacing rhythm ===================== */
+:root{--sec-y:64px}
+@media (max-width:600px){:root{--sec-y:44px}}
+.sec{padding:var(--sec-y) 0}
+/* two plain white sections in a row share one gap instead of two */
+.sec:not(.tint):not(.reviews-sec) + .sec:not(.tint):not(.reviews-sec){padding-top:0}
+.sec-head{margin-bottom:24px}
+.zpdp main>.wrap{padding-bottom:var(--sec-y)}
+.zband,.zacc{margin-top:var(--sec-y)}
+.zsec{margin-top:28px}
+.zgift,.insts{margin-top:28px}
+
+/* hero badges */
+.hb-doc .ht-ic{width:26px;height:26px;flex:none}
+.hb-doc .ht-ic svg{width:16px;height:16px;padding:0;background:none}
+.hero-badges{font-size:15px;gap:10px 20px;align-items:center}
+.hb{font-weight:500}
+
+/* favourite hearts */
+.pmedia{position:relative}
+.fav-c{position:absolute;left:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.12);transition:transform .2s ease,color .2s ease;z-index:2}
+.fav-c:active{transform:scale(.9)}
+.fav-c.on,.circ.on{color:#C2413A}
+.fav-c.on svg,.circ.on svg{fill:currentColor}
+.fav-c.pop,.circ.pop{animation:cbump .45s cubic-bezier(.2,.8,.2,1)}
+.gtools .circ{width:46px;height:46px}
+
+/* product page: bigger, clearer key info */
+.zb h1{font-size:clamp(24px,2.5vw,31px)}
+.tprice b{font-size:34px}
+.tprice span{font-size:17px}
+.zb .vat{font-size:14px}
+.zrate{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 12px;border-radius:999px;background:#FBF6EC;text-decoration:none}
+.zrate .stars{font-size:18px;letter-spacing:2px}
+.zrate b{font-family:var(--head);font-size:19px;color:var(--ink)}
+.zrate .of{color:var(--muted);font-size:14px}
+.zrate .rl{color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.perk{font-size:15.5px;padding:13px 16px}
+.zopts .opt-label{font-size:16.5px;font-weight:600;margin-top:18px}
+.seg button{min-height:50px;font-size:16px}
+.zsec h2{font-size:22px}
+.ucard>b{font-size:14.5px}
+.ucard .up b{font-size:19px}
+.pgrid b{font-size:15.5px}
+.pgrid small{font-size:13.5px}
+.instbox p{font-size:15px}
+.instbox .em{font-size:16.5px}
+.btn-ink{font-size:17.5px;min-height:58px}
+.qty.zq output{font-size:20px}
+.divh{font-size:22px}
+.call b{font-size:14.5px}
+@media (max-width:600px){
+  .tprice b{font-size:30px}
+  .zb h1{font-size:23px}
+  .call b{font-size:12.5px}
+}

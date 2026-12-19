@@ -238,8 +238,6 @@
       if (Math.abs(dx) < 40 || !thumbs.length) return;
       const n = (gi + (dx > 0 ? 1 : -1) + thumbs.length) % thumbs.length; showImg(thumbs[n].dataset.src, thumbs[n]);
     });
-    const fav = $('#fav');
-    if (fav) fav.onclick = () => { const on = fav.getAttribute('aria-pressed') !== 'true'; fav.setAttribute('aria-pressed', on); fav.classList.toggle('on', on); fav.classList.remove('pop'); void fav.offsetWidth; fav.classList.add('pop'); };
     const offerColor = () => st.color === 'black' ? 'white' : 'black';
     const sizeHint = g => ({ 'رجالي': 'يناسب 40 إلى 45', 'نسائي': 'يناسب 36 إلى 40', 'شباب': 'يناسب 40 إلى 45', 'بنات': 'يناسب 36 إلى 40' })[g] || '';
 
@@ -283,6 +281,18 @@
       showAdded(line, extra);
     });
   }
+
+
+  /* ---------- favourites (hearts on cards and the product page), kept on this device ---------- */
+  const FKEY = 'dodo_favs';
+  const favs = new Set((() => { try { return JSON.parse(localStorage.getItem(FKEY)) || []; } catch (e) { return []; } })());
+  const favKey = b => b.dataset.fav || (pdp ? pdp.dataset.product : '');
+  function paintFav(b) { const on = favs.has(favKey(b)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'إزالة من المفضلة' : 'أضف للمفضلة'); }
+  $$('.fav-c, #fav').forEach(b => { paintFav(b); b.onclick = e => {
+    e.preventDefault(); const k = favKey(b); if (favs.has(k)) favs.delete(k); else favs.add(k);
+    try { localStorage.setItem(FKEY, JSON.stringify([...favs])); } catch (er) {}
+    $$('.fav-c, #fav').forEach(paintFav); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  }; });
 
   /* ---------- checkout ---------- */
   const co = $('#checkout');
