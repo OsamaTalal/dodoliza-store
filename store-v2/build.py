@@ -6,7 +6,7 @@ import json, os, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from data import COLORS, PRODUCTS, VIMG, CATS, BEST, ADDONS, REVIEWS, ICONS  # noqa: E402
+from data import COLORS, PRODUCTS, VIMG, CATS, BEST, ADDONS, REVIEWS, ICONS, TAGLINE, HOVER  # noqa: E402
 
 # ---------------- pricing (proposal) ----------------
 BOX_PRICE = 99          # one box = 5 pairs, VAT included
@@ -76,7 +76,7 @@ def footer():
     shop = "".join(f'<a href="{c["page"]}">{c["name"]}</a>' for c in CATS)
     return f'''<footer class="footer" data-section="footer"><div class="wrap"><div class="cols">
 <div class="about"><img src="img/logo-white.webp" alt="دودوليزا" width="120"><p>شرابات بامبو بخيوط الفضة، مصممة لراحة القدم في اليوم الطويل. متجر سعودي مسجّل.</p>
-<div class="pays"><img src="img/pay-applepay.webp" alt="Apple Pay"><img src="img/pay-visa.webp" alt="Visa"><img src="img/pay-mastercard.webp" alt="Mastercard"></div></div>
+<h4 class="pay-h">طرق الدفع</h4>{paymarks()}</div>
 <div><h4>تسوّق</h4>{shop}<a href="index.html#gift">هدية للأهل</a></div>
 <div><h4>المساعدة</h4><a href="#">تتبع طلبك</a><a href="#">الشحن والتوصيل</a><a href="#">الاستبدال والاسترجاع</a><a href="#">الخصوصية</a></div>
 <div><h4>تواصل معنا</h4><a href="#">واتساب خدمة العملاء</a><a href="#">من نحن</a><a href="index.html#faq">الأسئلة الشائعة</a></div>
@@ -125,6 +125,18 @@ def added_toast():
 </div>'''
 
 # ---------------- pieces ----------------
+PAYMARKS = {
+    "mada": '<span class="pmk pmk-mada" aria-label="مدى"><i>مدى</i><em>mada</em></span>',
+    "apple": '<img class="pmk-img" src="img/pay-applepay.webp" alt="Apple Pay">',
+    "visa": '<img class="pmk-img" src="img/pay-visa.webp" alt="Visa">',
+    "mc": '<img class="pmk-img" src="img/pay-mastercard.webp" alt="Mastercard">',
+    "tabby": '<span class="pmk pmk-tabby" aria-label="تابي">tabby</span>',
+    "tamara": '<span class="pmk pmk-tamara" aria-label="تمارا">tamara</span>',
+    "cod": '<span class="pmk pmk-cod" aria-label="الدفع عند الاستلام">COD</span>',
+}
+def paymarks(keys=("mada", "apple", "visa", "mc", "tabby", "tamara", "cod")):
+    return '<span class="pmks">' + "".join(PAYMARKS[k] for k in keys) + '</span>'
+
 def badge(text, kind="solid"):
     return f'<span class="badge badge-{kind}">{text}</span>' if text else ""
 
@@ -140,12 +152,16 @@ def product_card(p, gender, color, rank=None):
         tag = ""
     stars = f'<span class="stars" aria-label="التقييم {p["rating"]} من 5">★★★★★<small>{p["rating"]}</small></span>' if p["rating"] else '<span class="stars muted">خط جديد</span>'
     href = f'{p["page"]}?g={gender}&c={color}'
-    sw = "".join(f'<i style="background:{c["hex"]}"{" class=on" if c["id"]==color else ""} title="{c["name"]}"></i>' for c in COLORS)
-    return f'''<article class="pcard" data-gender="{gender}" data-color="{color}">
-<a class="pimg" href="{href}"><img src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {cname(color)}" loading="lazy">{tag}</a>
-<div class="pbody"><a class="pname" href="{href}">{p["short"]} {gender}، {cname(color)}</a>
-{stars}<div class="pprice">{sar(BOX_PRICE)}<small>علبة 5 أزواج</small></div><span class="dots">{sw}</span></div>
-<button class="btn-add" data-quick="{p["id"]}|{gender}|{color}"><span>اطلب الآن</span>{icon("plus",18)}</button>
+    hov = HOVER[p["id"]]
+    hover = f'<img class="i2" src="img/{hov}" alt="" aria-hidden="true" loading="lazy">' if hov != VIMG[p["id"]][color] else ""
+    sw = "".join(f'<button type="button" data-sw="{c["id"]}" style="--c:{c["hex"]}" aria-label="{c["name"]}" aria-pressed="{str(c["id"]==color).lower()}"{" class=on" if c["id"]==color else ""}></button>' for c in COLORS)
+    return f'''<article class="pcard" data-pid="{p["id"]}" data-gender="{gender}" data-color="{color}">
+<a class="pimg" href="{href}"><img class="i1" src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {cname(color)}" loading="lazy">{hover}{tag}</a>
+<div class="pbody"><a class="pname" href="{href}">{p["short"]} {gender}، <span class="pcol">{cname(color)}</span></a>
+<span class="ptag">{TAGLINE[p["id"]]}</span>
+<div class="prow"><div class="pprice"><b>{BOX_PRICE}</b><span>ر.س</span></div><span class="ppill">5 أزواج</span></div>
+<div class="pfoot">{stars}<span class="dots" role="group" aria-label="الألوان">{sw}</span></div></div>
+<button class="btn-add" data-quick="{p["id"]}|{gender}|{color}"><span class="ba-t">اطلب الآن</span><span class="ba-i">{icon("plus",18)}</span></button>
 </article>'''
 
 def section_head(title, sub=""):
@@ -183,10 +199,11 @@ def build_home():
 <img class="hero-img" src="img/g-black-bench.webp" alt="رجل بثوب أبيض يلبس شراب دودوليزا الأسود">
 <div class="hero-shade"></div>
 <div class="wrap hero-in">
-<h1>لأن قدمك تستاهل، صمّمنا لك شراب <mark class="hl">مصمَّم خصيصًا</mark> لراحتها</h1>
-<p class="lead">بامبو يتنفس، وحافة واسعة ما تضغط على الساق، وخياطة ناعمة عند الأصابع. راحة تحسها من أول لبسة، ولآخر اليوم.</p>
-<div class="ctas hero-ctas"><a class="btn btn-light cta-main" href="collection-diabetic.html">{icon("check",18)}شراب مرضى السكري، اطلبه الآن</a><a class="btn btn-outline-light" href="collection-best.html">الأكثر مبيعًا</a><a class="btn btn-outline-light" href="collection-classic.html">الكلاسيك</a></div>
-<p class="hero-note">{icon("check",16)}5 أزواج في العلبة · الدفع عند الاستلام · الشحن مجاني من علبتين</p>
+<h1>قدمك تستاهل شراب <mark class="hl">مصمَّم خصيصًا</mark></h1>
+<p class="lead">صُمّم خصيصًا للقدم الحساسة ومرضى السكري: حافة لا تضغط، وبامبو يتنفس، وخياطة ناعمة عند الأصابع.</p>
+<p class="hero-trust"><span class="ht-ic">{icon("shield",18)}</span><span>بمواصفات <b>ينصح بها أطباء القدم السكرية</b></span><span class="ht-sep" aria-hidden="true"></span><span class="ht-rate"><i>★</i> <b>4.9</b> من تقييمات عملائنا</span></p>
+<div class="ctas hero-ctas"><a class="hbtn hbtn-main" href="collection-diabetic.html"><span>شراب مرضى السكري، اطلبه الآن</span><i>{icon("arrow",18)}</i></a><a class="hbtn hbtn-glass" href="collection-best.html">الأكثر مبيعًا</a><a class="hbtn hbtn-glass" href="collection-classic.html">الكلاسيك</a></div>
+<p class="hero-note">{icon("check",16)}5 أزواج في العلبة · الدفع عند الاستلام · شحن مجاني من علبتين</p>
 </div></section>
 {trust_row()}
 <section class="sec" data-section="categories"><div class="wrap">{section_head("اختر شرابك حسب احتياجك")}<div class="cats">{cats}</div></div></section>
@@ -233,53 +250,58 @@ def build_collection(fname, title, lead, cards, genders, cur, title_html=None):
 # ---------------- product ----------------
 def build_product(p):
     thumbs = "".join(f'<button data-src="{im["src"]}" aria-label="{im["note"]}"><img src="{im["src"]}" alt=""></button>' for im in p["images"])
-    feats = "".join(f'<li>{icon(i,22)}<span><b>{a}</b><small>{b}</small></span></li>' for i, a, b in p["features"])
-    addons = "".join(f'''<label class="addon"><input type="checkbox" data-addon-pick="{a["id"]}"><span class="ai">{icon(a["icon"],26)}</span><span class="at"><b>{a["name"]}</b><small>{a["note"]}</small></span><span class="ap">+{a["price"]} ر.س</span></label>''' for a in ADDONS)
     rating = (f'<a class="rate" href="#reviews"><span class="stars">★★★★★</span><b>{p["rating"]}</b><span>تقييمات العملاء</span></a>' if p["rating"] else '<p class="rate">' + badge("جديد", "line") + ' كن أول من يقيّم بعد الاستلام</p>')
     other = {"diabetic": PRODUCTS[1], "classic": PRODUCTS[0], "youth": PRODUCTS[1]}[p["id"]]
-    forwho = {
-        "diabetic": [("لمرضى السكري", "قدم حساسة تحتاج حافة ما تضغط وخياطة ناعمة."), ("لكبار السن", "لبس سهل بدون شد، حتى مع صعوبة الانحناء."), ("للوقفة الطويلة", "دوام طويل أو مشي كثير، والقدم تحتاج تتنفس."), ("هدية للأهل", "علبة مرتبة تقدر تهديها للوالد أو الوالدة.")],
-        "classic": [("الدوام", "من الصبح للمغرب مع الحذاء الرسمي."), ("المسجد والمجلس", "تخلع الحذاء وأنت مطمّن."), ("السفر", "ساعات طيران وجلوس طويل."), ("المشي اليومي", "نسيج يمتص الرطوبة.")],
-        "youth": [("الجامعة والمدرسة", "يوم كامل بالكوتشي وقدم ناشفة."), ("الجيم والمشي", "يمتص العرق ويقلل الريحة بعد التمرين."), ("الطلعات", "قصير ما يبان مع البنطلون."), ("هدية للأخ أو الأخت", "علبة ألوان تناسب كل يوم.")],
-    }[p["id"]]
-    fw = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in forwho)
-    size = "شباب من 40 إلى 45، وبنات من 36 إلى 40 (يحتاج تأكيد من المصنع). قصير أو متوسط." if p["id"] == "youth" else "رجالي من 40 إلى 45، ونسائي من 36 إلى 40 (يحتاج تأكيد من المصنع). طويل أو متوسط."
-    cross = product_card(other, other["genders"][0], "black") + product_card(other, other["genders"][0], "white") + product_card(p, p["genders"][1], "white") + product_card(p, p["genders"][0], "navy")
     gbadge = badge(p["badge"]) if p["badge"] == "الأكثر مبيعًا" else badge(p["badge"], "line")
-    body = f'''<div class="wrap"><nav class="crumb" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span>/</span><a href="collection-{p["id"]}.html">{p["line"]}</a></nav>
-<div class="pdp" id="pdp" data-product="{p["id"]}">
-<div class="gallery" data-section="pdp-gallery"><div class="gmain"><img id="g-main" src="{p["images"][0]["src"]}" alt="{p["name"]}">{gbadge}</div><div class="thumbs" id="g-thumbs">{thumbs}</div></div>
-<div class="buy">
-<div data-section="pdp-title"><div class="name-row"><h1>{p.get("name_html", p["name"])}</h1><div class="price-now" id="pdp-price">{sar(BOX_PRICE)}</div></div>
-<p class="vat">شامل الضريبة، علبة فيها 5 أزواج</p>{rating}</div>
-<ul class="pfeats" data-section="pdp-features">{feats}</ul>
-<div data-section="pdp-buybox">
-<div class="opt-label">اللون<b id="sel-color"></b></div><div class="color-photos" id="color-photos"></div>
-<div class="opt-label">المقاس</div><div class="seg" id="seg-gender"></div>
-<div class="opt-label">الطول</div><div class="seg" id="seg-length"></div>
-<div class="opt-label">عدد العلب<small id="pairs-note"></small></div>
-<div class="qty-row"><div class="qty" role="group" aria-label="عدد العلب"><button type="button" id="q-plus" aria-label="زيادة">+</button><output id="q-val">1</output><button type="button" id="q-minus" aria-label="نقص">−</button></div><p class="ship-hint" id="ship-hint"></p></div>
-<div class="opt-label">منتجات تكمّل راحتك<small>اللي تختاره ينضاف لطلبك</small></div><div class="addons">{addons}</div>
-<button class="btn btn-primary btn-block btn-order" data-buy>اطلب الآن<span class="js-btn-total"></span></button>
-<button class="btn btn-ghost btn-block" data-add>أضف للسلة</button>
-<p class="inst">أو قسّطها على 4 دفعات بـ <b id="pdp-inst"></b> مع تابي أو تمارا</p>
-<a class="gift-row" href="#">{icon("gift",22)}<span><b>أرسلها هدية</b><small>نغلّفها ونوصلها باسمك لمن تحب</small></span></a>
-<ul class="assure"><li>{icon("cod",18)}الدفع عند الاستلام</li><li>{icon("truck",18)}توصيل 1 إلى 5 أيام</li><li>{icon("swap",18)}استبدال خلال 14 يوم</li><li>{icon("chat",18)}نأكد طلبك على واتساب</li></ul>
-</div></div></div>
-<section class="sec" data-section="pdp-forwho">{section_head("لمين هذا الشراب؟")}<div class="forwho">{fw}</div></section>
-<section class="narrow acc" data-section="pdp-details">
-<details open><summary>الخامة والتصميم</summary><p>ألياف بامبو مع خيوط الفضة داخل النسيج، وحافة واسعة بدون أستك ضاغط، وخياطة ناعمة عند الأصابع. (نسبة الخامة تحتاج تأكيد من المصنع: المكتوب في المتجر الحالي مجموعه 102%.)</p></details>
+    size = "شباب من 40 إلى 45، وبنات من 36 إلى 40 (يحتاج تأكيد من المصنع). قصير أو متوسط." if p["id"] == "youth" else "رجالي من 40 إلى 45، ونسائي من 36 إلى 40 (يحتاج تأكيد من المصنع). طويل أو متوسط."
+    ups = f'<label class="ucard" data-up="offer"><input type="checkbox" data-offer-pick><span class="uimg"><img id="up-offer-img" src="" alt=""></span><b>علبة ثانية بلون ثاني</b><span class="up"><b>{OFFER_PRICE}</b> ر.س</span><small>والشحن يصير مجاني</small></label>'
+    ups += "".join(f'<label class="ucard" data-up="{a["id"]}"><input type="checkbox" data-addon-pick="{a["id"]}"><span class="uimg ic">{icon(a["icon"],34)}</span><b>{a["name"]}</b><span class="up"><b>{a["price"]}</b> ر.س</span><small>{a["note"]}</small></label>' for a in ADDONS)
+    promise = [("cod", "الدفع عند الاستلام", "أو أونلاين ووفّر 10 ر.س"), ("swap", "استبدال سهل", "خلال 14 يوم"), ("truck", "توصيل سريع", "من 1 إلى 5 أيام"), ("chat", "نأكد طلبك", "على واتساب قبل الشحن")]
+    prom = "".join(f'<div>{icon(i,26)}<span><b>{a}</b><small>{b}</small></span></div>' for i, a, b in promise)
+    # Zyros-style "made to last" picture with callouts
+    callouts = [("c1", "حافة واسعة", "تتمدد وما تضغط على الساق"), ("c2", "ألياف بامبو", "أنعم من القطن وتتنفس"), ("c3", "خيوط نانو الفضة", "داخل النسيج، ريحة أقل"), ("c4", "خياطة ناعمة", "بدون حواف عند الأصابع")]
+    co = "".join(f'<span class="call {k}"><b>{a}</b><small>{b}</small></span>' for k, a, b in callouts)
+    cross = "".join(product_card(x, g, c) for x, g, c in [(other, other["genders"][0], "black"), (other, other["genders"][0], "white"), (p, p["genders"][1], "white"), (p, p["genders"][0], "navy"), (p, p["genders"][0], "grey")])
+    body = f'''<div class="wrap"><nav class="crumb zc" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a>{icon("chev",14)}<a href="collection-{p["id"]}.html">{p["line"]}</a>{icon("chev",14)}<span>{p["short"]}</span></nav>
+<div class="pdp zp" id="pdp" data-product="{p["id"]}">
+<div class="gallery zg" data-section="pdp-gallery"><div class="gmain"><img id="g-main" src="{p["images"][0]["src"]}" alt="{p["name"]}">{gbadge}
+<div class="gtools"><button type="button" class="circ" id="fav" aria-label="أضف للمفضلة" aria-pressed="false">{icon("heart",20)}</button><button type="button" class="circ" aria-label="مشاركة">{icon("share",19)}</button></div>
+<span class="gcount" id="g-count"></span></div><div class="thumbs" id="g-thumbs">{thumbs}</div></div>
+<div class="buy zb">
+<div data-section="pdp-title"><div class="trow"><h1>{p.get("name_html", p["name"])}</h1><div class="tprice"><b id="pdp-price">{BOX_PRICE}</b><span>ر.س</span></div></div>
+<p class="vat">السعر شامل الضريبة · علبة فيها 5 أزواج</p>{rating}
+<p class="perk">{icon("truck",20)}<span>اطلب <b>علبتين</b> والشحن عليك <mark class="u">مجاني</mark>، وتوفّر <b>{SHIPPING} ر.س</b></span></p></div>
+<div class="zopts" data-section="pdp-buybox">
+<div class="opt-label">اللون: <b id="sel-color"></b></div><div class="color-photos" id="color-photos"></div>
+<div class="opt-label">المقاس<small id="size-hint"></small></div><div class="seg" id="seg-gender"></div>
+<div class="opt-label">الطول</div><div class="seg" id="seg-length"></div></div>
+<div class="zsec" data-section="pdp-upsell"><h2>كمّل راحتك <span aria-hidden="true">✨</span></h2><p>إضافات مختارة تنضاف لنفس الطلب، واللي تعلّم عليه يدخل في السعر</p><div class="upsell" id="upsell">{ups}</div></div>
+<a class="zgift" href="#">{icon("gift",24)}<span><b>أرسلها كهدية</b><small>نغلّفها ونوصلها باسمك لمن تحب</small></span>{icon("chev",18)}</a>
+<div class="zsec" data-section="pdp-promise"><h2>وعد دودوليزا لك</h2><div class="pgrid">{prom}</div></div>
+<div class="insts" data-section="pdp-installments">
+<div class="instbox"><p><b class="em js-inst"></b> شهريًا لمدة <b>4 أشهر</b>، <mark class="u">بدون فوائد</mark>. <a href="#">تعرّف على خياراتك</a></p>{PAYMARKS["tamara"]}</div>
+<div class="instbox"><p>قسّمها على <b>4 دفعات</b> بقيمة <b class="em js-inst"></b> بدون رسوم إضافية. <a href="#">لمعرفة المزيد</a></p>{PAYMARKS["tabby"]}</div>
+<div class="paysline"><small>طرق الدفع</small>{paymarks()}</div></div>
+<div class="buybar" id="buybar" data-section="pdp-sticky"><div class="qty zq" role="group" aria-label="عدد العلب"><button type="button" id="q-plus" aria-label="زيادة">{icon("plus",18)}</button><output id="q-val">1</output><button type="button" id="q-minus" aria-label="نقص"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/></svg></button></div>
+<button class="btn btn-ink btn-block" data-add><span>أضف إلى السلة</span><span class="js-btn-total"></span></button></div>
+<p class="ship-hint" id="ship-hint"></p>
+</div></div>
+<section class="zband" data-section="pdp-craft"><h2 class="divh"><span>صُنع ليريح قدمك</span></h2>
+<figure class="craft"><img src="img/card-black-1.webp" alt="شراب دودوليزا الأسود مشدود باليدين" loading="lazy">{co}</figure></section>
+<section class="zband" data-section="pdp-inbox"><h2 class="divh"><span>داخل كل علبة</span></h2>
+<div class="inbox"><img src="img/card-box-1.webp" alt="علبة دودوليزا وفيها 5 أزواج" loading="lazy"><ul><li>{icon("box",26)}<b>5 أزواج</b><small>بنفس اللون والطول</small></li><li>{icon("gift",26)}<b>علبة مرتبة</b><small>تنفع هدية للأهل</small></li><li>{icon("shield",26)}<b>استبدال 14 يوم</b><small>لو المقاس ما ناسبك</small></li></ul></div></section>
+<section class="narrow acc zacc" data-section="pdp-details">
+<details open><summary>المواصفات</summary><ul class="specs"><li><b>الخامة:</b> ألياف بامبو مع خيوط الفضة داخل النسيج (النسبة تحتاج تأكيد من المصنع: المكتوب حاليًا مجموعه 102%).</li><li><b>الحافة:</b> واسعة بدون أستك ضاغط، ما تترك علامة على الساق.</li><li><b>الخياطة:</b> ناعمة عند الأصابع بدون حواف بارزة.</li><li><b>العلبة:</b> 5 أزواج بنفس اللون والطول.</li></ul><p class="znote"><b>ملاحظة:</b> شراب للراحة اليومية وليس منتجًا علاجيًا، ولو عندك جرح أو التهاب في القدم راجع طبيبك.</p></details>
 <details><summary>المقاس</summary><p>{size}</p></details>
-<details><summary>العناية</summary><p>غسيل بماء بارد أو فاتر حتى 30 درجة، وتجفيف بالهواء، وبدون مبيض أو منعم.</p></details>
-<details><summary>الشحن والاستبدال</summary><p>توصيل خلال 1 إلى 5 أيام عمل لكل مدن المملكة. الشحن {SHIPPING} ر.س للعلبة الواحدة، ومجاني من علبتين. استبدال خلال 14 يوم للعلبة بحالتها.</p></details>
+<details><summary>العناية</summary><p>غسيل بماء بارد أو فاتر حتى <b>30 درجة</b>، وتجفيف بالهواء، وبدون مبيض أو منعم.</p></details>
+<details><summary>الشحن والاستبدال</summary><p>توصيل خلال <b>1 إلى 5 أيام عمل</b> لكل مدن المملكة. الشحن <b>{SHIPPING} ر.س</b> للعلبة الواحدة، و<mark class="u">مجاني من علبتين</mark>. استبدال خلال <b>14 يوم</b> للعلبة بحالتها.</p></details>
 </section>
-<section class="sec" data-section="pdp-retention"><div class="remind"><div><h2>نذكّرك تجدد شراباتك كل 3 شهور</h2><p>الشراب اليومي يتعب مع الغسيل. فعّل التذكير على واتساب، ونرسل لك رسالة وقت التجديد.</p></div><a class="btn btn-light" href="#">فعّل التذكير على واتساب</a></div></section>
 </div>
 {reviews_block()}
-<section class="sec" data-section="pdp-cross"><div class="wrap">{section_head("يكمّل طلبك", "علبة لكل فرد في البيت، والشحن مجاني من علبتين.")}<div class="grid">{cross}</div></div></section>
-{faq_block()}
-<div class="sticky-buy" data-section="pdp-sticky"><div class="sp"><b class="js-sticky-price"></b><small class="js-sticky-sub"></small></div><button class="btn btn-primary" data-buy>اطلب الآن</button></div>'''
-    page(p["page"], f'{p["name"]} | دودوليزا', p["one"], body, sticky=True)
+<section class="sec" data-section="pdp-cross"><div class="wrap"><h2 class="rail-h">قد يعجبك أيضًا</h2><div class="rail">{cross}</div></div></section>
+<section class="sec" data-section="pdp-retention"><div class="wrap"><div class="remind"><div><h2>نذكّرك تجدد شراباتك كل 3 شهور</h2><p>الشراب اليومي يتعب مع الغسيل. فعّل التذكير على واتساب، ونرسل لك رسالة وقت التجديد.</p></div><a class="btn btn-light" href="#">فعّل التذكير على واتساب</a></div></div></section>
+{faq_block()}'''
+    page(p["page"], f'{p["name"]} | دودوليزا', p["one"], body, sticky=True, extra_cls="zpdp")
 
 # ---------------- checkout / thank you ----------------
 def build_checkout():

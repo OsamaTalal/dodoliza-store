@@ -81,5 +81,16 @@ ICONS = {
  "swap": '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
  "card": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',
  "chat": '<path d="M4 5h16v11H8l-4 4z"/>',
+ "heart": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ "share": '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+ "arrow": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ "chev": '<path d="M14 6l-6 6 6 6"/>',
+ "shield": '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ "box": '<path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/>',
  "gift": '<rect x="3" y="9" width="18" height="11" rx="1"/><path d="M3 13h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',
 }
+
+# one short line under the card name, Zyros-style
+TAGLINE = {"diabetic": "حافة واسعة ما تضغط على الساق", "classic": "ناعم ويتنفس من الصبح للمغرب", "youth": "قصير وخفيف للجامعة والجيم"}
+# second photo shown when the shopper hovers a card on desktop
+HOVER = {"diabetic": "g-black-bench.webp", "classic": "g-black-stand.webp", "youth": "g-colors.webp"}

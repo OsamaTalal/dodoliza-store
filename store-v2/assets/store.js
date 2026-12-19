@@ -93,6 +93,36 @@
     toast.onmouseleave = () => { toastTimer = setTimeout(hideAdded, 3000); };
   }
 
+
+  /* ---------- product cards: tap a colour dot to switch the card ---------- */
+  $$('.pcard').forEach(card => {
+    const pid = card.dataset.pid; if (!pid) return;
+    $$('[data-sw]', card).forEach(b => b.onclick = () => {
+      const c = b.dataset.sw, g = card.dataset.gender, p = productById(pid);
+      const img = $('.i1', card);
+      img.classList.remove('swap'); void img.offsetWidth; img.classList.add('swap');
+      img.src = 'img/' + D.vimg[pid][c];
+      $('.pcol', card).textContent = colorName(c);
+      $$('a', card).forEach(a => a.href = `${p.page}?g=${encodeURIComponent(g)}&c=${c}`);
+      const q = $('[data-quick]', card); q.dataset.quick = `${pid}|${g}|${c}`;
+      card.dataset.color = c;
+      $$('[data-sw]', card).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    });
+  });
+
+  /* ---------- small motion helpers ---------- */
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function flyToCart(fromImg) {
+    const cart = $('.cart-btn'); if (!cart || !fromImg || reduce) { bumpCart(); return; }
+    const a = fromImg.getBoundingClientRect(), b = cart.getBoundingClientRect();
+    const ghost = fromImg.cloneNode(); ghost.className = 'fly'; ghost.removeAttribute('id');
+    const size = Math.min(a.width, 120);
+    Object.assign(ghost.style, { left: (a.left + a.width / 2 - size / 2) + 'px', top: (a.top + a.height / 2 - size / 2) + 'px', width: size + 'px', height: size + 'px' });
+    document.body.appendChild(ghost);
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    ghost.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5 - 60}px) scale(.55)`, opacity: .95, offset: .55 }, { transform: `translate(${dx}px,${dy}px) scale(.12)`, opacity: .2 }], { duration: 700, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = () => { ghost.remove(); bumpCart(); };
+  }
+  function bumpCart() { $$('.cart-count').forEach(el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }); }
   /* ---------- order sheet: pick colour, size and length before adding ---------- */
   const sheet = $('#qsheet'), sheetBg = $('#qs-overlay');
   const q = { pid: '', gender: '', color: '', length: '', qty: 1, src: null, offer: false, offerColor: '', bag: false };
@@ -126,12 +156,13 @@
     $('#qs-more').href = `${p.page}?g=${encodeURIComponent(q.gender)}&c=${q.color}`;
     $$('#qs-colors [data-c]').forEach(b => b.onclick = () => { q.color = b.dataset.c; renderSheet(); });
     $$('#qs-gender [data-g]').forEach(b => b.onclick = () => { q.gender = b.dataset.g; renderSheet(); });
-    $$('#qs-length [data-l]').forEach(b => b.onclick = () => { q.length = b.dataset.l; renderSheet(); });
+    $$('#qs-length [data-l]').forEach(b => b.onclick = () => { const first = !q.length; q.length = b.dataset.l; renderSheet(); if (first) { const a = $('#qs-add'); a.classList.remove('ready'); void a.offsetWidth; a.classList.add('ready'); } });
   }
   function openSheet(pid, gender, color, src) {
     Object.assign(q, { pid, gender, color, length: '', qty: 1, src, offer: false, bag: false, offerColor: color === 'black' ? 'white' : 'black' });
     renderSheet();
     sheet.hidden = false; sheetBg.classList.add('on');
+    $$('.qs-body > *', sheet).forEach((el, n) => el.style.setProperty('--i', n));
     requestAnimationFrame(() => sheet.classList.add('on'));
     document.body.classList.add('locked');
     setTimeout(() => { const first = $('#qs-length button'); if (first) first.focus({ preventScroll: true }); }, 250);
@@ -156,8 +187,9 @@
       if (q.offer) { const o = boxLine(q.pid, q.gender, q.offerColor, q.length, 1); o.key += '|offer'; o.unit = D.offerPrice; o.detail = `${q.length}، علبة العرض مع طلبك`; extra.push(o); }
       if (q.bag) extra.push(addonLine(bag.id));
       addLines([line].concat(extra));
-      if (q.src && q.src.classList.contains('btn-add')) q.src.classList.add('is-added');
-      closeSheet(); showAdded(line, extra);
+      const fromImg = q.src && q.src.closest('.pcard') ? $('.i1', q.src.closest('.pcard')) : $('#qs-img');
+      if (q.src && q.src.classList.contains('btn-add')) { q.src.classList.add('is-added'); const t = $('.ba-t', q.src); if (t) { t.textContent = 'تمت الإضافة'; setTimeout(() => { t.textContent = 'اطلب الآن'; q.src.classList.remove('is-added'); }, 2600); } }
+      closeSheet(); flyToCart(fromImg); showAdded(line, extra);
     };
   }
   $$('[data-quick]').forEach(b => b.onclick = () => { const [pid, g, c] = b.dataset.quick.split('|'); openSheet(pid, g, c, b); });
@@ -175,7 +207,7 @@
     apply();
   }
 
-  /* ---------- product page ---------- */
+  /* ---------- product page (Zyros layout) ---------- */
   const pdp = $('#pdp');
   if (pdp) {
     const prod = productById(pdp.dataset.product);
@@ -183,43 +215,73 @@
     const st = {
       gender: prod.genders.includes(qs.get('g')) ? qs.get('g') : prod.genders[0],
       color: prod.colors.some(c => c.id === qs.get('c')) ? qs.get('c') : prod.colors[0].id,
-      length: prod.lengths[0], qty: 1
+      length: prod.lengths[0], qty: 1, offer: false
     };
     const picked = new Set();
     const main = $('#g-main');
     const thumbs = $$('#g-thumbs button');
-    const showImg = (src, btn) => { main.src = src; thumbs.forEach(t => t.classList.toggle('on', t === btn)); };
+    const count = $('#g-count');
+    let gi = 0;
+    const showImg = (src, btn) => {
+      main.classList.remove('swap'); void main.offsetWidth; main.classList.add('swap');
+      main.src = src;
+      thumbs.forEach(t => t.classList.toggle('on', t === btn));
+      gi = Math.max(0, thumbs.indexOf(btn));
+      if (count) count.textContent = btn ? `${gi + 1} / ${thumbs.length}` : '';
+    };
     thumbs.forEach(t => t.onclick = () => showImg(t.dataset.src, t));
-    if (qs.get('c')) showImg('img/' + D.vimg[prod.id][st.color]); else if (thumbs[0]) thumbs[0].classList.add('on');
+    if (qs.get('c')) showImg('img/' + D.vimg[prod.id][st.color]); else if (thumbs[0]) showImg(thumbs[0].dataset.src, thumbs[0]);
+    let sx = null;
+    main.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    main.addEventListener('touchend', e => {
+      if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) < 40 || !thumbs.length) return;
+      const n = (gi + (dx > 0 ? 1 : -1) + thumbs.length) % thumbs.length; showImg(thumbs[n].dataset.src, thumbs[n]);
+    });
+    const fav = $('#fav');
+    if (fav) fav.onclick = () => { const on = fav.getAttribute('aria-pressed') !== 'true'; fav.setAttribute('aria-pressed', on); fav.classList.toggle('on', on); fav.classList.remove('pop'); void fav.offsetWidth; fav.classList.add('pop'); };
+    const offerColor = () => st.color === 'black' ? 'white' : 'black';
+    const sizeHint = g => ({ 'رجالي': 'يناسب 40 إلى 45', 'نسائي': 'يناسب 36 إلى 40', 'شباب': 'يناسب 40 إلى 45', 'بنات': 'يناسب 36 إلى 40' })[g] || '';
 
     function render() {
       $('#color-photos').innerHTML = prod.colors.map(c => `<button type="button" class="cp ${c.id === st.color ? 'on' : ''}" data-color="${c.id}" aria-label="${c.name}" aria-pressed="${c.id === st.color}"><img src="img/${D.vimg[prod.id][c.id]}" alt=""><span style="background:${c.hex}"></span></button>`).join('');
       $('#sel-color').textContent = colorName(st.color);
+      $('#size-hint').textContent = sizeHint(st.gender);
       $('#seg-gender').innerHTML = prod.genders.map(g => `<button type="button" class="${g === st.gender ? 'on' : ''}" data-g="${g}" aria-pressed="${g === st.gender}">${g}</button>`).join('');
       $('#seg-length').innerHTML = prod.lengths.map(l => `<button type="button" class="${l === st.length ? 'on' : ''}" data-l="${l}" aria-pressed="${l === st.length}">${l}</button>`).join('');
-      $$('#color-photos [data-color]').forEach(b => b.onclick = () => { st.color = b.dataset.color; showImg('img/' + D.vimg[prod.id][st.color]); render(); });
+      $$('#color-photos [data-color]').forEach(b => b.onclick = () => { st.color = b.dataset.color; showImg('img/' + D.vimg[prod.id][st.color], thumbs.find(t => t.dataset.src === 'img/' + D.vimg[prod.id][st.color])); render(); });
       $$('#seg-gender [data-g]').forEach(b => b.onclick = () => { st.gender = b.dataset.g; render(); });
       $$('#seg-length [data-l]').forEach(b => b.onclick = () => { st.length = b.dataset.l; render(); });
+      const oi = $('#up-offer-img'); if (oi) oi.src = 'img/' + D.vimg[prod.id][offerColor()];
       $('#q-val').textContent = st.qty;
-      const n = st.qty * D.pairs; $("#pairs-note").textContent = `${n} ${n <= 10 ? "أزواج" : "زوجًا"}`;
-      const left = D.freeShipBoxes - st.qty;
-      $('#ship-hint').innerHTML = left > 0 ? `أضف ${boxWord(left)} والشحن يصير مجاني` : '<b>الشحن مجاني لطلبك</b>';
-      let total = st.qty * D.boxPrice; picked.forEach(id => { total += addonById(id).price; });
+      const boxes = st.qty + (st.offer ? 1 : 0);
+      const left = D.freeShipBoxes - boxes;
+      $('#ship-hint').innerHTML = left > 0 ? `أضف <b>${boxWord(left)}</b> والشحن يصير <mark class="u">مجاني</mark>` : '<b>الشحن مجاني لطلبك</b>';
+      let total = st.qty * D.boxPrice + (st.offer ? D.offerPrice : 0); picked.forEach(id => { total += addonById(id).price; });
       $$('.js-btn-total').forEach(el => el.textContent = fmt(total));
-      $('#pdp-inst').textContent = fmt(total / 4);
-      $$('.js-sticky-price').forEach(el => el.textContent = fmt(total));
-      $$('.js-sticky-sub').forEach(el => el.textContent = `${boxWord(st.qty)}، ${colorName(st.color)}`);
+      $$('.js-inst').forEach(el => el.textContent = fmt(total / 4));
+      const pp = $('#pdp-price'); if (pp) pp.textContent = st.qty * D.boxPrice;
     }
-    $('#q-plus').onclick = () => { st.qty = Math.min(20, st.qty + 1); render(); };
-    $('#q-minus').onclick = () => { st.qty = Math.max(1, st.qty - 1); render(); };
+    const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
+    $('#q-plus').onclick = () => { st.qty = Math.min(20, st.qty + 1); render(); bump($('#q-val')); };
+    $('#q-minus').onclick = () => { st.qty = Math.max(1, st.qty - 1); render(); bump($('#q-val')); };
     $$('[data-addon-pick]').forEach(cb => cb.onchange = () => {
       if (cb.checked) picked.add(cb.dataset.addonPick); else picked.delete(cb.dataset.addonPick);
-      cb.closest('.addon').classList.toggle('on', cb.checked); render();
+      cb.closest('.ucard').classList.toggle('on', cb.checked); render();
     });
+    const ob = $('[data-offer-pick]');
+    if (ob) ob.onchange = () => { st.offer = ob.checked; ob.closest('.ucard').classList.toggle('on', ob.checked); render(); };
     render();
-    const add = () => addLines([boxLine(prod.id, st.gender, st.color, st.length, st.qty)].concat([...picked].map(addonLine)));
-    $$('[data-add]').forEach(b => b.onclick = () => { add(); showAdded(boxLine(prod.id, st.gender, st.color, st.length, st.qty)); });
-    $$('[data-buy]').forEach(b => b.onclick = () => { add(); location.href = 'checkout.html'; });
+    $$('[data-add]').forEach(b => b.onclick = () => {
+      const line = boxLine(prod.id, st.gender, st.color, st.length, st.qty);
+      const extra = [];
+      if (st.offer) { const o = boxLine(prod.id, st.gender, offerColor(), st.length, 1); o.key += '|offer'; o.unit = D.offerPrice; o.detail = `${st.length}، علبة العرض مع طلبك`; extra.push(o); }
+      picked.forEach(id => extra.push(addonLine(id)));
+      addLines([line].concat(extra));
+      flyToCart(main);
+      b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1400);
+      showAdded(line, extra);
+    });
   }
 
   /* ---------- checkout ---------- */
