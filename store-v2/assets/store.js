@@ -81,8 +81,8 @@
       const ca = $('#copy-all'); if(ca) ca.onclick = () => { picks = picks.map(()=>({...picks[0]})); renderPacks(); };
       const pk = packByBoxes(boxes);
       $('#pdp-total').textContent = fmt(pk.price);
-      $('#pdp-pp').textContent = `${pk.pairs} زوج · ${(pk.price/pk.pairs).toFixed(1)} ر.س للزوج`;
-      $$('.js-sticky-price').forEach(el => el.innerHTML = `${fmt(pk.price)}<small>${pk.label} · ${pk.pairs} زوج</small>`);
+      $('#pdp-pp').textContent = `${pk.pairs} ${pk.pairs>10?"زوجًا":"أزواج"} · ${(pk.price/pk.pairs).toFixed(1)} ر.س للزوج`;
+      $$('.js-sticky-price').forEach(el => el.innerHTML = `${fmt(pk.price)}<small>${pk.label}</small>`);
     }
     $$('.pack').forEach(p => p.onclick = () => { boxes = +p.dataset.boxes; renderPacks(); });
     renderPacks();

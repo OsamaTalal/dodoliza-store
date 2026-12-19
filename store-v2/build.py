@@ -15,6 +15,8 @@ PACKS = [
     {"boxes": 4, "pairs": 20, "price": 319, "label": "باقة العائلة",   "badge": "أفضل قيمة",    "perks": ["تكفي شهر كامل أو تتوزع على العائلة", "شحن مجاني", "تخلط بين السكري والكلاسيك"]},
 ]
 SHIPPING = 25
+BOXW = {1: "علبة واحدة", 2: "علبتان", 4: "4 علب"}
+PAIRW = {5: "5 أزواج", 10: "10 أزواج", 20: "20 زوجًا"}
 FREE_SHIPPING = 179
 ONLINE_DISCOUNT = 10
 CROSS = {"title": "علبة كلاسيك لشخص في البيت", "text": "5 أزواج بـ 79 ر.س بدل 119، مع هذا الطلب فقط", "price": 79, "img": "img/g-colors.webp"}
@@ -152,7 +154,7 @@ def ladder():
     for pk in PACKS:
         hot = pk["boxes"] == 2
         badge = f'<span class="badge{" gold" if pk["boxes"]==4 else ""}">{pk["badge"]}</span>' if pk["badge"] else ""
-        out.append(f'''<div class="rung{' hot' if hot else ''}">{badge}<h3>{pk["label"]}</h3><div class="pairs">{pk["boxes"]} {'علبة' if pk['boxes']==1 else 'علب'} · {pk["pairs"]} زوج</div>
+        out.append(f'''<div class="rung{' hot' if hot else ''}">{badge}<h3>{pk["label"]}</h3><div class="pairs">{BOXW[pk["boxes"]]} · {PAIRW[pk["pairs"]]}</div>
 <div class="big">{pk["price"]} ر.س</div><div class="pp">{pk["price"]/pk["pairs"]:.1f} ر.س للزوج</div>
 <ul>{''.join(f'<li>{x}</li>' for x in pk["perks"])}</ul><a class="btn {'btn-primary' if hot else 'btn-ghost'} btn-block" href="product-diabetic.html">اختر الباقة</a></div>''')
     out.append('</div>')
@@ -232,7 +234,7 @@ def build_product(p):
     packs = ""
     for pk in PACKS:
         badge = f'<span class="badge{" gold" if pk["boxes"]==4 else ""}">{pk["badge"]}</span>' if pk["badge"] else ""
-        packs += f'''<button type="button" class="pack" data-boxes="{pk["boxes"]}">{badge}<span class="dot"></span><span><b>{pk["label"]}</b><span class="meta">{pk["pairs"]} زوج · {" · ".join(pk["perks"][1:2])}</span></span>
+        packs += f'''<button type="button" class="pack" data-boxes="{pk["boxes"]}">{badge}<span class="dot"></span><span><b>{pk["label"]}</b><span class="meta">{PAIRW[pk["pairs"]]} · {" · ".join(pk["perks"][1:2])}</span></span>
 <span class="p">{pk["price"]} ر.س<small>{pk["price"]/pk["pairs"]:.1f} للزوج</small></span></button>'''
     addons = "".join(f'''<div class="upsell" style="grid-template-columns:56px 1fr auto"><div class="ic" style="width:56px;height:56px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--green)">{icon(a["icon"])}</div>
 <div><b>{a["name"]}</b><div style="color:var(--muted)">{a["why"]}</div><small style="color:var(--gold)">{a["note"]}</small></div><button class="btn btn-ghost" data-addon="{a["id"]}">أضف · {a["price"]} ر.س</button></div>''' for a in ADDONS)
