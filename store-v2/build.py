@@ -54,7 +54,7 @@ PRODUCTS = [
     {"id": "youth", "page": "product-youth.html", "line": "الشبابي",
      "name": "شراب البامبو الشبابي القصير بنانو الفضة", "short": "الشبابي القصير",
      "one": "قصير وخفيف للجامعة والجيم والكوتشي: يمتص العرق، ويتنفس، وريحته أقل بعد التمرين.",
-     "badge": "جديد", "rating": "4.8", "genders": ["شباب", "بنات"], "colors": COLORS, "lengths": ["قصير", "متوسط"],
+     "badge": "جديد", "rating": None, "genders": ["شباب", "بنات"], "colors": COLORS, "lengths": ["قصير", "متوسط"],
      "images": imgs(("g-black-stand.webp", "قصير يناسب الكوتشي"), ("card-white-2.webp", "أبيض للجيم والجامعة"), ("g-colors.webp", "4 ألوان"),
                     ("fabric.webp", "خيوط فضة داخل النسيج"), ("box-open.webp", "5 أزواج في كل علبة")),
      "features": [("wind", "خفيف ويتنفس", "للتمرين والمشي"), ("drop", "يمتص العرق", "قدم ناشفة"), ("spark", "نانو الفضة", "ريحة أقل بعد الجيم"), ("leaf", "ألياف بامبو", "ناعم على البشرة"), ("size", "مقاسان", "شباب وبنات")],
@@ -178,7 +178,7 @@ def variant_card(p, gender, color, rank=None):
     tag = f'<span class="tag gold">#{rank} الأكثر مبيعًا</span>' if rank else ('<span class="tag">الأكثر مبيعًا</span>' if best else ('<span class="tag">جديد</span>' if p["id"] == "youth" else ""))
     sw = "".join(f'<i style="background:{x["hex"]}"{" class=on" if x["id"]==color else ""}></i>' for x in COLORS)
     return f'''<a class="card" data-gender="{gender}" data-color="{color}" href="{p["page"]}?g={gender}&c={color}"><div class="card-img"><img src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {c["name"]}" loading="lazy">{tag}</div>
-<span class="stars">★★★★★ <small style="color:var(--muted)">{p["rating"]}</small></span><h3>{p["short"]} · {gender} · {c["name"]}</h3>
+{f'<span class="stars">★★★★★ <small style="color:var(--muted)">{p["rating"]}</small></span>' if p["rating"] else '<span class="sub">خط جديد</span>'}<h3>{p["short"]} · {gender} · {c["name"]}</h3>
 <span class="swatches">{sw}</span><span class="price">من {PACKS[0]["price"]} ر.س <small>· 10 أزواج بـ {PACKS[1]["price"]}</small></span></a>'''
 
 def cat_tiles():
@@ -291,7 +291,7 @@ def build_product(p):
 <div class="gallery" data-section="pdp-gallery"><div class="main"><img id="g-main" src="{p["images"][0]["src"]}" alt="{p["name"]}"><span class="tag" style="top:14px;right:14px">{p["badge"]}</span><span class="callout" id="g-callout"></span></div><div class="thumbs" id="g-thumbs">{thumbs}</div></div>
 <div class="buy">
 <div data-section="pdp-title"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1>{p["name"]}</h1></div>
-<div class="rate"><span class="stars">★★★★★</span><b>{p["rating"]}</b><a href="#reviews">تقييمات العملاء</a></div>
+{f'<div class="rate"><span class="stars">★★★★★</span><b>{p["rating"]}</b><a href="#reviews">تقييمات العملاء</a></div>' if p["rating"] else '<div class="rate"><span class="tag" style="position:static">جديد</span> كن أول من يقيّم بعد الاستلام</div>'}
 <p class="one">{p["one"]}</p></div>
 <div class="icons-row" data-section="pdp-features">{feats}</div>
 <div data-section="pdp-buybox">
