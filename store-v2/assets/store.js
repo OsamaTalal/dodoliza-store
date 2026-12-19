@@ -1,5 +1,6 @@
 /* Dodoliza store v2 — front-end prototype: cart, packs, upsell, checkout. No order is sent anywhere. */
 (function(){
+  if(location.hash.indexOf('shot')>-1) document.body.classList.add('shot');
   const D = window.DODO;
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));

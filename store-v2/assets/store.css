@@ -74,7 +74,7 @@ h1,h2,h3{line-height:1.35;margin:0}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .banner{position:relative;border-radius:22px;overflow:hidden;min-height:380px;display:flex;align-items:flex-end;text-decoration:none;color:#fff}
 .banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,35,18,.82),rgba(15,35,18,.05) 60%)}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,35,18,.92) 15%,rgba(15,35,18,.35) 70%,rgba(15,35,18,.15))}
 .banner .in{position:relative;z-index:1;padding:28px}
 .banner h3{font-size:26px;font-weight:800}
 .banner p{margin:6px 0 14px;opacity:.92;max-width:380px}
@@ -292,3 +292,6 @@ h1,h2,h3{line-height:1.35;margin:0}
 }
 .pdp>*,.co>*,.hero .wrap>*,.split>*{min-width:0}
 html,body{overflow-x:hidden}
+
+body.shot .sticky-buy{display:none!important}
+@media (max-width:520px){.features{grid-template-columns:1fr 1fr}.feat{padding:16px}}

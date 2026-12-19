@@ -147,7 +147,7 @@ def product_card(p, img2, tag_gold=False):
     return f'''<a class="card" href="{p["page"]}"><div class="card-img"><img src="{p["images"][0]["src"]}" alt="{p["name"]}" loading="lazy"><img class="alt" src="{img2}" alt="" loading="lazy">
 <span class="tag{' gold' if tag_gold else ''}">{p["badge"]}</span></div>
 <span class="stars">★★★★★ <small style="color:var(--muted)">{p["rating"]}</small></span><h3>{p["name"]}</h3>
-<span class="sub">{p["one"]}</span><span class="price">من {PACKS[0]["price"]} ر.س <small>· {pk["label"]} {pk["price"]} ر.س</small></span></a>'''
+<span class="sub">{p["one"]}</span><span class="price">من {PACKS[0]["price"]} ر.س</span><small style="color:var(--muted)">{pk["label"]}: 10 أزواج بـ {pk["price"]} ر.س</small></a>'''
 
 def ladder():
     out = ['<div class="ladder">']
