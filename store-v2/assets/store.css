@@ -193,7 +193,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.35;letter-spacing
 .gmain{position:relative;aspect-ratio:1;background:var(--fog);border-radius:var(--r-img);overflow:hidden}
 .gmain img{width:100%;height:100%;object-fit:cover}
 .thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:10px}
-.thumbs button{border:1.5px solid transparent;border-radius:var(--r-img);overflow:hidden;padding:0;aspect-ratio:1;background:var(--fog)}
+.thumbs button{min-width:0;border:1.5px solid transparent;border-radius:var(--r-img);overflow:hidden;padding:0;aspect-ratio:1;background:var(--fog)}
 .thumbs button.on{border-color:var(--palm)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .name-row{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
@@ -361,7 +361,6 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.35;letter-spacing
   .banner{min-height:340px}
   .gift>div{padding:28px}
   .pfeats{grid-template-columns:1fr}
-  .thumbs{grid-template-columns:repeat(5,1fr)}
   .assure{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr}
   .count{width:100%;margin:0}
