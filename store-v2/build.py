@@ -48,7 +48,7 @@ PRODUCTS = [
      "one": "للدوام والمجلس والمسجد: ناعم، يتنفس، وريحته أقل حتى بعد يوم طويل.",
      "badge": "جديد", "rating": "4.9", "genders": ["رجالي", "نسائي"], "colors": COLORS, "lengths": ["طويل", "متوسط"],
      "images": imgs(("g-black-stand.webp", "يناسب الثوب والحذاء الرسمي"), ("g-colors.webp", "4 ألوان"), ("card-black-2.webp", "نعومة البامبو"),
-                    ("fabric.webp", "خيوط فضة داخل النسيج"), ("card-white-2.webp", "أبيض للثوب"), ("card-box-2.webp", "5 أزواج في كل علبة")),
+                    ("fabric.webp", "خيوط فضة داخل النسيج"), ("card-white-2.webp", "أبيض للثوب"), ("box-open.webp", "5 أزواج في كل علبة")),
      "features": [("leaf", "ألياف بامبو", "أنعم من القطن"), ("spark", "نانو الفضة", "ريحة أقل"), ("drop", "يمتص الرطوبة", "قدم ناشفة"), ("wind", "يتنفس", "مناسب للحر"), ("size", "مقاس موحد", "40 إلى 45")],
      },
 ]
@@ -313,7 +313,7 @@ def build_thanks():
     body = f'''<div class="wrap"><div class="ty" data-section="thankyou"><div class="ok">✓</div><h1>استلمنا طلبك، شكرًا لك</h1>
 <p style="color:var(--muted)">رقم الطلب يوصلك على واتساب خلال دقائق.</p>
 <ol class="steps"><li>نرسل لك رسالة واتساب لتأكيد الطلب والعنوان.</li><li>نجهز الطلب ونشحنه خلال 24 ساعة من التأكيد.</li><li>يوصلك خلال 1 إلى 5 أيام عمل.</li></ol>
-<div class="offer" data-section="thankyou-upsell"><img src="img/card-box-2.webp" alt=""><div><h3>{TY_OFFER["title"]}</h3><p style="margin:6px 0 12px;color:var(--muted)">تنضاف لنفس الشحنة، وتدفعها مع طلبك. العرض لهذه الصفحة فقط.</p>
+<div class="offer" data-section="thankyou-upsell"><img src="img/box-open.webp" alt=""><div><h3>{TY_OFFER["title"]}</h3><p style="margin:6px 0 12px;color:var(--muted)">تنضاف لنفس الشحنة، وتدفعها مع طلبك. العرض لهذه الصفحة فقط.</p>
 <button class="btn btn-primary" id="ty-add">أضف علبة لطلبي · {TY_OFFER["price"]} ر.س</button></div></div>
 </div></div>'''
     page("thank-you.html", "شكرًا لطلبك | دودوليزا", "تم استلام طلبك", body)
