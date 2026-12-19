@@ -1,6 +1,6 @@
 /* Dodoliza store preview: cart by the box, product page, filters, checkout. No order is sent anywhere. */
 (function () {
-  if (location.hash.indexOf('shot') > -1) document.body.classList.add('shot');
+  if (location.hash.indexOf('shot') > -1) { document.body.classList.add('shot'); document.querySelectorAll('img[loading=lazy]').forEach(function (i) { i.loading = 'eager'; }); }
   const D = window.DODO;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
