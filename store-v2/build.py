@@ -174,7 +174,8 @@ def product_card(p, img2, tag_gold=False):
 
 def variant_card(p, gender, color, rank=None):
     c = next(x for x in COLORS if x["id"] == color)
-    tag = f'<span class="tag gold">#{rank} الأكثر مبيعًا</span>' if rank else (f'<span class="tag">{p["badge"]}</span>' if p["badge"] else "")
+    best = (p["id"], gender, color) in BEST
+    tag = f'<span class="tag gold">#{rank} الأكثر مبيعًا</span>' if rank else ('<span class="tag">الأكثر مبيعًا</span>' if best else ('<span class="tag">جديد</span>' if p["id"] == "youth" else ""))
     sw = "".join(f'<i style="background:{x["hex"]}"{" class=on" if x["id"]==color else ""}></i>' for x in COLORS)
     return f'''<a class="card" data-gender="{gender}" data-color="{color}" href="{p["page"]}?g={gender}&c={color}"><div class="card-img"><img src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {c["name"]}" loading="lazy">{tag}</div>
 <span class="stars">★★★★★ <small style="color:var(--muted)">{p["rating"]}</small></span><h3>{p["short"]} · {gender} · {c["name"]}</h3>

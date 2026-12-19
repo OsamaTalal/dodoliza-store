@@ -148,7 +148,7 @@
     const apply = () => {
       let n = 0;
       $$('.card', fgrid).forEach(c => { const ok = (!st.gender || c.dataset.gender === st.gender) && (!st.color || c.dataset.color === st.color); c.classList.toggle('hide', !ok); if(ok) n++; });
-      const cnt = $('#f-count'); if(cnt) cnt.textContent = n + ' منتج';
+      const cnt = $('#f-count'); if(cnt) cnt.textContent = n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : n + (n <= 10 ? ' منتجات' : ' منتجًا');
     };
     $$('[data-f]').forEach(b => b.onclick = () => {
       st[b.dataset.f] = b.dataset.v;
