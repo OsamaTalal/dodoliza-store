@@ -767,3 +767,9 @@ mark.u{background:linear-gradient(transparent 58%,#F2DFA9 58%);color:inherit;pad
   .zb h1{font-size:23px}
   .call b{font-size:12.5px}
 }
+/* round 7: product-line colour on card names */
+.pcard{--ln:#1F4A2C;--ln-u:#4F9A62}
+.pcard.ln-classic{--ln:#8A6424;--ln-u:#C9A266}
+.pcard.ln-youth{--ln:#24557F;--ln-u:#5B93C4}
+.pname .kw{color:var(--ln);font-weight:700;text-decoration:underline;text-decoration-color:var(--ln-u);text-decoration-thickness:2.5px;text-underline-offset:6px;text-decoration-skip-ink:none}
+.pcard .ptag{color:var(--ln)}

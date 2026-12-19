@@ -155,9 +155,9 @@ def product_card(p, gender, color, rank=None):
     hov = HOVER[p["id"]]
     hover = f'<img class="i2" src="img/{hov}" alt="" aria-hidden="true" loading="lazy">' if hov != VIMG[p["id"]][color] else ""
     sw = "".join(f'<button type="button" data-sw="{c["id"]}" style="--c:{c["hex"]}" aria-label="{c["name"]}" aria-pressed="{str(c["id"]==color).lower()}"{" class=on" if c["id"]==color else ""}></button>' for c in COLORS)
-    return f'''<article class="pcard" data-pid="{p["id"]}" data-gender="{gender}" data-color="{color}">
+    return f'''<article class="pcard ln-{p["id"]}" data-pid="{p["id"]}" data-gender="{gender}" data-color="{color}">
 <div class="pmedia"><a class="pimg" href="{href}"><img class="i1" src="img/{VIMG[p["id"]][color]}" alt="{p["short"]} {gender} {cname(color)}" loading="lazy">{hover}{tag}</a><button type="button" class="fav-c" data-fav="{p["id"]}|{gender}" aria-label="أضف للمفضلة" aria-pressed="false">{icon("heart",18)}</button></div>
-<div class="pbody"><a class="pname" href="{href}">{p["short"]} {gender}، <span class="pcol">{cname(color)}</span></a>
+<div class="pbody"><a class="pname" href="{href}">{p["short"].replace(p["line"], f'<span class="kw">{p["line"]}</span>', 1)} {gender}، <span class="pcol">{cname(color)}</span></a>
 <span class="ptag">{TAGLINE[p["id"]]}</span>
 <div class="prow"><div class="pprice"><b>{BOX_PRICE}</b><span>ر.س</span></div><span class="ppill">5 أزواج</span></div>
 <div class="pfoot">{stars}<span class="dots" role="group" aria-label="الألوان">{sw}</span></div></div>
