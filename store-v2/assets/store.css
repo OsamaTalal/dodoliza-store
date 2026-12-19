@@ -450,3 +450,4 @@ body.locked{overflow:hidden}
 .mini-sw{display:flex;gap:8px;margin-top:8px}
 .mini-sw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);padding:0}
 .mini-sw button.on{box-shadow:0 0 0 2px var(--palm)}
+.opt-label .req{color:#A4532A;font-weight:600}

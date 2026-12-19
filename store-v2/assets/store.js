@@ -73,13 +73,14 @@
     clearTimeout(toastTimer);
     setTimeout(() => { if (!toast.classList.contains('on')) toast.hidden = true; }, 300);
   }
-  function showAdded(line) {
+  function showAdded(line, extra = []) {
     if (!toast) { openCart(); return; }
     $('#added-img').src = line.img; $('#added-name').textContent = line.name;
     $('#added-detail').textContent = `${boxWord(line.qty)}، ${line.detail}`;
-    $('#added-price').textContent = fmt(line.unit * line.qty);
+    $('#added-price').textContent = fmt([line].concat(extra).reduce((a, l) => a + l.unit * l.qty, 0));
     const t = totals(load()); const left = Math.max(0, D.freeShipBoxes - t.boxes);
-    $('#added-ship').innerHTML = left ? `أضف ${boxWord(left)} والشحن يصير مجاني` : '<b>الشحن مجاني لطلبك</b>';
+    const withTxt = extra.length ? `ومعاه: ${extra.map(e => e.kind === 'box' ? 'علبة ثانية ' + e.name.split('، ')[1] : e.name).join('، ')}. ` : '';
+    $('#added-ship').innerHTML = withTxt + (left ? `أضف ${boxWord(left)} والشحن يصير مجاني` : '<b>الشحن مجاني لطلبك</b>');
     toast.hidden = false;
     const bar = $('.added-bar i', toast); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
     requestAnimationFrame(() => toast.classList.add('on'));
@@ -156,7 +157,7 @@
       if (q.bag) extra.push(addonLine(bag.id));
       addLines([line].concat(extra));
       if (q.src && q.src.classList.contains('btn-add')) q.src.classList.add('is-added');
-      closeSheet(); showAdded(line);
+      closeSheet(); showAdded(line, extra);
     };
   }
   $$('[data-quick]').forEach(b => b.onclick = () => { const [pid, g, c] = b.dataset.quick.split('|'); openSheet(pid, g, c, b); });
