@@ -245,7 +245,7 @@
     }
     $$('.pm').forEach(p => p.onclick = () => { pay = p.dataset.pay; render(); });
     $('#co-more').onclick = () => { const l = cart.find(x => x.kind === 'box'); if (l) { l.qty += 1; store(cart); render(); } };
-    const bi = $('#bump'); bi.onchange = () => { bump = bi.checked; bi.closest('.bump').classList.toggle('on', bump); render(); };
+    const bi = $('#bump'); if (cart.some(l => l.key === 'addon|bag')) bi.closest('.bump').hidden = true; bi.onchange = () => { bump = bi.checked; bi.closest('.bump').classList.toggle('on', bump); render(); };
     $('#co-form').onsubmit = e => { e.preventDefault(); const f = e.target; if (!f.checkValidity()) { f.reportValidity(); return; } location.href = 'thank-you.html'; };
     render();
   }

@@ -461,3 +461,4 @@ body.locked{overflow:hidden}
   .hero .hero-ctas .cta-main{grid-column:1 / -1;font-size:16px}
   .hero .hero-ctas .btn{flex:none}
 }
+.bump[hidden]{display:none}
