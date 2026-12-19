@@ -48,12 +48,15 @@
     $$('.cart-count').forEach(el => { el.textContent = t.boxes || c.length; el.style.display = c.length ? 'grid' : 'none'; });
     const body = $('#drawer-body'); if (!body) return;
     const meter = $('#ship-meter');
-    if (!c.length) { body.innerHTML = '<p class="empty">سلتك فاضية. اختر علبتك من <a href="collection-best.html">الأكثر مبيعًا</a>.</p>'; meter.innerHTML = ''; $('#drawer-total').textContent = fmt(0); return; }
+    if (!c.length) { body.innerHTML = '<p class="empty">سلتك فاضية. اختر علبتك من <a href="collection-best.html">الأكثر مبيعًا</a>.</p>'; meter.innerHTML = ''; $('#drawer-ship').textContent = ''; $('#drawer-total').textContent = fmt(0); return; }
     const left = Math.max(0, D.freeShipBoxes - t.boxes);
     meter.innerHTML = left ? `<p>أضف ${boxWord(left)} والشحن يصير مجاني</p><span><i style="width:${Math.min(100, t.boxes / D.freeShipBoxes * 100)}%"></i></span>` : '<p class="ok">الشحن مجاني لطلبك</p><span><i style="width:100%"></i></span>';
     body.innerHTML = c.map((l, i) => `<div class="line">${l.img ? `<img src="${l.img}" alt="">` : '<span class="ph"></span>'}<div><b>${l.name}</b><small>${l.detail}</small>
       <div class="qty sm"><button data-i="${i}" data-d="1" aria-label="زيادة">+</button><output>${l.qty}</output><button data-i="${i}" data-d="-1" aria-label="نقص">−</button></div></div><b class="lp">${fmt(l.unit * l.qty)}</b></div>`).join('');
+    const bi = c.findIndex(l => l.kind === 'box');
+    if (t.boxes === 1 && bi > -1) body.insertAdjacentHTML('beforeend', `<button type="button" class="more-box" data-i="${bi}" data-d="1"><span><b>أضف علبة ثانية بنفس الموديل</b><small>+${fmt(D.boxPrice)}، والشحن يصير مجاني فتوفّر ${fmt(D.shipping)}</small></span></button>`);
     $$('[data-d]', body).forEach(b => b.onclick = () => { const cc = load(); const l = cc[+b.dataset.i]; l.qty += +b.dataset.d; if (l.qty <= 0) cc.splice(+b.dataset.i, 1); store(cc); });
+    $('#drawer-ship').textContent = t.ship ? fmt(t.ship) : 'مجاني';
     $('#drawer-total').textContent = fmt(t.total);
   }
   $$('[data-open-cart]').forEach(b => b.onclick = openCart);

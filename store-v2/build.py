@@ -67,7 +67,7 @@ def drawer():
 <div class="dh"><b>سلتك</b><button class="icon-btn" id="drawer-close" aria-label="إغلاق السلة">✕</button></div>
 <div class="ship-meter" id="ship-meter"></div>
 <div class="db" id="drawer-body"></div>
-<div class="df"><div class="sum-line total"><span>الإجمالي</span><span id="drawer-total">0</span></div>
+<div class="df"><div class="sum-line"><span>الشحن</span><span id="drawer-ship"></span></div><div class="sum-line total"><span>الإجمالي</span><span id="drawer-total">0</span></div>
 <a class="btn btn-primary btn-block" href="checkout.html">إتمام الطلب</a>
 <p class="note">ادفع عند الاستلام، أو أونلاين ووفّر {ONLINE_DISCOUNT} ر.س</p></div></aside>'''
 
