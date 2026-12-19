@@ -377,3 +377,4 @@ body.shot .header{position:static}
 .gift-row span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .gift-row small{color:var(--muted)}
 .buy .label{margin-top:16px}
+.label b{flex:1;margin-right:6px;color:var(--green)}
