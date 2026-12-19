@@ -15,7 +15,7 @@ SHIPPING = 25           # one box
 FREE_SHIP_BOXES = 2     # free shipping from two boxes
 FREE_SHIP_AT = BOX_PRICE * FREE_SHIP_BOXES
 OFFER_PRICE = 79  # second box added from the order sheet, optional
-ONLINE_DISCOUNT = 10    # no cash-on-delivery fee; paying online saves 10
+COD_FEE = 15    # cash on delivery adds 15; paying online has no fee
 TY_OFFER = {"title": "أضف علبة لنفس الشحنة", "text": "تنضاف لطلبك وتوصلك معه، بدون شحن إضافي.", "price": BOX_PRICE}
 
 FAQ = [
@@ -23,7 +23,7 @@ FAQ = [
     ("وش المقاس؟", "رجالي من 40 إلى 45، ونسائي من 36 إلى 40، والحافة الواسعة تتمدد بدون ما تضغط. (مقاس النسائي يحتاج تأكيد من المصنع.)"),
     ("كم زوج في العلبة؟", "كل علبة فيها 5 أزواج بنفس اللون والطول. تبغى ألوان مختلفة؟ أضف علبة لكل لون."),
     ("هل يخسر خصائصه بعد الغسيل؟", "خيوط الفضة داخل النسيج نفسه وليست طبقة على السطح. اغسله بماء بارد أو فاتر وجففه بالهواء، وتجنب المبيض والمنعم."),
-    ("كيف أدفع؟", "Apple Pay ومدى والبطاقات وتابي وتمارا، أو الدفع عند الاستلام. الدفع أونلاين يوفر لك 10 ر.س."),
+    ("كيف أدفع؟", "Apple Pay ومدى والبطاقات وتابي وتمارا، أو الدفع عند الاستلام. الدفع عند الاستلام عليه رسوم 15 ر.س، والدفع أونلاين بدون رسوم."),
     ("متى يوصل طلبي؟", "من 1 إلى 5 أيام عمل لكل مدن المملكة، ونأكد طلبك على واتساب قبل الشحن. الشحن مجاني من علبتين."),
     ("لو المقاس أو الإحساس ما ناسبني؟", "نستبدل لك العلبة خلال 14 يوم من الاستلام إذا كانت بحالتها. (مقترح: يحتاج اعتماد سياسة الاستبدال)"),
 ]
@@ -70,7 +70,7 @@ def drawer():
 <div class="db" id="drawer-body"></div>
 <div class="df"><div class="sum-line"><span>الشحن</span><span id="drawer-ship"></span></div><div class="sum-line total"><span>الإجمالي</span><span id="drawer-total">0</span></div>
 <a class="btn btn-primary btn-block" href="checkout.html">إتمام الطلب</a>
-<p class="note">ادفع عند الاستلام، أو أونلاين ووفّر {ONLINE_DISCOUNT} ر.س</p></div></aside>'''
+<p class="note">ادفع أونلاين بدون رسوم، أو عند الاستلام برسوم {COD_FEE} ر.س</p></div></aside>'''
 
 def footer():
     shop = "".join(f'<a href="{c["page"]}">{c["name"]}</a>' for c in CATS)
@@ -84,7 +84,7 @@ def footer():
 
 def page(name, title, desc, body, sticky=False, extra_cls=""):
     data = {"products": PRODUCTS, "colors": COLORS, "vimg": VIMG, "addons": ADDONS, "boxPrice": BOX_PRICE, "pairs": PAIRS,
-            "shipping": SHIPPING, "freeShipAt": FREE_SHIP_AT, "freeShipBoxes": FREE_SHIP_BOXES, "onlineDiscount": ONLINE_DISCOUNT, "offerPrice": OFFER_PRICE}
+            "shipping": SHIPPING, "freeShipAt": FREE_SHIP_AT, "freeShipBoxes": FREE_SHIP_BOXES, "codFee": COD_FEE, "offerPrice": OFFER_PRICE}
     cls = " ".join(x for x in [("has-sticky" if sticky else ""), extra_cls] if x)
     html = head(title, desc) + f'<body class="{cls}">' + header() + f'<main>{body}</main>' + footer() + drawer() + quick_sheet() + added_toast()
     html += f'<script>window.DODO={json.dumps(data, ensure_ascii=False)};</script><script src="assets/store.js"></script></body></html>'
@@ -168,7 +168,7 @@ def section_head(title, sub=""):
     return f'<div class="sec-head"><h2>{title}</h2>{f"<p>{sub}</p>" if sub else ""}<span class="stitch" aria-hidden="true"></span></div>'
 
 def trust_row():
-    items = [("cod", "الدفع عند الاستلام", "ادفع لما يوصلك طلبك"), ("truck", "شحن مجاني من علبتين", "وتوصيل 1 إلى 5 أيام"),
+    items = [("cod", "الدفع عند الاستلام", "برسوم 15 ر.س عند التوصيل"), ("truck", "شحن مجاني من علبتين", "وتوصيل 1 إلى 5 أيام"),
              ("card", "تابي وتمارا", "قسّطها على 4 دفعات"), ("swap", "استبدال سهل", "خلال 14 يوم")]
     return '<section class="trust" data-section="trust"><div class="wrap">' + "".join(
         f'<div>{icon(i,26)}<span><b>{a}</b><small>{b}</small></span></div>' for i, a, b in items) + '</div></section>'
@@ -255,7 +255,7 @@ def build_product(p):
     size = "شباب من 40 إلى 45، وبنات من 36 إلى 40 (يحتاج تأكيد من المصنع). قصير أو متوسط." if p["id"] == "youth" else "رجالي من 40 إلى 45، ونسائي من 36 إلى 40 (يحتاج تأكيد من المصنع). طويل أو متوسط."
     ups = f'<label class="ucard" data-up="offer"><input type="checkbox" data-offer-pick><span class="uimg"><img id="up-offer-img" src="" alt=""></span><b>علبة ثانية بلون ثاني</b><span class="up"><b>{OFFER_PRICE}</b> ر.س</span><small>والشحن يصير مجاني</small></label>'
     ups += "".join(f'<label class="ucard" data-up="{a["id"]}"><input type="checkbox" data-addon-pick="{a["id"]}"><span class="uimg ic">{icon(a["icon"],34)}</span><b>{a["name"]}</b><span class="up"><b>{a["price"]}</b> ر.س</span><small>{a["note"]}</small></label>' for a in ADDONS)
-    promise = [("cod", "الدفع عند الاستلام", "أو أونلاين ووفّر 10 ر.س"), ("swap", "استبدال سهل", "خلال 14 يوم"), ("truck", "توصيل سريع", "من 1 إلى 5 أيام"), ("chat", "نأكد طلبك", "على واتساب قبل الشحن")]
+    promise = [("cod", "الدفع عند الاستلام", "برسوم 15 ر.س، والأونلاين بدون رسوم"), ("swap", "استبدال سهل", "خلال 14 يوم"), ("truck", "توصيل سريع", "من 1 إلى 5 أيام"), ("chat", "نأكد طلبك", "على واتساب قبل الشحن")]
     prom = "".join(f'<div>{icon(i,26)}<span><b>{a}</b><small>{b}</small></span></div>' for i, a, b in promise)
     # Zyros-style "made to last" picture with callouts
     callouts = [("c1", "حافة واسعة", "تتمدد وما تضغط على الساق"), ("c2", "ألياف بامبو", "أنعم من القطن وتتنفس"), ("c3", "خيوط نانو الفضة", "داخل النسيج، ريحة أقل"), ("c4", "خياطة ناعمة", "بدون حواف عند الأصابع")]
@@ -317,9 +317,9 @@ def build_checkout():
 <label class="field">العنوان المختصر أو وصف الموقع<input name="address" placeholder="مثل RRRD2929 أو اسم الشارع"><small>اختياري، ويسرّع التوصيل</small></label>
 <h2 data-section="co-payment">طريقة الدفع</h2>
 <div class="paym">
-<button type="button" class="pm" data-pay="card">{icon("card",20)}<span>Apple Pay أو مدى أو بطاقة</span><em>وفّر {ONLINE_DISCOUNT} ر.س</em></button>
-<button type="button" class="pm" data-pay="tamara">{icon("card",20)}<span>قسّطها مع تابي أو تمارا</span><em>وفّر {ONLINE_DISCOUNT} ر.س</em></button>
-<button type="button" class="pm" data-pay="cod">{icon("cod",20)}<span>الدفع عند الاستلام</span></button>
+<button type="button" class="pm" data-pay="card">{icon("card",20)}<span>Apple Pay أو مدى أو بطاقة</span><em>بدون رسوم</em></button>
+<button type="button" class="pm" data-pay="tamara">{icon("card",20)}<span>قسّطها مع تابي أو تمارا</span><em>بدون رسوم</em></button>
+<button type="button" class="pm" data-pay="cod">{icon("cod",20)}<span>الدفع عند الاستلام</span><em>+{COD_FEE} ر.س</em></button>
 </div>
 <button class="btn btn-primary btn-block btn-order" id="co-btn">تأكيد الطلب</button>
 <p class="note">في نسخة المعاينة ما يُخصم أي مبلغ. نأكد طلبك على واتساب قبل الشحن.</p>
@@ -329,7 +329,7 @@ def build_checkout():
 <label class="bump" data-section="co-bump"><input type="checkbox" id="bump"><span class="ai">{icon(bag["icon"],24)}</span><span><b>أضف {bag["name"]}</b><small>{bag["why"]} +{bag["price"]} ر.س</small></span></label>
 <div class="sum-line"><span>المجموع</span><span id="co-sub"></span></div>
 <div class="sum-line"><span>الشحن</span><span id="co-ship"></span></div>
-<div class="sum-line" id="co-disc-row"><span>خصم الدفع أونلاين</span><span id="co-disc"></span></div>
+<div class="sum-line" id="co-disc-row"><span>رسوم الدفع عند الاستلام</span><span id="co-disc"></span></div>
 <div class="sum-line total"><span>الإجمالي</span><span id="co-total"></span></div></div></aside>
 </div></div>'''
     page("checkout.html", "إتمام الطلب | دودوليزا", "إتمام الطلب في صفحة واحدة", body, extra_cls="checkout-page")

@@ -303,13 +303,13 @@
     function render() {
       const lines = cart.concat(bump ? [addonLine('bag')] : []);
       const t = totals(lines);
-      const disc = pay === 'cod' ? 0 : D.onlineDiscount;
+      const fee = pay === 'cod' ? D.codFee : 0;
       $('#co-lines').innerHTML = lines.map(l => `<div class="line">${l.img ? `<img src="${l.img}" alt="">` : '<span class="ph"></span>'}<div><b>${l.name}</b><small>${l.qty > 1 ? boxWord(l.qty) + '، ' : ''}${l.detail}</small></div><b class="lp">${fmt(l.unit * l.qty)}</b></div>`).join('');
       $('#co-sub').textContent = fmt(t.sub);
       $('#co-ship').textContent = t.ship ? fmt(t.ship) : 'مجاني';
-      $('#co-disc-row').style.display = disc ? 'flex' : 'none';
-      $('#co-disc').textContent = '− ' + fmt(disc);
-      const total = t.total - disc;
+      $('#co-disc-row').style.display = fee ? 'flex' : 'none';
+      $('#co-disc').textContent = '+ ' + fmt(fee);
+      const total = t.total + fee;
       $('#co-total').textContent = fmt(total);
       $('#co-btn').textContent = `تأكيد الطلب، ${fmt(total)}`;
       $('#co-more').hidden = t.boxes !== 1;
